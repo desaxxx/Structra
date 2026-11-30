@@ -20,13 +20,17 @@ public abstract class BaseCommand implements CommandExecutor, TabCompleter {
     protected BaseCommand() {}
 
     protected void register(SubCommand subCommand) {
-        subCommands.put(subCommand.getName(), subCommand);
-        subCommand.aliases().forEach(alias -> subCommands.put(alias, subCommand));
+        subCommands.put(key(subCommand.getName()), subCommand);
+        subCommand.aliases().forEach(alias -> subCommands.put(key(alias), subCommand));
     }
 
     protected void unregister(SubCommand subCommand) {
-        subCommands.remove(subCommand.getName());
-        subCommand.aliases().forEach(subCommands::remove);
+        subCommands.remove(key(subCommand.getName()));
+        subCommand.aliases().forEach(alias -> subCommands.remove(key(alias)));
+    }
+
+    private static String key(String name) {
+        return name.toLowerCase(Locale.ROOT);
     }
 
     protected void registerPermissions() {
@@ -44,7 +48,7 @@ public abstract class BaseCommand implements CommandExecutor, TabCompleter {
     }
 
     protected @Nullable SubCommand getSubCommand(String name) {
-        return subCommands.get(name);
+        return subCommands.get(key(name));
     }
 
     protected Set<SubCommand> getSubCommands() {
@@ -69,7 +73,7 @@ public abstract class BaseCommand implements CommandExecutor, TabCompleter {
     }
 
     protected Collection<String> suggest(CommandSender sender, String[] args) {
-        String subCommandArg = args.length > 0 ? args[0].toLowerCase(Locale.ROOT) : "";
+        String subCommandArg = args.length > 0 ? key(args[0]) : "";
 
         if(args.length <= 1) {
             return subCommands.entrySet().stream()
