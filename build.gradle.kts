@@ -5,12 +5,26 @@ import java.util.jar.JarFile
 plugins {
     id("java-library")
     id("com.gradleup.shadow") version "9.6.1"
+    id("xyz.jpenilla.run-paper") version "3.1.0"
 }
 
 val testServerVersions = providers.gradleProperty("testServerVersions").get().split(",").map { it.trim() }
 
 val paperApi = providers.gradleProperty("paperApi").getOrElse(testServerVersions.last())
 val paperApiVersion = if (paperApi.startsWith("1.")) "$paperApi-R0.1-SNAPSHOT" else "$paperApi.build.+"
+
+fun serverJava(mc: String): Int {
+    val parts = mc.split(".").map { it.toIntOrNull() ?: 0 }
+    val major = parts.getOrElse(0) { 0 }
+    val minor = parts.getOrElse(1) { 0 }
+    val patch = parts.getOrElse(2) { 0 }
+    return when {
+        major > 1 -> 25
+        minor > 20 || (minor == 20 && patch >= 5) -> 21
+        minor <= 17 -> 16
+        else -> 17
+    }
+}
 
 repositories {
     mavenCentral()
@@ -58,6 +72,28 @@ tasks {
 
     build {
         dependsOn(shadowJar)
+    }
+
+    withType<xyz.jpenilla.runpaper.task.RunServer>().configureEach {
+        val mcVersion = providers.gradleProperty("mcVersion").getOrElse(testServerVersions.last())
+        minecraftVersion(mcVersion)
+        runDirectory.set(file(providers.gradleProperty("bootTestDir").getOrElse("run")))
+        javaLauncher.set(project.extensions.getByType<JavaToolchainService>().launcherFor {
+            languageVersion.set(JavaLanguageVersion.of(serverJava(mcVersion)))
+        })
+        jvmArgs("-Xms2G", "-Xmx2G", "-Dcom.mojang.eula.agree=true")
+        pluginJars(fileTree("dev-plugins") { include("*.jar") })
+    }
+
+    register<xyz.jpenilla.runpaper.task.RunServer>("runServerHotswap") {
+        group = "run paper"
+        description = "Runs the test server on JetBrains Runtime for hot reload while debugging."
+        pluginJars(shadowJar.flatMap { it.archiveFile })
+        javaLauncher.set(project.extensions.getByType<JavaToolchainService>().launcherFor {
+            vendor.set(JvmVendorSpec.JETBRAINS)
+            languageVersion.set(JavaLanguageVersion.of(25))
+        })
+        jvmArgs("-XX:+AllowEnhancedClassRedefinition")
     }
 }
 
