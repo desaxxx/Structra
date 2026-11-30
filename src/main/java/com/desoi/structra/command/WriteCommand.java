@@ -31,6 +31,16 @@ public class WriteCommand implements SubCommand {
     }
 
     @Override
+    public int minArgs() {
+        return 2;
+    }
+
+    @Override
+    public String usage() {
+        return "/structra write <fileName> [batchSize] [x y z world]";
+    }
+
+    @Override
     public void execute(CommandSender sender, String[] args) {
         Position position1 = Cache.getSelections(sender).getPosition1();
         Position position2 = Cache.getSelections(sender).getPosition2();

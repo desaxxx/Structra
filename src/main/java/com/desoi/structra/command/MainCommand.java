@@ -86,6 +86,11 @@ public class MainCommand extends BaseCommand {
             return;
         }
 
+        if(args.length < subCommand.minArgs()) {
+            sender.sendMessage("Usage: " + subCommand.usage());
+            return;
+        }
+
         subCommand.execute(sender, args);
     }
 }

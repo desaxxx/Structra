@@ -28,6 +28,16 @@ public class PasteHistoryCommand implements SubCommand {
     }
 
     @Override
+    public int minArgs() {
+        return 2;
+    }
+
+    @Override
+    public String usage() {
+        return "/structra pasteHistory <fileName> [batchSize]";
+    }
+
+    @Override
     public void execute(CommandSender sender, String[] args) {
         String fileName = args[1];
         File file = new File(Structra.getInstance().getHistoryFolder(), fileName + Structra.FILE_EXTENSION);
