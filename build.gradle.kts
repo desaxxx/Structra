@@ -13,6 +13,14 @@ val testServerVersions = providers.gradleProperty("testServerVersions").get().sp
 val paperApi = providers.gradleProperty("paperApi").getOrElse(testServerVersions.last())
 val paperApiVersion = if (paperApi.startsWith("1.")) "$paperApi-R0.1-SNAPSHOT" else "$paperApi.build.+"
 
+val mockBukkit = "org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.130.0"
+val mockBukkitPaperApi = providers.provider<String> {
+    val dependency = dependencies.create(mockBukkit) as ExternalModuleDependency
+    dependency.isTransitive = false
+    val jar = configurations.detachedConfiguration(dependency).singleFile
+    JarFile(jar).use { "io.papermc.paper:paper-api:" + it.manifest.mainAttributes.getValue("Paper-Version") }
+}
+
 fun serverJava(mc: String): Int {
     val parts = mc.split(".").map { it.toIntOrNull() ?: 0 }
     val major = parts.getOrElse(0) { 0 }
@@ -36,6 +44,12 @@ dependencies {
     compileOnly("org.jspecify:jspecify:1.0.0")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.22.2")
     implementation("org.bstats:bstats-bukkit:3.2.1")
+
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(mockBukkit)
+    testImplementation(mockBukkitPaperApi)
 }
 
 java {
@@ -54,6 +68,15 @@ tasks {
     withType<JavaCompile> {
         options.encoding = "UTF-8"
         options.release.set(16)
+    }
+
+    compileTestJava {
+        options.release.set(25)
+    }
+
+    test {
+        useJUnitPlatform()
+        systemProperty("bstats.relocatecheck", "false")
     }
 
     shadowJar {

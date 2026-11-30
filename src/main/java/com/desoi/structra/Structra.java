@@ -16,7 +16,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.io.File;
 import java.util.Objects;
 
-public final class Structra extends JavaPlugin {
+public class Structra extends JavaPlugin {
     public static final String FILE_EXTENSION = ".structra";
     public static final ItemStack SELECTOR_TOOL = ItemCreator.of(Material.STICK).name("<#e4e471>Structra Tool").get();
 
