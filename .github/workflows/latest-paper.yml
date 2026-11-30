@@ -1,0 +1,75 @@
+name: Latest Paper check
+
+# Weekly early warning: does the plugin still compile, pass its tests and boot on the newest stable
+# Paper, even beyond the supported range? On failure an issue is opened (or updated) so a new Paper
+# release that breaks the plugin is noticed before users report it. A pass on a version newer than
+# the supported max means the range can probably be extended.
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  latest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: paper
+        name: Find the newest stable Paper version
+        run: |
+          latest=$(curl -fsS https://fill.papermc.io/v3/projects/paper | python3 -c '
+          import json, sys
+          v = json.load(sys.stdin)["versions"]
+          print(next(x for g in v.values() for x in g if "-" not in x))')
+          max=$(grep '^testServerVersions=' gradle.properties | cut -d= -f2 | tr -d ' \r' | awk -F, '{print $NF}')
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "Newest stable Paper: $latest (supported max: $max)" | tee -a "$GITHUB_STEP_SUMMARY"
+          meta=https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml
+          if curl -fsS "$meta" | grep -q "<version>$latest\.build\."; then
+            echo "api=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No paper-api artifact for $latest yet; skipping the compile step." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Compile and test against Paper API ${{ steps.paper.outputs.latest }}
+        if: steps.paper.outputs.api == 'true'
+        run: ./gradlew compileJava compileTestJava test -PpaperApi="${{ steps.paper.outputs.latest }}" --console=plain
+
+      - name: Boot test on Paper ${{ steps.paper.outputs.latest }}
+        if: ${{ !cancelled() }}
+        run: scripts/boot-test.sh "${{ steps.paper.outputs.latest }}"
+
+      - name: Upload server log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: latest-paper-log
+          path: build/boot-test/*.log
+
+      - name: Open or update an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST: ${{ steps.paper.outputs.latest }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Plugin fails on Paper $LATEST"
+          body="The weekly check failed on Paper $LATEST. Run and server log: $RUN_URL"
+          existing=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
