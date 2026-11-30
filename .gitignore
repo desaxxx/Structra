@@ -23,3 +23,6 @@ gradle/wrapper/gradle-wrapper.jar
 # Local test server
 run/
 dev-plugins/
+
+# Local-only Claude notes (public repo)
+CLAUDE.md
