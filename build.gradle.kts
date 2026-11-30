@@ -7,13 +7,18 @@ plugins {
     id("com.gradleup.shadow") version "9.6.1"
 }
 
+val testServerVersions = providers.gradleProperty("testServerVersions").get().split(",").map { it.trim() }
+
+val paperApi = providers.gradleProperty("paperApi").getOrElse(testServerVersions.last())
+val paperApiVersion = if (paperApi.startsWith("1.")) "$paperApi-R0.1-SNAPSHOT" else "$paperApi.build.+"
+
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.22.2")
     implementation("org.bstats:bstats-bukkit:3.2.1")
 }
