@@ -1,0 +1,397 @@
+# paper-api version: 26.3.build.271-stable
+
+Banner implements Nameable, TileState:
+  * void addPattern(Pattern)
+  * DyeColor getBaseColor()
+  * Pattern getPattern(int)
+  * List getPatterns()
+  * int numberOfPatterns()
+  * Pattern removePattern(int)
+  * void setBaseColor(DyeColor)
+  * void setPattern(int, Pattern)
+  * void setPatterns(List)
+
+Barrel implements Container, Lidded, LootableBlockInventory:
+  (no declared methods)
+
+Beacon implements LockableTileState:
+  * double getEffectRange()
+  * Collection getEntitiesInRange()
+  * PotionEffect getPrimaryEffect()
+  * PotionEffect getSecondaryEffect()
+  * int getTier()
+  * void resetEffectRange()
+  * void setEffectRange(double)
+  * void setPrimaryEffect(PotionEffectType)
+  * void setSecondaryEffect(PotionEffectType)
+
+Bed implements Colorable, TileState:
+  * DyeColor getColor()
+  * void setColor(DyeColor)
+
+Beehive implements EntityBlockStorage:
+  * Location getFlower()
+  * boolean isSedated()
+  * void setFlower(Location)
+
+Bell implements TileState:
+  * int getResonatingTicks()
+  * int getShakingTicks()
+  * boolean isResonating()
+  * boolean isShaking()
+  * boolean ring(Entity, BlockFace)
+  * boolean ring(Entity)
+  * boolean ring(BlockFace)
+  * boolean ring()
+
+BlastFurnace implements Furnace:
+  (no declared methods)
+
+BrewingStand implements Container:
+  * int getBrewingTime()
+  * int getFuelLevel()
+  * BrewerInventory getInventory()
+  * int getRecipeBrewTime()
+  * BrewerInventory getSnapshotInventory()
+  * void setBrewingTime(int)
+  * void setFuelLevel(int)
+  * void setRecipeBrewTime(int)
+
+BrushableBlock implements Lootable, TileState:
+  * ItemStack getItem()
+  * void setItem(ItemStack)
+
+CalibratedSculkSensor implements SculkSensor:
+  (no declared methods)
+
+Campfire implements TileState:
+  * int getCookTime(int)
+  * int getCookTimeTotal(int)
+  * ItemStack getItem(int)
+  * int getSize()
+  * boolean isCookingDisabled(int)
+  * void setCookTime(int, int)
+  * void setCookTimeTotal(int, int)
+  * void setItem(int, ItemStack)
+  * void startCooking()
+  * boolean startCooking(int)
+  * void stopCooking()
+  * boolean stopCooking(int)
+
+Chest implements Container, Lidded, LootableBlockInventory:
+  * Inventory getBlockInventory()
+  * boolean isBlocked()
+
+ChiseledBookshelf implements TileStateInventoryHolder:
+  * ChiseledBookshelfInventory getInventory()
+  * int getLastInteractedSlot()
+  * int getSlot(Vector)
+  * ChiseledBookshelfInventory getSnapshotInventory()
+  * void setLastInteractedSlot(int)
+
+CommandBlock implements CommandBlockHolder, TileState:
+  * String getCommand()
+  * String getName()
+  * void name(Component)
+  * Component name()
+  * void setCommand(String)
+  * void setName(String)
+
+Comparator implements TileState:
+  (no declared methods)
+
+Conduit implements TileState:
+  * int getFrameBlockCount()
+  * Collection getFrameBlocks()
+  * BoundingBox getHuntingArea()
+  * int getRange()
+  * LivingEntity getTarget()
+  * boolean hasTarget()
+  * boolean isActive()
+  * boolean isHunting()
+  * boolean setTarget(LivingEntity)
+
+Container implements LockableTileState, TileStateInventoryHolder:
+  (no declared methods)
+
+CopperGolemStatue implements TileState:
+  (no declared methods)
+
+Crafter implements Container, LootableBlockInventory:
+  * int getCraftingTicks()
+  * boolean isSlotDisabled(int)
+  * boolean isTriggered()
+  * void setCraftingTicks(int)
+  * void setSlotDisabled(int, boolean)
+  * void setTriggered(boolean)
+
+CreakingHeart implements TileState:
+  * Creaking getCreaking()
+  * void setCreaking(Creaking)
+  * Creaking spawnCreaking()
+  * Location spreadResin()
+
+CreatureSpawner implements Spawner, TileState:
+  * String getCreatureTypeName()
+  * void setCreatureTypeByName(String)
+
+DaylightDetector implements TileState:
+  (no declared methods)
+
+DecoratedPot implements Lootable, TileStateInventoryHolder:
+  * DecoratedPotInventory getInventory()
+  * List getShards()
+  * Material getSherd(Side)
+  * Map getSherds()
+  * DecoratedPotInventory getSnapshotInventory()
+  * void setSherd(Side, Material)
+  * void startWobble(WobbleStyle)
+
+Dispenser implements Container, LootableBlockInventory, Nameable:
+  * boolean dispense()
+  * BlockProjectileSource getBlockProjectileSource()
+
+Dropper implements Container, LootableBlockInventory:
+  * void drop()
+
+EnchantingTable implements Nameable, TileState:
+  (no declared methods)
+
+EndGateway implements TileState:
+  * long getAge()
+  * Location getExitLocation()
+  * boolean isExactTeleport()
+  * void setAge(long)
+  * void setExactTeleport(boolean)
+  * void setExitLocation(Location)
+
+EnderChest implements Lidded, TileState:
+  * boolean isBlocked()
+
+EntityBlockStorage implements TileState:
+  * void addEntity(Entity)
+  * void clearEntities()
+  * int getEntityCount()
+  * int getMaxEntities()
+  * boolean isFull()
+  * List releaseEntities()
+  * void setMaxEntities(int)
+
+Furnace implements Container:
+  * short getBurnTime()
+  * double getCookSpeedMultiplier()
+  * short getCookTime()
+  * int getCookTimeTotal()
+  * FurnaceInventory getInventory()
+  * int getRecipeUsedCount(NamespacedKey)
+  * Map getRecipesUsed()
+  * FurnaceInventory getSnapshotInventory()
+  * boolean hasRecipeUsedCount(NamespacedKey)
+  * void setBurnTime(short)
+  * void setCookSpeedMultiplier(double)
+  * void setCookTime(short)
+  * void setCookTimeTotal(int)
+  * void setRecipeUsedCount(CookingRecipe, int)
+  * void setRecipesUsed(Map)
+
+HangingSign implements Sign:
+  (no declared methods)
+
+Hopper implements Container, LootableBlockInventory:
+  * int getTransferCooldown()
+  * void setTransferCooldown(int)
+
+Jigsaw implements TileState:
+  (no declared methods)
+
+Jukebox implements TileStateInventoryHolder:
+  * boolean eject()
+  * JukeboxInventory getInventory()
+  * Material getPlaying()
+  * ItemStack getRecord()
+  * JukeboxInventory getSnapshotInventory()
+  * boolean hasRecord()
+  * boolean isPlaying()
+  * void setPlaying(Material)
+  * void setRecord(ItemStack)
+  * boolean startPlaying()
+  * void stopPlaying()
+
+Lectern implements TileStateInventoryHolder:
+  * int getPage()
+  * void setPage(int)
+
+LockableTileState implements Lockable, Nameable, TileState:
+  (no declared methods)
+
+MovingPiston implements TileState:
+  * BlockFace getDirection()
+  * BlockData getMovingBlock()
+  * boolean isExtending()
+  * boolean isPistonHead()
+
+PotentSulfur implements TileState:
+  (no declared methods)
+
+SculkCatalyst implements TileState:
+  * void bloom(Block, int)
+  * void bloom(Position, int)
+
+SculkSensor implements TileState:
+  * int getLastVibrationFrequency()
+  * int getListenerRange()
+  * void setLastVibrationFrequency(int)
+  * void setListenerRange(int)
+
+SculkShrieker implements TileState:
+  * int getWarningLevel()
+  * void setWarningLevel(int)
+  * void tryShriek(Player)
+
+Shelf implements TileStateInventoryHolder:
+  * ShelfInventory getInventory()
+  * ShelfInventory getSnapshotInventory()
+
+ShulkerBox implements Container, Lidded, LootableBlockInventory:
+  * DyeColor getColor()
+
+Sign implements Colorable, TileState:
+  * Player getAllowedEditor()
+  * UUID getAllowedEditorUniqueId()
+  * DyeColor getColor()
+  * Side getInteractableSideFor(double, double)
+  * Side getInteractableSideFor(Entity)
+  * Side getInteractableSideFor(Position)
+  * String getLine(int)
+  * String[] getLines()
+  * SignSide getSide(Side)
+  * SignSide getTargetSide(Player)
+  * boolean isEditable()
+  * boolean isGlowingText()
+  * boolean isOperatorFeaturesAllowed()
+  * boolean isWaxed()
+  * void line(int, Component)
+  * Component line(int)
+  * List lines()
+  * void setAllowedEditorUniqueId(UUID)
+  * void setColor(DyeColor)
+  * void setEditable(boolean)
+  * void setGlowingText(boolean)
+  * void setLine(int, String)
+  * void setOperatorFeaturesAllowed(boolean)
+  * void setWaxed(boolean)
+
+Skull implements TileState:
+  * Component customName()
+  * void customName(Component)
+  * NamespacedKey getNoteBlockSound()
+  * String getOwner()
+  * PlayerProfile getOwnerProfile()
+  * OfflinePlayer getOwningPlayer()
+  * PlayerProfile getPlayerProfile()
+  * ResolvableProfile getProfile()
+  * BlockFace getRotation()
+  * SkullType getSkullType()
+  * boolean hasOwner()
+  * void setNoteBlockSound(NamespacedKey)
+  * boolean setOwner(String)
+  * void setOwnerProfile(PlayerProfile)
+  * void setOwningPlayer(OfflinePlayer)
+  * void setPlayerProfile(PlayerProfile)
+  * void setProfile(ResolvableProfile)
+  * void setRotation(BlockFace)
+  * void setSkullType(SkullType)
+
+Smoker implements Furnace:
+  (no declared methods)
+
+Structure implements TileState:
+  * String getAuthor()
+  * float getIntegrity()
+  * String getMetadata()
+  * Mirror getMirror()
+  * BlockVector getRelativePosition()
+  * StructureRotation getRotation()
+  * long getSeed()
+  * String getStructureName()
+  * BlockVector getStructureSize()
+  * UsageMode getUsageMode()
+  * boolean isBoundingBoxVisible()
+  * boolean isIgnoreEntities()
+  * boolean isShowAir()
+  * void setAuthor(LivingEntity)
+  * void setAuthor(String)
+  * void setBoundingBoxVisible(boolean)
+  * void setIgnoreEntities(boolean)
+  * void setIntegrity(float)
+  * void setMetadata(String)
+  * void setMirror(Mirror)
+  * void setRelativePosition(BlockVector)
+  * void setRotation(StructureRotation)
+  * void setSeed(long)
+  * void setShowAir(boolean)
+  * void setStructureName(String)
+  * void setStructureSize(BlockVector)
+  * void setUsageMode(UsageMode)
+
+SuspiciousSand implements BrushableBlock:
+  (no declared methods)
+
+TestBlock implements TileState:
+  (no declared methods)
+
+TestInstanceBlock implements TileState:
+  (no declared methods)
+
+TileState implements BlockState, PersistentDataHolder:
+  * PersistentDataContainer getPersistentDataContainer()
+  * boolean isSnapshot()
+
+TileStateInventoryHolder implements BlockInventoryHolder, TileState:
+  * Inventory getInventory()
+  * Inventory getSnapshotInventory()
+
+TrialSpawner implements TileState:
+  * long getCooldownEnd()
+  * int getCooldownLength()
+  * long getNextSpawnAttempt()
+  * TrialSpawnerConfiguration getNormalConfiguration()
+  * TrialSpawnerConfiguration getOminousConfiguration()
+  * int getRequiredPlayerRange()
+  * Collection getTrackedEntities()
+  * Collection getTrackedPlayers()
+  * boolean isOminous()
+  * boolean isTrackingEntity(Entity)
+  * boolean isTrackingPlayer(Player)
+  * void setCooldownEnd(long)
+  * void setCooldownLength(int)
+  * void setNextSpawnAttempt(long)
+  * void setOminous(boolean)
+  * void setRequiredPlayerRange(int)
+  * void startTrackingEntity(Entity)
+  * void startTrackingPlayer(Player)
+  * void stopTrackingEntity(Entity)
+  * void stopTrackingPlayer(Player)
+
+Vault implements TileState:
+  * boolean addRewardedPlayer(UUID)
+  * double getActivationRange()
+  * Set getConnectedPlayers()
+  * double getDeactivationRange()
+  * ItemStack getDisplayedItem()
+  * LootTable getDisplayedLootTable()
+  * ItemStack getKeyItem()
+  * LootTable getLootTable()
+  * long getNextStateUpdateTime()
+  * Collection getRewardedPlayers()
+  * boolean hasConnectedPlayer(UUID)
+  * boolean hasRewardedPlayer(UUID)
+  * boolean removeRewardedPlayer(UUID)
+  * void setActivationRange(double)
+  * void setDeactivationRange(double)
+  * void setDisplayedItem(ItemStack)
+  * void setDisplayedLootTable(LootTable)
+  * void setKeyItem(ItemStack)
+  * void setLootTable(LootTable)
+  * void setNextStateUpdateTime(long)
+
