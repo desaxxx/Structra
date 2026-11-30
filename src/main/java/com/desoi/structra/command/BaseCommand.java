@@ -1,6 +1,5 @@
 package com.desoi.structra.command;
 
-import com.desoi.structra.Structra;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bukkit.Bukkit;
