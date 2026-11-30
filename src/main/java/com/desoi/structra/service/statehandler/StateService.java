@@ -44,6 +44,7 @@ public class StateService {
         handlers.put(Jukebox.class, new JukeboxState());
         handlers.put(Lectern.class, new LecternState());
         tryPutting("io.papermc.paper.block.MovingPiston", new MovingPistonState());
+        tryPutting("org.bukkit.block.PotentSulfur", new PotentSulfurState());
         tryPutting("org.bukkit.block.SculkCatalyst", new SculkCatalystState());
         handlers.put(SculkSensor.class, new SculkSensorState());
         tryPutting("org.bukkit.block.SculkShrieker", new SculkShriekerState());
