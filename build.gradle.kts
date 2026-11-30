@@ -15,7 +15,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.2.build.+")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.22.2")
     implementation("org.bstats:bstats-bukkit:3.2.1")
 }
