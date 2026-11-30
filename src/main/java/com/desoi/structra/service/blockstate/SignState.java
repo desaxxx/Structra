@@ -42,6 +42,9 @@ public class SignState implements IStateHandler<Sign> {
             }
             node.set("Lines", linesNode);
         }
+        if (minecraft >= 260300) {
+            node.put("OperatorFeaturesAllowed", blockState.isOperatorFeaturesAllowed());
+        }
 
         saveTileState(blockState, node);
     }
@@ -95,6 +98,9 @@ public class SignState implements IStateHandler<Sign> {
                     }
                 }
             }
+        }
+        if (minecraft >= 260300 && node.get("OperatorFeaturesAllowed") instanceof BooleanNode operatorFeaturesAllowedNode) {
+            blockState.setOperatorFeaturesAllowed(operatorFeaturesAllowedNode.asBoolean());
         }
 
         loadToTileState(blockState, node);
