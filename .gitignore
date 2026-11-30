@@ -9,7 +9,6 @@ build/
 
 # Gradle
 .gradle/
-gradle/wrapper/gradle-wrapper.jar
 
 # Maven generated files
 **/dependency-reduced-pom.xml
@@ -19,3 +18,10 @@ gradle/wrapper/gradle-wrapper.jar
 
 # Don't ignore the .gitignore file itself
 !.gitignore
+
+# Local test server
+run/
+dev-plugins/
+
+# Local-only Claude notes (public repo)
+CLAUDE.md

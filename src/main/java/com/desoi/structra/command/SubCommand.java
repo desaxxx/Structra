@@ -24,6 +24,14 @@ public interface SubCommand {
     default boolean hideIfNoPermission() {
         return true;
     }
+    /** Arguments needed including the sub command name itself, e.g. 2 for {@code delete <file>}. */
+    default int minArgs() {
+        return 1;
+    }
+    /** Shown when fewer than {@link #minArgs()} arguments are given. */
+    default String usage() {
+        return "/structra " + getName();
+    }
 
     void execute(CommandSender sender, String[] args);
     Collection<String> suggest(CommandSender sender, String[] args);

@@ -35,6 +35,16 @@ public class PasteCommand implements SubCommand {
     }
 
     @Override
+    public int minArgs() {
+        return 2;
+    }
+
+    @Override
+    public String usage() {
+        return "/structra paste <fileName> [batchSize] [x y z world]";
+    }
+
+    @Override
     public void execute(CommandSender sender, String[] args) {
         String fileName = args[1];
         File file = new File(Structra.getInstance().getSavesFolder(), fileName + Structra.FILE_EXTENSION);

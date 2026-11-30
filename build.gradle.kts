@@ -5,19 +5,51 @@ import java.util.jar.JarFile
 plugins {
     id("java-library")
     id("com.gradleup.shadow") version "9.6.1"
+    id("xyz.jpenilla.run-paper") version "3.1.0"
+}
+
+val testServerVersions = providers.gradleProperty("testServerVersions").get().split(",").map { it.trim() }
+
+val paperApi = providers.gradleProperty("paperApi").getOrElse(testServerVersions.last())
+val paperApiVersion = if (paperApi.startsWith("1.")) "$paperApi-R0.1-SNAPSHOT" else "$paperApi.build.+"
+
+val mockBukkit = "org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.130.0"
+val mockBukkitPaperApi = providers.provider<String> {
+    val dependency = dependencies.create(mockBukkit) as ExternalModuleDependency
+    dependency.isTransitive = false
+    val jar = configurations.detachedConfiguration(dependency).singleFile
+    JarFile(jar).use { "io.papermc.paper:paper-api:" + it.manifest.mainAttributes.getValue("Paper-Version") }
+}
+
+fun serverJava(mc: String): Int {
+    val parts = mc.split(".").map { it.toIntOrNull() ?: 0 }
+    val major = parts.getOrElse(0) { 0 }
+    val minor = parts.getOrElse(1) { 0 }
+    val patch = parts.getOrElse(2) { 0 }
+    return when {
+        major > 1 -> 25
+        minor > 20 || (minor == 20 && patch >= 5) -> 21
+        minor <= 17 -> 16
+        else -> 17
+    }
 }
 
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
-    maven("https://oss.sonatype.org/content/groups/public/")
-    maven("https://jitpack.io")
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
+    compileOnly("org.jspecify:jspecify:1.0.0")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.22.2")
     implementation("org.bstats:bstats-bukkit:3.2.1")
+
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(mockBukkit)
+    testImplementation(mockBukkitPaperApi)
 }
 
 java {
@@ -34,7 +66,17 @@ configurations.all {
 
 tasks {
     withType<JavaCompile> {
+        options.encoding = "UTF-8"
         options.release.set(16)
+    }
+
+    compileTestJava {
+        options.release.set(25)
+    }
+
+    test {
+        useJUnitPlatform()
+        systemProperty("bstats.relocatecheck", "false")
     }
 
     shadowJar {
@@ -45,7 +87,8 @@ tasks {
     }
 
     processResources {
-        val props = mapOf("version" to project.version)
+        val props = mapOf("version" to project.version.toString())
+        inputs.properties(props)
         filesMatching("plugin.yml") {
             expand(props)
         }
@@ -53,6 +96,28 @@ tasks {
 
     build {
         dependsOn(shadowJar)
+    }
+
+    withType<xyz.jpenilla.runpaper.task.RunServer>().configureEach {
+        val mcVersion = providers.gradleProperty("mcVersion").getOrElse(testServerVersions.last())
+        minecraftVersion(mcVersion)
+        runDirectory.set(file(providers.gradleProperty("bootTestDir").getOrElse("run")))
+        javaLauncher.set(project.extensions.getByType<JavaToolchainService>().launcherFor {
+            languageVersion.set(JavaLanguageVersion.of(serverJava(mcVersion)))
+        })
+        jvmArgs("-Xms2G", "-Xmx2G", "-Dcom.mojang.eula.agree=true")
+        pluginJars(fileTree("dev-plugins") { include("*.jar") })
+    }
+
+    register<xyz.jpenilla.runpaper.task.RunServer>("runServerHotswap") {
+        group = "run paper"
+        description = "Runs the test server on JetBrains Runtime for hot reload while debugging."
+        pluginJars(shadowJar.flatMap { it.archiveFile })
+        javaLauncher.set(project.extensions.getByType<JavaToolchainService>().launcherFor {
+            vendor.set(JvmVendorSpec.JETBRAINS)
+            languageVersion.set(JavaLanguageVersion.of(25))
+        })
+        jvmArgs("-XX:+AllowEnhancedClassRedefinition")
     }
 }
 

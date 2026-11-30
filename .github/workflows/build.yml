@@ -1,0 +1,99 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build and test
+        run: ./gradlew build --console=plain
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: build/reports/tests/
+
+      - name: Upload plugin jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: Structra-${{ github.sha }}
+          path: build/libs/*.jar
+          retention-days: 14
+
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.read.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: read
+        name: Read oldest and newest supported versions
+        run: |
+          versions=$(grep '^testServerVersions=' gradle.properties | cut -d= -f2 | tr -d ' \r')
+          first=${versions%%,*}
+          last=${versions##*,}
+          if [ "$first" = "$last" ]; then matrix="[\"$first\"]"; else matrix="[\"$first\",\"$last\"]"; fi
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "Boot-testing on: $matrix"
+
+  # The jar is compiled against the newest supported Paper API (newer blocks are guarded at runtime),
+  # so the boot test on the oldest version is what proves the plugin still loads and enables there.
+  boot-test:
+    needs: [ build, versions ]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ${{ fromJSON(needs.versions.outputs.matrix) }}
+    name: boot-test (${{ matrix.mc }})
+    steps:
+      - uses: actions/checkout@v7
+
+      # Old servers need an older Java (1.17.x: 16, 1.18-1.20.4: 17, 1.20.5-1.21.x: 21); the last one
+      # is the default.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            16
+            17
+            21
+            25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Cache run-paper downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/.gradle/caches/run-task-jars
+          key: run-paper-${{ matrix.mc }}-${{ hashFiles('build.gradle.kts') }}
+          restore-keys: run-paper-${{ matrix.mc }}-
+
+      - name: Boot Paper ${{ matrix.mc }} with the plugin
+        run: scripts/boot-test.sh "${{ matrix.mc }}"
+
+      - name: Upload server log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: boot-test-log-${{ matrix.mc }}
+          path: build/boot-test/*.log

@@ -3,6 +3,10 @@ version: '${version}'
 main: com.desoi.structra.Structra
 api-version: '1.17'
 authors: [ desaxx, aysihuniks ]
+commands:
+  structra:
+    description: Structra structure tools.
+    usage: /structra <tool|pos1|pos2|write|paste|pasteHistory|delete>
 permissions:
   structra.admin:
     default: op

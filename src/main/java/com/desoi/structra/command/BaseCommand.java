@@ -1,9 +1,10 @@
 package com.desoi.structra.command;
 
-import io.papermc.paper.command.brigadier.BasicCommand;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.permissions.Permission;
 import org.bukkit.plugin.PluginManager;
 import org.jspecify.annotations.NullMarked;
@@ -12,24 +13,24 @@ import org.jspecify.annotations.Nullable;
 import java.util.*;
 
 @NullMarked
-public abstract class BaseCommand implements BasicCommand {
+public abstract class BaseCommand implements CommandExecutor, TabCompleter {
 
     private final Map<String, SubCommand> subCommands = new HashMap<>();
 
     protected BaseCommand() {}
 
     protected void register(SubCommand subCommand) {
-        subCommands.put(subCommand.getName(), subCommand);
-        if (!subCommand.aliases().isEmpty()) {
-            subCommand.aliases().forEach(alias -> subCommands.put(alias, subCommand));
-        }
+        subCommands.put(key(subCommand.getName()), subCommand);
+        subCommand.aliases().forEach(alias -> subCommands.put(key(alias), subCommand));
     }
 
     protected void unregister(SubCommand subCommand) {
-        subCommands.remove(subCommand.getName());
-        if (!subCommand.aliases().isEmpty()) {
-            subCommand.aliases().forEach(subCommands::remove);
-        }
+        subCommands.remove(key(subCommand.getName()));
+        subCommand.aliases().forEach(alias -> subCommands.remove(key(alias)));
+    }
+
+    private static String key(String name) {
+        return name.toLowerCase(Locale.ROOT);
     }
 
     protected void registerPermissions() {
@@ -47,7 +48,7 @@ public abstract class BaseCommand implements BasicCommand {
     }
 
     protected @Nullable SubCommand getSubCommand(String name) {
-        return subCommands.get(name);
+        return subCommands.get(key(name));
     }
 
     protected Set<SubCommand> getSubCommands() {
@@ -59,23 +60,36 @@ public abstract class BaseCommand implements BasicCommand {
     }
 
     @Override
-    public Collection<String> suggest(CommandSourceStack source, String[] args) {
-        String subCommandArg = args.length > 0 ? args[0].toLowerCase(Locale.ROOT) : "";
+    public final boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        execute(sender, args);
+        return true;
+    }
 
-        if(args.length == 0 || args.length == 1) {
+    protected abstract void execute(CommandSender sender, String[] args);
+
+    @Override
+    public final List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        return new ArrayList<>(suggest(sender, args));
+    }
+
+    protected Collection<String> suggest(CommandSender sender, String[] args) {
+        String subCommandArg = args.length > 0 ? key(args[0]) : "";
+
+        if(args.length <= 1) {
             return subCommands.entrySet().stream()
                     .filter(entry -> entry.getKey().startsWith(subCommandArg))
-                    .filter(entry -> showTabComplete(source.getSender(), entry.getValue()))
+                    .filter(entry -> showTabComplete(sender, entry.getValue()))
                     .map(Map.Entry::getKey)
+                    .sorted()
                     .toList();
         }
 
         SubCommand subCommand = subCommands.get(subCommandArg);
-        if(!showTabComplete(source.getSender(), subCommand)) {
+        if(subCommand == null || !showTabComplete(sender, subCommand)) {
             return List.of();
         }
 
-        return subCommand.suggest(source.getSender(), args);
+        return subCommand.suggest(sender, args);
     }
 
     protected boolean showTabComplete(CommandSender sender, @Nullable SubCommand subCommand) {
@@ -83,10 +97,8 @@ public abstract class BaseCommand implements BasicCommand {
             return false;
         }
 
-        if(subCommand.getPermission() != null && !sender.hasPermission(subCommand.getPermission()) && subCommand.hideIfNoPermission()) {
-            return false;
-        }
-
-        return true;
+        return subCommand.getPermission() == null
+                || sender.hasPermission(subCommand.getPermission())
+                || !subCommand.hideIfNoPermission();
     }
 }

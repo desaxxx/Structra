@@ -1,21 +1,15 @@
 package com.desoi.structra.command;
 
-import com.desoi.structra.util.Util;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
-import java.util.List;
 import java.util.Locale;
 
 /**
  * @since 1.0-SNAPSHOT
  */
+@NullMarked
 public class MainCommand extends BaseCommand {
 
     /**
@@ -70,8 +64,7 @@ public class MainCommand extends BaseCommand {
     }
 
     @Override
-    public void execute(CommandSourceStack source, String[] args) {
-        CommandSender sender = source.getSender();
+    protected void execute(CommandSender sender, String[] args) {
         if(args.length == 0) {
             sender.sendMessage("Invalid command.");
             return;
@@ -90,6 +83,11 @@ public class MainCommand extends BaseCommand {
 
         if(subCommand.getPermission() != null && !sender.hasPermission(subCommand.getPermission())) {
             sender.sendMessage("You do not have permission to use this command.");
+            return;
+        }
+
+        if(args.length < subCommand.minArgs()) {
+            sender.sendMessage("Usage: " + subCommand.usage());
             return;
         }
 
