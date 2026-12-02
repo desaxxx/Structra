@@ -15,12 +15,21 @@ Async, time-based schematic loader and saver for Paper.
 | `/structra tool` | Wand item for pos1 (L-click) and pos2 (R-click) |
 | `/structra pos1 [x y z world]` | Sets selection position 1 |
 | `/structra pos2 [x y z world]` | Sets selection position 2 |
-| `/structra write <name> [batchSize] [x y z world]` | Saves the selected region |
-| `/structra paste <name> [batchSize] [x y z world]` | Pastes the structure |
-| `/structra pasteHistory <name> [batchSize]` | Pastes from history |
+| `/structra write <name> [batchSize] [x y z world] [flags]` | Saves the selected region |
+| `/structra paste <name> [batchSize] [x y z world] [flags]` | Pastes the structure |
+| `/structra pasteHistory <name> [batchSize]` | Undoes a paste by pasting its history |
 | `/structra delete <name>` | Deletes saved structure |
 
 $\color{lightgreen}{\textsf{ batchSize (optional): Number of blocks processed per period (default: 50). }}$
+
+Flags can go anywhere after the name:
+
+| Flag | Commands | Description |
+| :--- | :--- | :--- |
+| `--rotate <90\|180\|270>` (`-r`) | paste | Rotates the structure clockwise |
+| `--skipHistory` | paste | Saves no history, so the paste cannot be undone |
+| `--skipDecorations` | write, paste | Leaves out armor stands, item frames, paintings, displays, boats, minecarts, leash knots, interactions and end crystals |
+| `--skipEntities` | write, paste | Leaves out all other entities (mobs, animals, ...) |
 
 ### Undo (`pasteHistory`)
 
