@@ -553,4 +553,44 @@ class UndoTest {
         runUntil(() -> !HistoryLocks.isLocked(history));
         assertTrue(read(historyFiles().get(0)).has("SpawnedEntities"));
     }
+
+    // --- entities changed while the history was written ---
+
+    @Test
+    void entityEnteringTheAreaBeforeThePasteIsAddedToTheHistory() {
+        StructureLoader loader = sampleLoader(1000);
+        StructurePasteTask task = loader.createPasteTask();
+        List<Entity> late = new ArrayList<>();
+        loader.saveHistory(() -> {
+            late.add(world.spawnEntity(new Location(world, 101.5, 64, 101.5), EntityType.ARMOR_STAND));
+            task.execute();
+        });
+        String history = loader.getHistoryName();
+        runUntil(() -> !HistoryLocks.isLocked(history));
+
+        JsonNode saved = savedEntitiesByUuid(historyFiles().get(0)).get(late.get(0).getUniqueId().toString());
+        assertNotNull(saved, "history entities: " + read(historyFiles().get(0)).path("Entities"));
+        assertEquals(0.5, saved.path("Offset").path("x").asDouble(), 1e-6);
+
+        late.get(0).remove(); // destroyed by the paste
+        undo(history);
+        assertEquals(List.of("ARMOR_STAND"), types(pastedArea()));
+    }
+
+    @Test
+    void entityGoneBeforeThePasteIsDroppedFromTheHistory() {
+        Entity leaving = world.spawnEntity(new Location(world, 101.5, 64, 101.5), EntityType.ARMOR_STAND);
+        StructureLoader loader = sampleLoader(1000);
+        StructurePasteTask task = loader.createPasteTask();
+        loader.saveHistory(() -> {
+            leaving.remove(); // not the paste's doing
+            task.execute();
+        });
+        String history = loader.getHistoryName();
+        runUntil(() -> !HistoryLocks.isLocked(history));
+
+        assertFalse(savedEntitiesByUuid(historyFiles().get(0)).containsKey(leaving.getUniqueId().toString()));
+        undo(history);
+        assertEquals(List.of(), pastedArea());
+    }
 }
