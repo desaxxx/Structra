@@ -2,6 +2,7 @@ package com.desoi.structra.command;
 
 import com.desoi.structra.Structra;
 import com.desoi.structra.history.HistoryFile;
+import com.desoi.structra.history.HistoryLocks;
 import com.desoi.structra.loader.StructureLoader;
 import com.desoi.structra.model.BlockTraversalOrder;
 import com.desoi.structra.model.StructraException;
@@ -47,6 +48,11 @@ public class PasteHistoryCommand implements SubCommand {
         }
         if(!file.exists()) {
             Util.tell(sender, "&cFile doesn't exist.");
+            return;
+        }
+
+        if(HistoryLocks.isLocked(fileName)) {
+            Util.tell(sender, "&cHistory '" + fileName + "' is still being pasted or undone.");
             return;
         }
 

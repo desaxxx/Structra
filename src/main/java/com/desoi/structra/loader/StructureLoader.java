@@ -2,6 +2,7 @@ package com.desoi.structra.loader;
 
 import com.desoi.structra.Structra;
 import com.desoi.structra.history.HistoryFile;
+import com.desoi.structra.history.HistoryLocks;
 import com.desoi.structra.model.BlockTraversalOrder;
 import com.desoi.structra.model.IInform;
 import com.desoi.structra.model.Position;
@@ -161,6 +162,7 @@ public class StructureLoader implements IInform {
         long now = Math.max(System.currentTimeMillis(), lastHistoryMillis+1);
         lastHistoryMillis = now;
         this.historyName = String.format("history_%s", new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss-SSS").format(new Date(now)));
+        HistoryLocks.lock(historyName);
         File file = new File(Structra.getInstance().getHistoryFolder(), historyName + Structra.FILE_EXTENSION);
 
         StructureWriter writer = new StructureWriter(file, executor, minPosition, maxPosition, originLocation, delayTicks, periodTicks, batchSize, EntityOptions.ALL, true);
