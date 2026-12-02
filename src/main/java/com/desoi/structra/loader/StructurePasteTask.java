@@ -223,17 +223,17 @@ public class StructurePasteTask implements IInform {
                     Block block = world.getBlockAt(blockPosition.getX(), blockPosition.getY(), blockPosition.getZ());
 
                     short id = structureLoader.getReorderedBlockDataNode().get(index) instanceof NumericNode idNode ? idNode.shortValue() : -1;
-                    if(id == -1) {
+                    boolean blockRead = id != -1;
+                    if(!blockRead) {
                         Util.tell(structureLoader.getExecutor(), String.format("There was an error reading BlockData id for index '%s'", index));
-                        continue;
-                    }
-
-                    BlockData bData = id >= 0 && id < palette.length ? palette[id] : null;
-                    if(bData != null) {
-                        block.setBlockData(bData, false); // false -> no physics
                     } else {
-                        Util.tell(structureLoader.getExecutor(), String.format("There was an error reading BlockData for index '%s'", index));
-                        block.setType(Material.AIR, false);
+                        BlockData bData = id >= 0 && id < palette.length ? palette[id] : null;
+                        if(bData != null) {
+                            block.setBlockData(bData, false); // false -> no physics
+                        } else {
+                            Util.tell(structureLoader.getExecutor(), String.format("There was an error reading BlockData for index '%s'", index));
+                            block.setType(Material.AIR, false);
+                        }
                     }
 
                     if(!hasExtras) continue;
@@ -243,12 +243,9 @@ public class StructurePasteTask implements IInform {
                     Position fileCoord = structureLoader.getBlockTraversalOrder().inverseRotate(relative, structureLoader.getRotation(), structureLoader.getStructureFile().getXSize(), structureLoader.getStructureFile().getZSize());
                     String positionKey = fileCoord.separatedByComma();
 
-                    if(tileEntitiesNode.get(positionKey) instanceof ObjectNode tileEntity) {
-                        BlockState blockState = block.getState();
-                        IStateHandler<BlockState> handler = StateService.getHandler(blockState);
-                        if(handler != null) {
-                            handler.loadTo(blockState, tileEntity);
-                        }
+                    // the block left as it was may not match the saved block state; its entities are still placed
+                    if(blockRead && tileEntitiesNode.get(positionKey) instanceof ObjectNode tileEntity) {
+                        loadBlockState(block, tileEntity, positionKey);
                     }
 
                     List<PendingEntity> waiting = pendingByKey.remove(positionKey);
@@ -394,6 +391,18 @@ public class StructurePasteTask implements IInform {
             return copy;
         } catch (IllegalArgumentException e) {
             return entityNode;
+        }
+    }
+
+    private static void loadBlockState(Block block, ObjectNode tileEntity, String positionKey) {
+        BlockState blockState = block.getState();
+        IStateHandler<BlockState> handler = StateService.getHandler(blockState);
+        if (handler == null) return;
+        try {
+            handler.loadTo(blockState, tileEntity);
+        } catch (RuntimeException e) {
+            // one block state must not stop the paste: the batch would repeat every period and never finish
+            Structra.getInstance().getLogger().log(Level.WARNING, "Failed to load %s at %s".formatted(handler.name(), positionKey), e);
         }
     }
 
