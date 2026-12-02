@@ -2,12 +2,14 @@ package com.desoi.structra.command;
 
 import com.desoi.structra.Structra;
 import com.desoi.structra.history.HistoryFile;
+import com.desoi.structra.history.HistoryLocks;
 import com.desoi.structra.history.UndoneHistories;
 import com.desoi.structra.listener.LegacyUndoneEntityListener;
 import com.desoi.structra.listener.UndoneEntityListener;
 import com.destroystokyo.paper.event.entity.EntityAddToWorldEvent;
 import com.desoi.structra.loader.StructureFile;
 import com.desoi.structra.loader.StructureLoader;
+import com.desoi.structra.loader.StructurePasteTask;
 import com.desoi.structra.model.BlockTraversalOrder;
 import com.desoi.structra.model.Position;
 import com.desoi.structra.service.entityhandler.EntityOptions;
@@ -503,5 +505,52 @@ class UndoTest {
     void mobsArePastedWithoutRandomizedData() {
         paste();
         assertEquals(Boolean.FALSE, ((EntityTestWorld) world).randomizeData.get(EntityType.ZOMBIE));
+    }
+
+    // --- history locks ---
+
+    private StructureLoader sampleLoader(int batchSize) {
+        File sample = new File(plugin.getSavesFolder(), "sample" + Structra.FILE_EXTENSION);
+        return new StructureLoader(new StructureFile(sample), player, 0, 1, batchSize, new Location(world, 100, 64, 100), BlockTraversalOrder.DEFAULT, EntityOptions.ALL);
+    }
+
+    @Test
+    void undoIsRefusedWhileItsPasteIsRunning() {
+        StructureLoader loader = sampleLoader(1);
+        StructurePasteTask task = loader.createPasteTask();
+        loader.saveHistory(task::execute);
+        String history = loader.getHistoryName();
+        runUntil(() -> task.isRunning());
+        drainMessages();
+
+        player.performCommand("structra pasteHistory " + history + " 1000");
+
+        drainMessages();
+        assertTrue(messages.stream().anyMatch(m -> m.contains("still being pasted or undone")), "messages: " + messages);
+        runUntil(() -> !HistoryLocks.isLocked(history));
+        undo(history);
+        assertEquals(List.of(), pastedArea());
+    }
+
+    @Test
+    void secondUndoOfTheSameHistoryIsRefusedWhileTheFirstRuns() {
+        paste();
+        String history = onlyHistoryName();
+        player.performCommand("structra pasteHistory " + history + " 1");
+        messages.clear();
+
+        player.performCommand("structra pasteHistory " + history + " 1");
+
+        drainMessages();
+        assertTrue(messages.stream().anyMatch(m -> m.contains("still being pasted or undone")), "messages: " + messages);
+        runUntil(() -> !HistoryLocks.isLocked(history));
+    }
+
+    @Test
+    void historyIsUnlockedOnceThePasteUpdatedIt() {
+        paste();
+        String history = onlyHistoryName();
+        runUntil(() -> !HistoryLocks.isLocked(history));
+        assertTrue(read(historyFiles().get(0)).has("SpawnedEntities"));
     }
 }
