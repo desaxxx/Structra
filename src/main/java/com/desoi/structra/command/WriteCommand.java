@@ -10,14 +10,14 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.util.Collection;
 import java.util.List;
 
-@NullMarked
+@NotNullByDefault
 public class WriteCommand implements SubCommand {
 
     @Override
@@ -41,14 +41,15 @@ public class WriteCommand implements SubCommand {
     }
 
     @Override
-    public void execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, CommandArgs parsed) {
+        List<String> args = parsed.args();
         Position position1 = Cache.getSelections(sender).getPosition1();
         Position position2 = Cache.getSelections(sender).getPosition2();
         if(position1 == null || position2 == null) {
             Util.tell(sender, "&cYou have missing positions.");
             return;
         }
-        String fileName = args[1];
+        String fileName = args.get(1);
         File file = new File(Structra.getInstance().getSavesFolder(), fileName + Structra.FILE_EXTENSION);
         if(file.exists()) {
             Util.tell(sender, "&cFile already exists, you can't overwrite it.");
@@ -60,30 +61,30 @@ public class WriteCommand implements SubCommand {
         int x, y, z;
         World world;
         if(sender instanceof Player player) {
-            if(args.length > 2) {
-                batchSize = Util.parseInt(args[2], batchSize);
+            if(args.size() > 2) {
+                batchSize = Util.parseInt(args.get(2), batchSize);
             }
             x = player.getLocation().getBlockX();
             y = player.getLocation().getBlockY();
             z = player.getLocation().getBlockZ();
             world = player.getWorld();
-            if(args.length > 6) {
-                x = Util.parseInt(args[3], 0);
-                y = Util.parseInt(args[4], 0);
-                z = Util.parseInt(args[5], 0);
-                world = Bukkit.getWorld(args[6]);
+            if(args.size() > 6) {
+                x = Util.parseInt(args.get(3), 0);
+                y = Util.parseInt(args.get(4), 0);
+                z = Util.parseInt(args.get(5), 0);
+                world = Bukkit.getWorld(args.get(6));
             }
         }else {
-            if(args.length < 6) {
+            if(args.size() < 6) {
                 Util.tell(sender, "&cUsage: /structra write <fileName> <x> <y> <z> <world> [<batchSize>]");
                 return;
             }
-            x = Util.parseInt(args[2], 0);
-            y = Util.parseInt(args[3], 0);
-            z = Util.parseInt(args[4], 0);
-            world = Bukkit.getWorld(args[5]);
-            if(args.length > 6) {
-                batchSize = Util.parseInt(args[6], batchSize);
+            x = Util.parseInt(args.get(2), 0);
+            y = Util.parseInt(args.get(3), 0);
+            z = Util.parseInt(args.get(4), 0);
+            world = Bukkit.getWorld(args.get(5));
+            if(args.size() > 6) {
+                batchSize = Util.parseInt(args.get(6), batchSize);
             }
         }
         if(world == null) {

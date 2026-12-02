@@ -13,15 +13,17 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
-@NullMarked
+@NotNullByDefault
 public class PasteCommand implements SubCommand {
 
     @Override
@@ -45,45 +47,65 @@ public class PasteCommand implements SubCommand {
     }
 
     @Override
-    public void execute(CommandSender sender, String[] args) {
-        String fileName = args[1];
+    public Set<String> valuedFlags() {
+        return Set.of("--rotate");
+    }
+
+    @Override
+    public Map<String, String> flagAliases() {
+        return Map.of("-r", "--rotate");
+    }
+
+    @Override
+    public void execute(CommandSender sender, CommandArgs parsed) {
+        List<String> args = parsed.args();
+        String fileName = args.get(1);
         File file = new File(Structra.getInstance().getSavesFolder(), fileName + Structra.FILE_EXTENSION);
         if(!file.exists()) {
             Util.tell(sender, "&cFile doesn't exist.");
             return;
         }
 
-        boolean skipHistory = Arrays.asList(args).contains("--skipHistory");
-        Rotation rotation = parseRotation(args);
+        boolean skipHistory = parsed.has("--skipHistory");
+        Rotation rotation = Rotation.NONE;
+        String rotateValue = parsed.value("--rotate");
+        if(rotateValue != null) {
+            Rotation matched = matchRotation(rotateValue);
+            if(matched == null) {
+                Util.tell(sender, "&cInvalid rotation '" + rotateValue + "'. Use 90, 180 or 270.");
+                return;
+            }
+            rotation = matched;
+        }
 
         int batchSize = 50;
         int x, y, z;
         World world;
         if(sender instanceof Player player) {
-            if(args.length > 2) {
-                batchSize = Util.parseInt(args[2], batchSize);
+            if(args.size() > 2) {
+                batchSize = Util.parseInt(args.get(2), batchSize);
             }
             x = player.getLocation().getBlockX();
             y = player.getLocation().getBlockY();
             z = player.getLocation().getBlockZ();
             world = player.getWorld();
-            if(args.length > 6) {
-                x = Util.parseInt(args[3], 0);
-                y = Util.parseInt(args[4], 0);
-                z = Util.parseInt(args[5], 0);
-                world = Bukkit.getWorld(args[6]);
+            if(args.size() > 6) {
+                x = Util.parseInt(args.get(3), 0);
+                y = Util.parseInt(args.get(4), 0);
+                z = Util.parseInt(args.get(5), 0);
+                world = Bukkit.getWorld(args.get(6));
             }
         }else {
-            if(args.length < 6) {
+            if(args.size() < 6) {
                 Util.tell(sender, "&cUsage: /structra paste <fileName> <x> <y> <z> <world> [<batchSize>]");
                 return;
             }
-            x = Util.parseInt(args[2], 0);
-            y = Util.parseInt(args[3], 0);
-            z = Util.parseInt(args[4], 0);
-            world = Bukkit.getWorld(args[5]);
-            if(args.length > 6) {
-                batchSize = Util.parseInt(args[6], batchSize);
+            x = Util.parseInt(args.get(2), 0);
+            y = Util.parseInt(args.get(3), 0);
+            z = Util.parseInt(args.get(4), 0);
+            world = Bukkit.getWorld(args.get(5));
+            if(args.size() > 6) {
+                batchSize = Util.parseInt(args.get(6), batchSize);
             }
         }
         if(world == null) {
@@ -112,29 +134,13 @@ public class PasteCommand implements SubCommand {
         Util.tell(sender, "&aLoading Structure...");
     }
 
-    private Rotation parseRotation(String[] args) {
-        for (int i = 0; i < args.length; i++) {
-            String arg = args[i];
-
-            if (arg.startsWith("--rotate=") || arg.startsWith("-r=")) {
-                String val = arg.substring(arg.indexOf('=') + 1);
-                return matchRotation(val);
-            }
-
-            if (arg.equalsIgnoreCase("--rotate") || arg.equalsIgnoreCase("-r")) {
-                if (i + 1 < args.length) {
-                    return matchRotation(args[i + 1]);
-                }
-            }
-        }
-        return Rotation.NONE;
-    }
-    private Rotation matchRotation(String value) {
-        return switch (value.toUpperCase()) {
+    private @Nullable Rotation matchRotation(String value) {
+        return switch (value.toUpperCase(Locale.ROOT)) {
+            case "0", "NONE" -> Rotation.NONE;
             case "90", "CW_90", "RIGHT" -> Rotation.CW_90;
             case "180", "CW_180", "BACK" -> Rotation.CW_180;
             case "270", "CW_270", "LEFT" -> Rotation.CW_270;
-            default -> Rotation.NONE;
+            default -> null;
         };
     }
 

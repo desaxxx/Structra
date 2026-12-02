@@ -7,14 +7,14 @@ import com.desoi.structra.model.BlockTraversalOrder;
 import com.desoi.structra.model.StructraException;
 import com.desoi.structra.util.Util;
 import org.bukkit.command.CommandSender;
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.util.Collection;
 import java.util.List;
 
-@NullMarked
+@NotNullByDefault
 public class PasteHistoryCommand implements SubCommand {
 
     @Override
@@ -38,8 +38,8 @@ public class PasteHistoryCommand implements SubCommand {
     }
 
     @Override
-    public void execute(CommandSender sender, String[] args) {
-        String fileName = args[1];
+    public void execute(CommandSender sender, CommandArgs args) {
+        String fileName = args.args().get(1);
         File file = new File(Structra.getInstance().getHistoryFolder(), fileName + Structra.FILE_EXTENSION);
         if(!file.exists()) {
             Util.tell(sender, "&cFile doesn't exist.");
@@ -47,8 +47,8 @@ public class PasteHistoryCommand implements SubCommand {
         }
 
         int batchSize = 50;
-        if(args.length > 2) {
-            batchSize = Util.parseInt(args[2], batchSize);
+        if(args.size() > 2) {
+            batchSize = Util.parseInt(args.args().get(2), batchSize);
         }
 
         try {
