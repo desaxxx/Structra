@@ -4,7 +4,6 @@ import com.desoi.structra.service.statehandler.IStateHandler;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.bukkit.block.PotentSulfur;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
 
 public class PotentSulfurState implements IStateHandler<PotentSulfur> {
 
@@ -14,12 +13,12 @@ public class PotentSulfurState implements IStateHandler<PotentSulfur> {
     }
 
     @Override
-    public void save(@NonNull PotentSulfur blockState, @NotNull ObjectNode node) {
+    public void save(@NotNull PotentSulfur blockState, @NotNull ObjectNode node) {
         saveTileState(blockState, node);
     }
 
     @Override
-    public void loadTo(@NonNull PotentSulfur blockState, ObjectNode node) {
+    public void loadTo(@NotNull PotentSulfur blockState, ObjectNode node) {
         loadToTileState(blockState, node);
     }
 }
