@@ -63,7 +63,7 @@ public class StructureWriter implements IInform {
         Validate.notNull(originLocation.getWorld(), "Origin world cannot be null.");
         Validate.validate(delayTicks >= 0, "Delay ticks cannot be negative.");
         Validate.validate(periodTicks >= 0, "Period ticks cannot be negative.");
-        Validate.validate(batchSize > 0, "Batch size cannot be non-positive.");
+        Validate.validate(batchSize > 0, "Batch size must be positive.");
 
         this.file = file;
         this.root = JsonHelper.OBJECT_MAPPER.createObjectNode();

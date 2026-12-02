@@ -2,6 +2,7 @@ package com.desoi.structra.command;
 
 import com.desoi.structra.Structra;
 import com.desoi.structra.model.Position;
+import com.desoi.structra.model.StructraException;
 import com.desoi.structra.service.Cache;
 import com.desoi.structra.service.entityhandler.EntityOptions;
 import com.desoi.structra.util.Util;
@@ -108,7 +109,13 @@ public class WriteCommand implements SubCommand {
         }
         Location originLocation = new Location(world, x, y, z);
 
-        StructureWriter structureWriter = new StructureWriter(file, sender, position1, position2, originLocation, 0, 20, batchSize, entityOptions, false);
+        StructureWriter structureWriter;
+        try {
+            structureWriter = new StructureWriter(file, sender, position1, position2, originLocation, 0, 20, batchSize, entityOptions, false);
+        } catch (StructraException e) {
+            Util.tellError(sender, e);
+            return;
+        }
         structureWriter.createWriteTask().execute();
         Util.tell(sender, "&aWriting Structure...");
     }
