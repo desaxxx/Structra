@@ -48,6 +48,7 @@ public class StructureWriter implements IInform {
     private final int periodTicks;
     private final int batchSize;
     private final EntityOptions entityOptions; // TODO: need builder class to modify instead of a huge constructor
+    private final boolean historyWriter;
 
     private final @NotNull LinkedList<Position> positions;
     private long startNanoTime;
@@ -105,7 +106,8 @@ public class StructureWriter implements IInform {
         this.delayTicks = delayTicks;
         this.periodTicks = periodTicks;
         this.batchSize = batchSize;
-        this.entityOptions = historyWriter ? EntityOptions.NONE : (entityOptions == null ? EntityOptions.ALL : entityOptions);
+        this.entityOptions = historyWriter ? EntityOptions.ALL : (entityOptions == null ? EntityOptions.ALL : entityOptions);
+        this.historyWriter = historyWriter;
 
         this.positions = new LinkedList<>(BLOCK_TRAVERSAL_ORDER.getPositions(minPosition, maxPosition));
     }
@@ -226,6 +228,10 @@ public class StructureWriter implements IInform {
 
     public EntityOptions getEntityOptions() {
         return entityOptions;
+    }
+
+    public boolean isHistoryWriter() {
+        return historyWriter;
     }
 
     public @NotNull LinkedList<Position> getPositions() {

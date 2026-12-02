@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.NotNullByDefault;
@@ -20,6 +21,8 @@ import java.util.List;
 import java.util.UUID;
 
 public class HistoryFile extends StructureFile {
+
+    public static final NamespacedKey HISTORY_TAG = new NamespacedKey("structra", "history");
 
     protected final @NotNull Location originLocation;
     protected final @NotNull World originWorld;

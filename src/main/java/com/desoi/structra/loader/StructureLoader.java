@@ -105,7 +105,7 @@ public class StructureLoader implements IInform {
     }
 
     public StructureLoader(HistoryFile historyFile, CommandSender executor, int delayTicks, int periodTicks, int batchSize, BlockTraversalOrder blockTraversalOrder) {
-        this(historyFile, executor, delayTicks, periodTicks, batchSize, historyFile.getOriginLocation(), blockTraversalOrder, EntityOptions.NONE);
+        this(historyFile, executor, delayTicks, periodTicks, batchSize, historyFile.getOriginLocation(), blockTraversalOrder, EntityOptions.ALL);
     }
 
     @Override
@@ -163,7 +163,7 @@ public class StructureLoader implements IInform {
         this.historyName = String.format("history_%s", new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss-SSS").format(new Date(now)));
         File file = new File(Structra.getInstance().getHistoryFolder(), historyName + Structra.FILE_EXTENSION);
 
-        StructureWriter writer = new StructureWriter(file, executor, minPosition, maxPosition, originLocation, delayTicks, periodTicks, batchSize, EntityOptions.NONE, true);
+        StructureWriter writer = new StructureWriter(file, executor, minPosition, maxPosition, originLocation, delayTicks, periodTicks, batchSize, EntityOptions.ALL, true);
         StructureWriteTask writerTask = writer.createWriteTask();
         writerTask.setSilent(true);
         writerTask.execute(completeTask);

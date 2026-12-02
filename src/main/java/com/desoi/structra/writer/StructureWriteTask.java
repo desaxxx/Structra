@@ -1,6 +1,7 @@
 package com.desoi.structra.writer;
 
 import com.desoi.structra.Structra;
+import com.desoi.structra.history.HistoryFile;
 import com.desoi.structra.model.Position;
 import com.desoi.structra.model.IInform;
 import com.desoi.structra.service.entityhandler.EntityCategory;
@@ -24,6 +25,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.BoundingBox;
 import org.jetbrains.annotations.NotNull;
@@ -142,12 +144,18 @@ public class StructureWriteTask implements IInform {
                         ArrayNode nearbyNode = JsonHelper.OBJECT_MAPPER.createArrayNode();
 
                         for (Entity entity : entities) {
+                            if (!entity.isValid()) continue;
                             IEntityHandler<Entity> entityHandler = EntityService.getHandler(entity.getType());
                             if (entityHandler == null) continue;
                             Location loc = entity.getLocation();
 
                             ObjectNode entityNode = nearbyNode.addObject();
                             entityNode.put("Type", entity.getType().name());
+                            if (structureWriter.isHistoryWriter()) {
+                                entityNode.put("UUID", entity.getUniqueId().toString());
+                                String historyTag = entity.getPersistentDataContainer().get(HistoryFile.HISTORY_TAG, PersistentDataType.STRING);
+                                if (historyTag != null) entityNode.put("HistoryTag", historyTag);
+                            }
                             ObjectNode offsetNode = entityNode.putObject("Offset");
                             offsetNode.put("x", loc.getX() - blockLocation.getX());
                             offsetNode.put("y", loc.getY() - blockLocation.getY());

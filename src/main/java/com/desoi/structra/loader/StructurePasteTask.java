@@ -31,9 +31,11 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.BoundingBox;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Method;
 import java.util.*;
 
 /**
@@ -41,12 +43,14 @@ import java.util.*;
  */
 public class StructurePasteTask implements IInform {
 
-    private static final NamespacedKey HISTORY_TAG = new NamespacedKey("structra","history");
+    private static final NamespacedKey HISTORY_TAG = HistoryFile.HISTORY_TAG;
+    private static final @Nullable Method IS_ENTITIES_LOADED = findIsEntitiesLoaded();
 
     private final @NotNull StructureLoader structureLoader;
 
     private long startNanoTime;
     private final List<UUID> spawnedEntities = new ArrayList<>();
+    private final Map<String, UUID> restoredEntities = new HashMap<>();
     private int entityCount;
 
     private static final class PendingEntity {
@@ -54,14 +58,16 @@ public class StructurePasteTask implements IInform {
         private final ObjectNode node;
         private final String ownKey;
         private final Set<String> dependencies;
+        private final @Nullable UUID originalId; // history paste only: the entity this node restores
         private int remaining;
         private Location location;
 
-        private PendingEntity(IEntityHandler<Entity> handler, ObjectNode node, String ownKey, Set<String> dependencies) {
+        private PendingEntity(IEntityHandler<Entity> handler, ObjectNode node, String ownKey, Set<String> dependencies, @Nullable UUID originalId) {
             this.handler = handler;
             this.node = node;
             this.ownKey = ownKey;
             this.dependencies = dependencies;
+            this.originalId = originalId;
             this.remaining = dependencies.size();
         }
     }
@@ -184,6 +190,7 @@ public class StructurePasteTask implements IInform {
                         inform(String.format("&ePasting Structra to world '%s'... (%.1f%%)", structureLoader.getOriginWorld().getName(), ratio*100));
                         inform(String.format("&aPasted '%d blocks and %d entities' to world '%s' in %d ms", size, entityCount, structureLoader.getOriginWorld().getName(), elapsedMS));
                         saveSpawnedEntities();
+                        saveRestoredEntities();
                         running = false;
                         completeTask.run();
                         return;
@@ -248,6 +255,7 @@ public class StructurePasteTask implements IInform {
     private List<PendingEntity> collectPendingEntities(ObjectNode entitiesNode) {
         List<PendingEntity> pendingEntities = new ArrayList<>();
         StructureFile file = structureLoader.getStructureFile();
+        boolean history = file.isHistoryFile();
         for (Map.Entry<String, JsonNode> entry : entitiesNode.properties()) {
             if (!(entry.getValue() instanceof ArrayNode entityList)) continue;
             String ownKey = entry.getKey();
@@ -263,6 +271,12 @@ public class StructurePasteTask implements IInform {
                 IEntityHandler<Entity> handler = EntityService.getHandler(type);
                 if (handler == null) continue;
 
+                UUID originalId = null;
+                if (history) {
+                    originalId = parseUuid(entityNode.get("UUID"));
+                    if (originalId == null) continue;
+                }
+
                 Set<String> dependencies = new LinkedHashSet<>();
                 dependencies.add(ownKey);
                 if (own != null) {
@@ -274,10 +288,37 @@ public class StructurePasteTask implements IInform {
                         dependencies.add(dependency.separatedByComma());
                     }
                 }
-                pendingEntities.add(new PendingEntity(handler, entityNode, ownKey, dependencies));
+                pendingEntities.add(new PendingEntity(handler, entityNode, ownKey, dependencies, originalId));
             }
         }
         return pendingEntities;
+    }
+
+    private static @Nullable UUID parseUuid(@Nullable JsonNode node) {
+        if (!(node instanceof TextNode textNode)) return null;
+        try {
+            return UUID.fromString(textNode.asText());
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private static @Nullable Method findIsEntitiesLoaded() {
+        try {
+            return Chunk.class.getMethod("isEntitiesLoaded");
+        } catch (NoSuchMethodException e) {
+            return null;
+        }
+    }
+
+    /** Whether the entities of the chunk at the location are loaded. Assumes so where the API cannot tell (1.17). */
+    private static boolean entitiesLoaded(Location location) {
+        if (IS_ENTITIES_LOADED == null) return true;
+        try {
+            return (boolean) IS_ENTITIES_LOADED.invoke(location.getChunk());
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return true;
+        }
     }
 
     private static Position parseKey(String key) {
@@ -336,6 +377,10 @@ public class StructurePasteTask implements IInform {
     private void spawn(PendingEntity pending) {
         pending.remaining = 0;
         if (pending.location == null) return;
+        if (pending.originalId != null) {
+            if (Bukkit.getEntity(pending.originalId) != null) return;
+            if (!entitiesLoaded(pending.location)) return;
+        }
 
         Entity entitySpawned = pending.handler.spawnAndLoad(pending.location, rotatedNode(pending.node));
         if (entitySpawned == null) return;
@@ -343,7 +388,14 @@ public class StructurePasteTask implements IInform {
         entityCount++;
         spawnedEntities.add(entitySpawned.getUniqueId());
 
-        if (structureLoader.getHistoryName() != null) {
+        if (pending.originalId != null) {
+            restoredEntities.put(pending.originalId.toString(), entitySpawned.getUniqueId());
+            if (pending.node.get("HistoryTag") instanceof TextNode tagNode) {
+                entitySpawned.getPersistentDataContainer().set(HISTORY_TAG, PersistentDataType.STRING, tagNode.asText());
+            } else {
+                entitySpawned.getPersistentDataContainer().remove(HISTORY_TAG);
+            }
+        } else if (structureLoader.getHistoryName() != null) {
             entitySpawned.getPersistentDataContainer().set(HISTORY_TAG, PersistentDataType.STRING, structureLoader.getHistoryName());
         } else {
             entitySpawned.getPersistentDataContainer().remove(HISTORY_TAG);
@@ -376,6 +428,35 @@ public class StructurePasteTask implements IInform {
             } catch (IOException e) {
                 if (!plugin.isEnabled()) return;
                 plugin.getLogger().warning("Failed to re-read history file '%s' to inject spawned entities".formatted(history));
+            }
+        });
+    }
+
+    /**
+     * Points the restored entities' "UUID" in the history file to their new UUIDs, so undoing the same history again
+     * finds them alive and does not restore them twice.
+     */
+    private void saveRestoredEntities() {
+        if (restoredEntities.isEmpty() || !structureLoader.getStructureFile().isHistoryFile()) return;
+        File file = structureLoader.getStructureFile().getFile();
+        Map<String, UUID> restored = new HashMap<>(restoredEntities);
+
+        Structra plugin = Structra.getInstance();
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            try {
+                if (!(JsonHelper.OBJECT_MAPPER.readTree(file) instanceof ObjectNode historyRoot)) return;
+                if (!(historyRoot.get("Entities") instanceof ObjectNode entitiesNode)) return;
+                for (JsonNode entityList : entitiesNode) {
+                    for (JsonNode entityNode : entityList) {
+                        if (!(entityNode instanceof ObjectNode entityObject)) continue;
+                        UUID newId = restored.get(entityObject.path("UUID").asText());
+                        if (newId != null) entityObject.put("UUID", newId.toString());
+                    }
+                }
+                JsonHelper.writeAtomically(file, historyRoot);
+            } catch (IOException e) {
+                if (!plugin.isEnabled()) return;
+                plugin.getLogger().warning("Failed to update restored entities in history file '%s'".formatted(file.getName()));
             }
         });
     }
