@@ -4,6 +4,7 @@ import com.desoi.structra.Structra;
 import com.desoi.structra.model.BlockTraversalOrder;
 import com.desoi.structra.model.IInform;
 import com.desoi.structra.model.Position;
+import com.desoi.structra.service.entityhandler.EntityOptions;
 import com.desoi.structra.util.JsonHelper;
 import com.desoi.structra.util.Validate;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -46,12 +47,13 @@ public class StructureWriter implements IInform {
     private final int delayTicks;
     private final int periodTicks;
     private final int batchSize;
+    private final EntityOptions entityOptions; // TODO: need builder class to modify instead of a huge constructor
 
     private final @NotNull LinkedList<Position> positions;
     private long startNanoTime;
 
     public StructureWriter(File file, CommandSender executor, Position position1, Position position2, Location originLocation,
-                           int delayTicks, int periodTicks, int batchSize, boolean historyWriter) {
+                           int delayTicks, int periodTicks, int batchSize, @Nullable EntityOptions entityOptions, boolean historyWriter) {
         Validate.notNull(file, "File cannot be null.");
         Validate.validate(file.getName().endsWith(Structra.FILE_EXTENSION), String.format("File extension must be '%s'.", Structra.FILE_EXTENSION));
         Validate.notNull(executor, "Executor cannot be null.");
@@ -103,11 +105,13 @@ public class StructureWriter implements IInform {
         this.delayTicks = delayTicks;
         this.periodTicks = periodTicks;
         this.batchSize = batchSize;
+        this.entityOptions = historyWriter ? EntityOptions.NONE : (entityOptions == null ? EntityOptions.ALL : entityOptions);
+
         this.positions = new LinkedList<>(BLOCK_TRAVERSAL_ORDER.getPositions(minPosition, maxPosition));
     }
     public StructureWriter(File file, CommandSender executor, Position position1, Position position2, Location originLocation,
                            int delayTicks, int periodTicks, int batchSize) {
-        this(file, executor, position1, position2, originLocation, delayTicks, periodTicks, batchSize, false);
+        this(file, executor, position1, position2, originLocation, delayTicks, periodTicks, batchSize, EntityOptions.ALL, false);
     }
 
     @Override
@@ -218,6 +222,10 @@ public class StructureWriter implements IInform {
 
     public int getBatchSize() {
         return batchSize;
+    }
+
+    public EntityOptions getEntityOptions() {
+        return entityOptions;
     }
 
     public @NotNull LinkedList<Position> getPositions() {

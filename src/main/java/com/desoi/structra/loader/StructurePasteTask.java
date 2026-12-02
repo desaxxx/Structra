@@ -1,44 +1,70 @@
 package com.desoi.structra.loader;
 
 import com.desoi.structra.Structra;
+import com.desoi.structra.history.HistoryFile;
 import com.desoi.structra.model.IInform;
 import com.desoi.structra.model.Position;
 import com.desoi.structra.model.Rotation;
+import com.desoi.structra.service.entityhandler.EntityCategory;
 import com.desoi.structra.service.entityhandler.EntityService;
 import com.desoi.structra.service.entityhandler.IEntityHandler;
 import com.desoi.structra.service.statehandler.IStateHandler;
 import com.desoi.structra.service.statehandler.StateService;
+import com.desoi.structra.util.JsonHelper;
 import com.desoi.structra.util.Util;
 import com.desoi.structra.util.Validate;
+import com.fasterxml.jackson.core.exc.StreamWriteException;
+import com.fasterxml.jackson.databind.DatabindException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.NumericNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.bukkit.Axis;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.World;
+import com.fasterxml.jackson.databind.node.TextNode;
+import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.data.*;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.BoundingBox;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Map;
-import java.util.Set;
+import java.io.File;
+import java.io.IOException;
+import java.util.*;
 
 /**
  * @since 1.0-SNAPSHOT
  */
 public class StructurePasteTask implements IInform {
 
+    private static final NamespacedKey HISTORY_TAG = new NamespacedKey("structra","history");
+
     private final @NotNull StructureLoader structureLoader;
 
     private long startNanoTime;
+    private final List<UUID> spawnedEntities = new ArrayList<>();
+    private int entityCount;
+
+    private static final class PendingEntity {
+        private final IEntityHandler<Entity> handler;
+        private final ObjectNode node;
+        private final String ownKey;
+        private final Set<String> dependencies;
+        private int remaining;
+        private Location location;
+
+        private PendingEntity(IEntityHandler<Entity> handler, ObjectNode node, String ownKey, Set<String> dependencies) {
+            this.handler = handler;
+            this.node = node;
+            this.ownKey = ownKey;
+            this.dependencies = dependencies;
+            this.remaining = dependencies.size();
+        }
+    }
 
     public StructurePasteTask(@NotNull StructureLoader structureLoader) {
         Validate.notNull(structureLoader, "StructureLoader cannot be null");
@@ -96,11 +122,46 @@ public class StructurePasteTask implements IInform {
         final ObjectNode entitiesNode = structureLoader.getStructureFile().getEntitiesNode();
         final boolean hasExtras = !tileEntitiesNode.isEmpty() || !entitiesNode.isEmpty();
         final BlockData[] palette = resolvePalette();
+
+        if (structureLoader.getStructureFile().isHistoryFile()) {
+            HistoryFile historyFile = (HistoryFile) structureLoader.getStructureFile();
+            ArrayNode spawnedEntities = historyFile.getSpawnedEntities();
+            if (spawnedEntities != null) {
+                for (JsonNode uuidNode : spawnedEntities) {
+                    try {
+                        UUID entityId = UUID.fromString(uuidNode.asText());
+                        Entity entity = Bukkit.getEntity(entityId);
+                        if (entity != null) entity.remove();
+                    } catch (IllegalArgumentException ignored) {}
+                }
+            }
+
+            String historyName = historyFile.getFile().getName();
+            historyName = historyName.substring(0, historyName.length() - Structra.FILE_EXTENSION.length());
+
+            Location min = structureLoader.getMinPosition().toLocation(world);
+            Location max = structureLoader.getMaxPosition().copy().add(new Position(1,1,1)).toLocation(world);
+            BoundingBox box = BoundingBox.of(min, max).expand(1);
+
+            final String name = historyName;
+            for (Entity e : world.getNearbyEntities(box, e -> name.equals(e.getPersistentDataContainer().get(HISTORY_TAG, PersistentDataType.STRING)))) {
+                e.remove();
+            }
+        }
+
+        entityCount = 0;
+        final List<PendingEntity> pendingEntities = collectPendingEntities(entitiesNode);
+        final Map<String, List<PendingEntity>> pendingByKey = new HashMap<>();
+        for (PendingEntity pending : pendingEntities) {
+            for (String key : pending.dependencies) {
+                pendingByKey.computeIfAbsent(key, k -> new ArrayList<>()).add(pending);
+            }
+        }
+
         new BukkitRunnable() {
             int looped = 0;
             int index = 0;
             float ratio = 0f;
-            int entityCount = 0;
 
             @Override
             public void run() {
@@ -114,10 +175,15 @@ public class StructurePasteTask implements IInform {
                     if(index >= size) {
                         cancel();
 
+                        for (PendingEntity pending : pendingEntities) {
+                            if (pending.remaining > 0 && pending.location != null) spawn(pending);
+                        }
+
                         ratio = 1.0f;
                         long elapsedMS = (System.nanoTime() - startNanoTime) / 1_000_000;
                         inform(String.format("&ePasting Structra to world '%s'... (%.1f%%)", structureLoader.getOriginWorld().getName(), ratio*100));
                         inform(String.format("&aPasted '%d blocks and %d entities' to world '%s' in %d ms", size, entityCount, structureLoader.getOriginWorld().getName(), elapsedMS));
+                        saveSpawnedEntities();
                         running = false;
                         completeTask.run();
                         return;
@@ -155,46 +221,13 @@ public class StructurePasteTask implements IInform {
                         }
                     }
 
-                    if(entitiesNode.get(positionKey) instanceof ArrayNode nearbyNode) {
-                        Location blockLocation = block.getLocation();
-                        for(JsonNode entityJNode : nearbyNode) {
-                            if(!(entityJNode instanceof ObjectNode entityNode)) continue;
-
-                            String type = entityNode.get("Type").asText();
-                            IEntityHandler<Entity> entityHandler = EntityService.getHandler(type);
-                            if(entityHandler == null) {
-                                continue;
+                    List<PendingEntity> waiting = pendingByKey.remove(positionKey);
+                    if (waiting != null) {
+                        for (PendingEntity pending : waiting) {
+                            if (pending.ownKey.equals(positionKey)) {
+                                pending.location = entityLocation(block.getLocation(), pending.node);
                             }
-
-                            Location location = blockLocation.clone();
-                            if (entityNode.get("Offset") instanceof ObjectNode offsetNode) {
-                                double ox = offsetNode.get("x").asDouble();
-                                double oy = offsetNode.get("y").asDouble();
-                                double oz = offsetNode.get("z").asDouble();
-
-                                double rotatedX = ox;
-                                double rotatedZ = oz;
-                                switch (structureLoader.getRotation()) {
-                                    case CW_90  -> { rotatedX = 1.0 - oz; rotatedZ = ox; }
-                                    case CW_180 -> { rotatedX = 1.0 - ox; rotatedZ = 1.0 - oz; }
-                                    case CW_270 -> { rotatedX = oz; rotatedZ = 1.0 - ox; }
-                                }
-                                location.add(rotatedX, oy, rotatedZ);
-                            }
-                            if (entityNode.get("Yaw") instanceof NumericNode yawNode) {
-                                float yaw = (float) yawNode.asDouble();
-                                float addAngle = switch (structureLoader.getRotation()) {
-                                    case CW_90  -> 90f;
-                                    case CW_180 -> 180f;
-                                    case CW_270 -> 270f;
-                                    default     -> 0f;
-                                };
-                                location.setYaw(Location.normalizeYaw(yaw + addAngle));
-                            }
-                            if (entityNode.get("Pitch") instanceof NumericNode pitchNode) location.setPitch((float) pitchNode.asDouble());
-
-                            entityHandler.spawnAndLoad(location, entityNode);
-                            entityCount++;
+                            if (--pending.remaining == 0) spawn(pending);
                         }
                     }
                 }
@@ -210,6 +243,141 @@ public class StructurePasteTask implements IInform {
      */
     public void execute() {
         execute(() -> {});
+    }
+
+    private List<PendingEntity> collectPendingEntities(ObjectNode entitiesNode) {
+        List<PendingEntity> pendingEntities = new ArrayList<>();
+        StructureFile file = structureLoader.getStructureFile();
+        for (Map.Entry<String, JsonNode> entry : entitiesNode.properties()) {
+            if (!(entry.getValue() instanceof ArrayNode entityList)) continue;
+            String ownKey = entry.getKey();
+            Position own = parseKey(ownKey);
+
+            for (JsonNode entityJNode : entityList) {
+                if (!(entityJNode instanceof ObjectNode entityNode)) continue;
+                if (!(entityNode.get("Type") instanceof TextNode typeNode)) continue;
+
+                String type = typeNode.asText();
+                if (!structureLoader.getEntityOptions().allows(EntityCategory.of(type))) continue;
+
+                IEntityHandler<Entity> handler = EntityService.getHandler(type);
+                if (handler == null) continue;
+
+                Set<String> dependencies = new LinkedHashSet<>();
+                dependencies.add(ownKey);
+                if (own != null) {
+                    for (Position offset : handler.blockDependencies(entityNode)) {
+                        Position dependency = own.copy().add(offset);
+                        if (dependency.getX() < 0 || dependency.getX() >= file.getXSize()) continue;
+                        if (dependency.getY() < 0 || dependency.getY() >= file.getYSize()) continue;
+                        if (dependency.getZ() < 0 || dependency.getZ() >= file.getZSize()) continue;
+                        dependencies.add(dependency.separatedByComma());
+                    }
+                }
+                pendingEntities.add(new PendingEntity(handler, entityNode, ownKey, dependencies));
+            }
+        }
+        return pendingEntities;
+    }
+
+    private static Position parseKey(String key) {
+        String[] parts = key.split(",");
+        if (parts.length != 3) return null;
+        try {
+            return new Position(Integer.parseInt(parts[0].trim()), Integer.parseInt(parts[1].trim()), Integer.parseInt(parts[2].trim()));
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private Location entityLocation(Location blockLocation, ObjectNode entityNode) {
+        Location location = blockLocation.clone();
+        if (entityNode.get("Offset") instanceof ObjectNode offsetNode) {
+            double ox = offsetNode.path("x").asDouble();
+            double oy = offsetNode.path("y").asDouble();
+            double oz = offsetNode.path("z").asDouble();
+
+            double rotatedX = ox;
+            double rotatedZ = oz;
+            switch (structureLoader.getRotation()) {
+                case CW_90  -> { rotatedX = 1.0 - oz; rotatedZ = ox; }
+                case CW_180 -> { rotatedX = 1.0 - ox; rotatedZ = 1.0 - oz; }
+                case CW_270 -> { rotatedX = oz; rotatedZ = 1.0 - ox; }
+            }
+            location.add(rotatedX, oy, rotatedZ);
+        }
+        if (entityNode.get("Yaw") instanceof NumericNode yawNode) {
+            float yaw = (float) yawNode.asDouble();
+            float addAngle = switch (structureLoader.getRotation()) {
+                case CW_90  -> 90f;
+                case CW_180 -> 180f;
+                case CW_270 -> 270f;
+                default     -> 0f;
+            };
+            location.setYaw(Location.normalizeYaw(yaw + addAngle));
+        }
+        if (entityNode.get("Pitch") instanceof NumericNode pitchNode) location.setPitch((float) pitchNode.asDouble());
+        return location;
+    }
+
+    private ObjectNode rotatedNode(ObjectNode entityNode) {
+        Rotation rotation = structureLoader.getRotation();
+        if (rotation == Rotation.NONE || !(entityNode.get("AttachedFace") instanceof TextNode faceNode)) return entityNode;
+        try {
+            BlockFace rotated = rotateFacing(BlockFace.valueOf(faceNode.asText()), rotation);
+            ObjectNode copy = entityNode.deepCopy();
+            copy.put("AttachedFace", rotated.name());
+            return copy;
+        } catch (IllegalArgumentException e) {
+            return entityNode;
+        }
+    }
+
+    private void spawn(PendingEntity pending) {
+        pending.remaining = 0;
+        if (pending.location == null) return;
+
+        Entity entitySpawned = pending.handler.spawnAndLoad(pending.location, rotatedNode(pending.node));
+        if (entitySpawned == null) return;
+
+        entityCount++;
+        spawnedEntities.add(entitySpawned.getUniqueId());
+
+        if (structureLoader.getHistoryName() != null) {
+            entitySpawned.getPersistentDataContainer().set(HISTORY_TAG, PersistentDataType.STRING, structureLoader.getHistoryName());
+        } else {
+            entitySpawned.getPersistentDataContainer().remove(HISTORY_TAG);
+        }
+    }
+
+    private void saveSpawnedEntities() {
+        String history = structureLoader.getHistoryName();
+        if (history == null) return;
+        File file = new File(Structra.getInstance().getHistoryFolder(), history + Structra.FILE_EXTENSION);
+        if (!file.exists()) return;
+
+        Structra plugin = Structra.getInstance();
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            try {
+                JsonNode historyNode = JsonHelper.OBJECT_MAPPER.readTree(file);
+                if (!(historyNode instanceof ObjectNode historyRoot)) return;
+
+                ArrayNode spawnedEntitiesNode = historyRoot.withArray("SpawnedEntities");
+                for (UUID uuid : spawnedEntities) {
+                    spawnedEntitiesNode.add(uuid.toString());
+                }
+
+                try {
+                    JsonHelper.writeAtomically(file, historyRoot);
+                } catch (IOException e) {
+                    if (!plugin.isEnabled()) return;
+                    plugin.getLogger().warning("Failed to save updated history file '%s'".formatted(history));
+                }
+            } catch (IOException e) {
+                if (!plugin.isEnabled()) return;
+                plugin.getLogger().warning("Failed to re-read history file '%s' to inject spawned entities".formatted(history));
+            }
+        });
     }
 
     private BlockData @NotNull [] resolvePalette() {

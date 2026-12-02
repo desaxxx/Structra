@@ -3,6 +3,7 @@ package com.desoi.structra.command;
 import com.desoi.structra.Structra;
 import com.desoi.structra.model.Position;
 import com.desoi.structra.service.Cache;
+import com.desoi.structra.service.entityhandler.EntityOptions;
 import com.desoi.structra.util.Util;
 import com.desoi.structra.writer.StructureWriter;
 import org.bukkit.Bukkit;
@@ -57,6 +58,7 @@ public class WriteCommand implements SubCommand {
         }
 
         //
+        EntityOptions entityOptions = EntityOptions.from(parsed);
         int batchSize = 50;
         int x, y, z;
         World world;
@@ -93,7 +95,7 @@ public class WriteCommand implements SubCommand {
         }
         Location originLocation = new Location(world, x, y, z);
 
-        StructureWriter structureWriter = new StructureWriter(file, sender, position1, position2, originLocation, 0, 20, batchSize);
+        StructureWriter structureWriter = new StructureWriter(file, sender, position1, position2, originLocation, 0, 20, batchSize, entityOptions, false);
         structureWriter.createWriteTask().execute();
         Util.tell(sender, "&aWriting Structure...");
     }

@@ -1,7 +1,10 @@
 package com.desoi.structra.history;
 
 import com.desoi.structra.loader.StructureFile;
+import com.desoi.structra.util.JsonHelper;
 import com.desoi.structra.util.Validate;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.IntNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
@@ -9,13 +12,18 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
+import java.util.List;
+import java.util.UUID;
 
 public class HistoryFile extends StructureFile {
 
     protected final @NotNull Location originLocation;
     protected final @NotNull World originWorld;
+    private final @Nullable ArrayNode spawnedEntities;
 
     public HistoryFile(File file) {
         super(file);
@@ -28,6 +36,13 @@ public class HistoryFile extends StructureFile {
         ObjectNode originNode = (ObjectNode) root.get("Origin");
         this.originWorld = Validate.validateException(() -> Bukkit.getWorld(originNode.get("world").asText()), "World not found.");
         this.originLocation = new Location(originWorld, originNode.get("x").asInt(), originNode.get("y").asInt(), originNode.get("z").asInt());
+
+        JsonNode spawnedEntitiesNode = root.get("SpawnedEntities");
+        if (spawnedEntitiesNode instanceof ArrayNode) {
+            this.spawnedEntities = (ArrayNode) spawnedEntitiesNode;
+        } else {
+            this.spawnedEntities = null;
+        }
     }
 
     @Override
@@ -41,5 +56,9 @@ public class HistoryFile extends StructureFile {
 
     public @NotNull World getOriginWorld() {
         return originWorld;
+    }
+
+    public @Nullable ArrayNode getSpawnedEntities() {
+        return spawnedEntities;
     }
 }

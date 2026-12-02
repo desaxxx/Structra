@@ -13,6 +13,7 @@ import java.util.Map;
 public class EntityService {
 
     private static final Map<EntityType, IEntityHandler<?>> handlers = new HashMap<>();
+    private static final Map<EntityType, IEntityHandler<?>> genericHandlers = new HashMap<>();
 
     static {
         handlers.put(EntityType.ARMOR_STAND, new ArmorStandHandler());
@@ -29,13 +30,18 @@ public class EntityService {
     @SuppressWarnings("unchecked")
     @Nullable
     public static <E extends Entity> IEntityHandler<E> getHandler(EntityType type) {
-        return (IEntityHandler<E>) handlers.get(type);
+        IEntityHandler<?> handler = handlers.get(type);
+        if (handler == null) {
+            if (!type.isSpawnable() || EntityCategory.of(type.name()) == EntityCategory.IGNORED) return null;
+            handler = genericHandlers.computeIfAbsent(type, t -> new SimpleEntityHandler(t));
+        }
+        return (IEntityHandler<E>) handler;
     }
 
     @SuppressWarnings("unchecked")
     public static @Nullable <E extends Entity> IEntityHandler<E> getHandler(String type) {
         try {
-            return (IEntityHandler<E>) handlers.get(EntityType.valueOf(type));
+            return getHandler(EntityType.valueOf(type));
         } catch (IllegalArgumentException e) {
             return null;
         }

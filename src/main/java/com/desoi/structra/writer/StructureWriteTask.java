@@ -3,6 +3,8 @@ package com.desoi.structra.writer;
 import com.desoi.structra.Structra;
 import com.desoi.structra.model.Position;
 import com.desoi.structra.model.IInform;
+import com.desoi.structra.service.entityhandler.EntityCategory;
+import com.desoi.structra.service.entityhandler.EntityOptions;
 import com.desoi.structra.service.entityhandler.EntityService;
 import com.desoi.structra.service.entityhandler.IEntityHandler;
 import com.desoi.structra.service.statehandler.IStateHandler;
@@ -205,7 +207,7 @@ public class StructureWriteTask implements IInform {
         Location minLocation = minPosition.toLocation(world);
         Location maxLocation = structureWriter.getMaxPosition().copy().add(new Position(1,1,1)).toLocation(world);
         BoundingBox areaBox = BoundingBox.of(minLocation, maxLocation);
-        Collection<Entity> entities = world.getNearbyEntities(areaBox);
+        Collection<Entity> entities = world.getNearbyEntities(areaBox, e -> structureWriter.getEntityOptions().allows(EntityCategory.of(e.getType().name())));
 
         for(Entity entity : entities) {
             Position blockPosition = Position.fromLocation(entity.getLocation(), false);

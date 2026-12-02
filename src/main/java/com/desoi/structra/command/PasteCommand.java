@@ -7,6 +7,7 @@ import com.desoi.structra.loader.StructurePasteTask;
 import com.desoi.structra.model.BlockTraversalOrder;
 import com.desoi.structra.model.Rotation;
 import com.desoi.structra.model.StructraException;
+import com.desoi.structra.service.entityhandler.EntityOptions;
 import com.desoi.structra.util.Util;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -66,6 +67,7 @@ public class PasteCommand implements SubCommand {
             return;
         }
 
+        EntityOptions entityOptions = EntityOptions.from(parsed);
         boolean skipHistory = parsed.has("--skipHistory");
         Rotation rotation = Rotation.NONE;
         String rotateValue = parsed.value("--rotate");
@@ -119,7 +121,7 @@ public class PasteCommand implements SubCommand {
         StructurePasteTask pasteTask;
         try {
             StructureFile structureFile = new StructureFile(file);
-            structureLoader = new StructureLoader(structureFile, sender, 0, 20, batchSize, originLocation, traversalOrder, rotation);
+            structureLoader = new StructureLoader(structureFile, sender, 0, 20, batchSize, originLocation, traversalOrder, rotation, entityOptions);
             pasteTask = structureLoader.createPasteTask();
         } catch (StructraException e) {
             Util.tellError(sender, e);
