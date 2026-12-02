@@ -23,6 +23,8 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 
 @NotNullByDefault
 public class StructureLoader implements IInform {
@@ -48,6 +50,7 @@ public class StructureLoader implements IInform {
     private final List<Position> positions;
 
     private @Nullable String historyName; // null if no history was saved
+    private @Nullable Set<UUID> historyEntityIds; // entities the history writer saved
 
     public StructureLoader(StructureFile structureFile,
                            CommandSender executor,
@@ -166,6 +169,7 @@ public class StructureLoader implements IInform {
         File file = new File(Structra.getInstance().getHistoryFolder(), historyName + Structra.FILE_EXTENSION);
 
         StructureWriter writer = new StructureWriter(file, executor, minPosition, maxPosition, originLocation, delayTicks, periodTicks, batchSize, EntityOptions.ALL, true);
+        this.historyEntityIds = writer.getSavedEntityIds();
         StructureWriteTask writerTask = writer.createWriteTask();
         writerTask.setSilent(true);
         writerTask.execute(completeTask);
@@ -225,6 +229,10 @@ public class StructureLoader implements IInform {
 
     public List<Position> getPositions() {
         return positions;
+    }
+
+    public @Nullable Set<UUID> getHistoryEntityIds() {
+        return historyEntityIds;
     }
 
     public @Nullable String getHistoryName() {

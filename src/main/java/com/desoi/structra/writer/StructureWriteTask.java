@@ -148,6 +148,7 @@ public class StructureWriteTask implements IInform {
                             ObjectNode entityNode = entityNode(entity, blockLocation, structureWriter.isHistoryWriter());
                             if (entityNode == null) continue;
                             nearbyNode.add(entityNode);
+                            if (structureWriter.isHistoryWriter()) structureWriter.getSavedEntityIds().add(entity.getUniqueId());
                             entityCount++;
                         }
 

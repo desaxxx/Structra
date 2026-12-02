@@ -16,7 +16,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
+import java.util.HashSet;
 import java.util.LinkedList;
+import java.util.Set;
+import java.util.UUID;
 
 public class StructureWriter implements IInform {
     public static final @NotNull String WRITER_VERSION = "2";
@@ -49,6 +52,7 @@ public class StructureWriter implements IInform {
     private final int batchSize;
     private final EntityOptions entityOptions; // TODO: need builder class to modify instead of a huge constructor
     private final boolean historyWriter;
+    private final Set<UUID> savedEntityIds = new HashSet<>(); // history writer only
 
     private final @NotNull LinkedList<Position> positions;
     private long startNanoTime;
@@ -228,6 +232,11 @@ public class StructureWriter implements IInform {
 
     public EntityOptions getEntityOptions() {
         return entityOptions;
+    }
+
+    /** UUIDs of the entities a history writer saved so far. */
+    public @NotNull Set<UUID> getSavedEntityIds() {
+        return savedEntityIds;
     }
 
     public boolean isHistoryWriter() {
