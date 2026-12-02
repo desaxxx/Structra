@@ -4,6 +4,7 @@ import com.desoi.structra.Structra;
 import com.desoi.structra.history.HistoryFile;
 import com.desoi.structra.history.HistoryLocks;
 import com.desoi.structra.loader.StructureLoader;
+import com.desoi.structra.loader.StructurePasteTask;
 import com.desoi.structra.model.BlockTraversalOrder;
 import com.desoi.structra.model.StructraException;
 import com.desoi.structra.util.Util;
@@ -64,7 +65,9 @@ public class PasteHistoryCommand implements SubCommand {
         try {
             HistoryFile historyFile = new HistoryFile(file);
             StructureLoader structureLoader = new StructureLoader(historyFile, sender, 0, 20, batchSize, BlockTraversalOrder.DEFAULT);
-            structureLoader.createPasteTask().execute();
+            StructurePasteTask pasteTask = structureLoader.createPasteTask();
+            pasteTask.execute();
+            if (!pasteTask.isRunning()) return; // refused, and the sender was told why
         } catch (StructraException e) {
             Util.tellError(sender, e);
             return;
