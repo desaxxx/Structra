@@ -1,12 +1,12 @@
 # Structra
 
-Async, time-based schematic loader and saver for Paper.
+Time-based schematic loader and saver for Paper: blocks are pasted and saved in batches spread over ticks.
 
 [![modrinth](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/available/modrinth_vector.svg)](https://modrinth.com/plugin/structra)
 [![discord](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/social/discord-plural_vector.svg)](https://discord.gg/dN6RUzZGgJ)
 
 > [!NOTE]
-> Structra is not a WorldEdit addon. It uses a standalone, asynchronous, time-based block queue to prevent server lag.
+> Structra is not a WorldEdit addon. It uses a standalone, time-based block queue that spreads the work over ticks to prevent server lag. Structure files are written asynchronously.
 
 ### Commands
 
