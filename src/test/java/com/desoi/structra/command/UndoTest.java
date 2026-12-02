@@ -2,6 +2,10 @@ package com.desoi.structra.command;
 
 import com.desoi.structra.Structra;
 import com.desoi.structra.history.HistoryFile;
+import com.desoi.structra.history.UndoneHistories;
+import com.desoi.structra.listener.LegacyUndoneEntityListener;
+import com.desoi.structra.listener.UndoneEntityListener;
+import com.destroystokyo.paper.event.entity.EntityAddToWorldEvent;
 import com.desoi.structra.loader.StructureFile;
 import com.desoi.structra.loader.StructureLoader;
 import com.desoi.structra.model.BlockTraversalOrder;
@@ -19,6 +23,7 @@ import org.bukkit.Material;
 import org.bukkit.Rotation;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.ItemFrame;
+import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
@@ -391,5 +396,82 @@ class UndoTest {
         undo(history);
 
         assertEquals(List.of(restored), pastedArea());
+    }
+
+    // --- unloaded entities ---
+
+    @Test
+    void undoRecordsTheHistoryAsUndoneAcrossRestarts() {
+        paste();
+        String history = onlyHistoryName();
+
+        undo(history);
+
+        assertTrue(plugin.getUndoneHistories().contains(history));
+        File file = new File(plugin.getDataFolder(), "undone-histories.json");
+        runUntil(() -> file.exists() && new UndoneHistories(plugin, file).contains(history));
+    }
+
+    @Test
+    void entityOfAnUndoneHistoryIsRemovedWhenItsChunkLoads() {
+        paste();
+        String history = onlyHistoryName();
+        // far from the paste: neither the UUID list nor the area scan of the undo finds it, like an unloaded entity
+        Location far = new Location(world, 500.5, 64, 500.5);
+        Entity unloaded = world.spawnEntity(far, EntityType.ARMOR_STAND);
+        unloaded.getPersistentDataContainer().set(HISTORY_TAG, PersistentDataType.STRING, history);
+        Entity other = world.spawnEntity(far, EntityType.ARMOR_STAND);
+        other.getPersistentDataContainer().set(HISTORY_TAG, PersistentDataType.STRING, "history_other");
+        Entity untagged = world.spawnEntity(far, EntityType.ARMOR_STAND);
+
+        undo(history);
+        assertTrue(unloaded.isValid(), "precondition: the undo did not reach it");
+        server.getPluginManager().callEvent(new EntitiesLoadEvent(far.getChunk(), List.of(unloaded, other, untagged)));
+
+        assertFalse(unloaded.isValid());
+        assertTrue(other.isValid());
+        assertTrue(untagged.isValid());
+    }
+
+    @Test
+    void undoDoesNotRestoreAnEntityOfAnUndoneHistory() {
+        Entity fromUndonePaste = world.spawnEntity(new Location(world, 101.5, 64, 101.5), EntityType.ARMOR_STAND);
+        fromUndonePaste.getPersistentDataContainer().set(HISTORY_TAG, PersistentDataType.STRING, "history_other");
+        paste();
+        fromUndonePaste.remove();
+        plugin.getUndoneHistories().add("history_other");
+
+        undo(onlyHistoryName());
+
+        assertEquals(List.of(), pastedArea());
+    }
+
+    @Test
+    void legacyListenerRemovesAnEntityOfAnUndoneHistoryOneTickAfterItIsAdded() {
+        plugin.getUndoneHistories().add("history_undone");
+        server.getPluginManager().registerEvents(new LegacyUndoneEntityListener(plugin, plugin.getUndoneHistories()), plugin);
+        Location far = new Location(world, 500.5, 64, 500.5);
+        Entity undone = world.spawnEntity(far, EntityType.ARMOR_STAND);
+        undone.getPersistentDataContainer().set(HISTORY_TAG, PersistentDataType.STRING, "history_undone");
+        Entity other = world.spawnEntity(far, EntityType.ARMOR_STAND);
+        other.getPersistentDataContainer().set(HISTORY_TAG, PersistentDataType.STRING, "history_other");
+        Entity untagged = world.spawnEntity(far, EntityType.ARMOR_STAND);
+
+        for (Entity e : List.of(undone, other, untagged)) server.getPluginManager().callEvent(new EntityAddToWorldEvent(e, world));
+        assertTrue(undone.isValid(), "not removed while it is being added");
+        server.getScheduler().performOneTick();
+
+        assertFalse(undone.isValid());
+        assertTrue(other.isValid());
+        assertTrue(untagged.isValid());
+    }
+
+    @Test
+    void entitiesLoadListenerIsRegisteredWhereTheEventExists() {
+        List<Object> listeners = new ArrayList<>();
+        for (var registered : EntitiesLoadEvent.getHandlerList().getRegisteredListeners()) listeners.add(registered.getListener());
+        for (var registered : EntityAddToWorldEvent.getHandlerList().getRegisteredListeners()) listeners.add(registered.getListener());
+        assertTrue(listeners.stream().anyMatch(l -> l instanceof UndoneEntityListener), "listeners: " + listeners);
+        assertTrue(listeners.stream().noneMatch(l -> l instanceof LegacyUndoneEntityListener), "listeners: " + listeners);
     }
 }
