@@ -1,39 +1,28 @@
 {
-  "Version": "1.0.0",
-  "Size": {
-    "x": 5,
-    "y": 5,
-    "z": 10
+  "Version" : "2",
+  "Size" : {
+    "x" : 2,
+    "y" : 1,
+    "z" : 2,
+    "Total" : 4
   },
-  "Relative": {
-    "x": 10,
-    "y": 2,
-    "z": 0
+  "Relative" : {
+    "x" : 2,
+    "y" : -1,
+    "z" : 0
   },
-  "Origin": {
-    "x": 104,
-    "y": 75,
-    "z": 214,
-    "world": "world"
+  "Origin" : {
+    "x" : 100,
+    "y" : 64,
+    "z" : 100,
+    "world" : "world"
   },
-  "Palette": {
-    "0": "minecraft:stone",
-    "1": "minecraft:chest"
+  "Palette" : {
+    "minecraft:grass_block[snowy=false]" : 0,
+    "minecraft:air" : 1
   },
-  "BlockData": [ 1, 0, 0, 0 ],
-  "TileEntities": {
-    "0": {
-      "Type": "ChestState",
-      "Inventory": {
-        "Items": {
-          "0": {
-            "DataVersion" : 4435,
-            "id" : "minecraft:end_portal_frame",
-            "count" : 1,
-            "schema_version" : 1
-          }
-        }
-      }
-    }
-  }
+  "BlockData" : [ 0, 0, 1, 1 ],
+  "TileEntities" : { },
+  "Entities" : { },
+  "SpawnedEntities" : [ "3f6c1e2a-8b4d-4c7e-9a1f-5d2b7e8c9a01" ]
 }

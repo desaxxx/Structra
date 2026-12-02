@@ -1,154 +1,115 @@
 {
-  "Version": "2",
-  "Size": {
-    "x": 5,
-    "y": 5,
-    "z": 10
+  "Version" : "2",
+  "Size" : {
+    "x" : 2,
+    "y" : 1,
+    "z" : 2,
+    "Total" : 4
   },
-  "Relative": {
-    "x": 10,
-    "y": 2,
-    "z": 0
+  "Relative" : {
+    "x" : 2,
+    "y" : -1,
+    "z" : 0
   },
-  "Palette": {
-    "minecraft:stone": 0,
-    "minecraft:chest": 1
+  "Palette" : {
+    "minecraft:stone" : 0,
+    "minecraft:chest[facing=north,type=single,waterlogged=false]" : 1,
+    "minecraft:oak_planks" : 2,
+    "minecraft:air" : 3
   },
-  "BlockData": [ 1, 0, 0, 0 ],
-  "TileEntities": {
-    "0,0,0": {
-      "Type": "ChestState",
-      "Inventory": {
-        "Items": {
-          "0": {
-            "DataVersion" : 4435,
-            "id" : "minecraft:end_portal_frame",
-            "count" : 1,
-            "schema_version" : 1
-          }
+  "BlockData" : [ 0, 1, 2, 3 ],
+  "TileEntities" : {
+    "1,0,0" : {
+      "Type" : "ChestState",
+      "Lootable" : {
+        "Seed" : 0
+      },
+      "Inventory" : {
+        "Items" : {
+          "0" : "<Base64 of ItemStack#serializeAsBytes>"
         }
+      },
+      "TileState" : {
+        "PersistentDataContainer" : "<Base64 of PersistentDataContainer#serializeToBytes>"
       }
     }
   },
-  "Entities": {
-    "0,0,0": [
-      {
-        "Type": "ARMOR_STAND",
-        "Offset": {
-          "x": 0.568,
-          "y": 0.214,
-          "z": 0.733
-        },
-        "Yaw": -90.0,
-        "Pitch": 0.0,
-        "BodyPose": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "LeftArmPose": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "RightArmPose": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "LeftLegPose": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "RightLegPose": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "HeadPose": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "BasePlate": true,
-        "Visible": true,
-        "Arms": true,
-        "Small": false,
-        "Marker": false,
-        "EquipmentLock": {
-          "hand": ["ADDING_OR_CHANGING"],
-          "off_hand": ["REMOVING_OR_CHANGING"],
-          "feet": ["ADDING"]
-        },
-        "CanMove": true,
-        "Equipment": {
-          "HEAD": {
-            "Item": {
-              "DataVersion": 4435,
-              "id": "minecraft:diamond_helmet",
-              "count": 1,
-              "schema_version": 1
-            }
-          },
-          "CHEST": {
-            "Item": {
-              "DataVersion": 4435,
-              "id": "minecraft:diamond_chestplate",
-              "count": 1,
-              "schema_version": 1
-            }
-          }
-        },
-        "CanTick": true
+  "Entities" : {
+    "1,0,1" : [ {
+      "Type" : "ARMOR_STAND",
+      "Offset" : {
+        "x" : 0.5,
+        "y" : 0.0,
+        "z" : 0.5
       },
-      {
-        "Type": "BLOCK_DISPLAY",
-        "Offset" : {
-          "x" : 0.5,
-          "y" : 0.0,
-          "z" : 0.5
-        },
-        "Yaw": 0.0,
-        "Pitch": 10.0,
-        "Block" : "minecraft:stone",
-        "Translation" : {
-          "x" : 0.0,
-          "y" : 0.0,
-          "z" : 0.0
-        },
-        "LeftRotation" : {
-          "x" : 0.0,
-          "y" : 0.0,
-          "z" : 0.0,
-          "w" : 1.0
-        },
-        "Scale" : {
-          "x" : 1.0,
-          "y" : 1.0,
-          "z" : 1.0
-        },
-        "RightRotation" : {
-          "x" : 0.0,
-          "y" : 0.0,
-          "z" : 0.0,
-          "w" : 1.0
-        },
-        "InterpolationDuration" : 0,
-        "TeleportDuration" : 0,
-        "ViewRange" : 1.0,
-        "ShadowRadius" : 0.0,
-        "ShadowStrength" : 1.0,
-        "DisplayWidth" : 0.0,
-        "DisplayHeight" : 0.0,
-        "InterpolationDelay" : 0,
-        "Billboard" : "CENTER",
-        "Glowing" : false,
-        "Brightness": {
-          "BlockLight": 15,
-          "SkyLight": 15
+      "Yaw" : 90.0,
+      "Pitch" : 0.0,
+      "CustomName" : "Guard",
+      "CustomNameVisible" : false,
+      "Glowing" : false,
+      "Gravity" : true,
+      "Invulnerable" : false,
+      "Persistent" : true,
+      "Silent" : false,
+      "VisibleByDefault" : true,
+      "Pose" : "STANDING",
+      "NoPhysics" : false,
+      "Invisible" : false,
+      "VisualFire" : "NOT_SET",
+      "InvulnerableTime" : 0,
+      "AI" : false,
+      "CanPickupItems" : false,
+      "Collidable" : true,
+      "Gliding" : false,
+      "MaximumAir" : 300,
+      "RemoveWhenFarAway" : false,
+      "WaypointStyle" : "minecraft:default",
+      "BodyPose" : {
+        "x" : 0.0,
+        "y" : 0.0,
+        "z" : 0.0
+      },
+      "LeftArmPose" : {
+        "x" : -0.17453292519943295,
+        "y" : 0.0,
+        "z" : -0.17453292519943295
+      },
+      "RightArmPose" : {
+        "x" : -0.2617993877991494,
+        "y" : 0.0,
+        "z" : 0.17453292519943295
+      },
+      "LeftLegPose" : {
+        "x" : -0.017453292519943295,
+        "y" : 0.0,
+        "z" : -0.017453292519943295
+      },
+      "RightLegPose" : {
+        "x" : 0.017453292519943295,
+        "y" : 0.0,
+        "z" : 0.017453292519943295
+      },
+      "HeadPose" : {
+        "x" : 0.0,
+        "y" : 0.0,
+        "z" : 0.0
+      },
+      "BasePlate" : true,
+      "Visible" : true,
+      "Arms" : false,
+      "Small" : false,
+      "Marker" : false,
+      "EquipmentLock" : {
+        "HEAD" : [ "REMOVING_OR_CHANGING" ]
+      },
+      "CanMove" : true,
+      "Equipment" : {
+        "HEAD" : {
+          "Item" : "<Base64 of ItemStack#serializeAsBytes>"
         }
-      }
-    ]
+      },
+      "CanTick" : true,
+      "Riptiding" : false
+    } ]
   }
 }
