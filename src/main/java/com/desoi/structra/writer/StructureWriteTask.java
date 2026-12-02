@@ -136,8 +136,13 @@ public class StructureWriteTask implements IInform {
                     if(stateHandler != null) {
                         ObjectNode tileEntity = JsonHelper.OBJECT_MAPPER.createObjectNode();
                         tileEntity.put("Type", stateHandler.name());
-                        stateHandler.save(state, tileEntity);
-                        structureWriter.getTileEntitiesNode().set(positionKey, tileEntity);
+                        try {
+                            stateHandler.save(state, tileEntity);
+                            structureWriter.getTileEntitiesNode().set(positionKey, tileEntity);
+                        } catch (RuntimeException e) {
+                            // one block state must not stop the write: the batch would repeat every period and never finish
+                            Structra.getInstance().getLogger().log(Level.WARNING, "Failed to save %s at %s".formatted(stateHandler.name(), positionKey), e);
+                        }
                     }
 
                     Collection<Entity> entities = positionKeyToEntities.get(positionKey);
@@ -187,7 +192,13 @@ public class StructureWriteTask implements IInform {
         entityNode.put("Yaw", loc.getYaw());
         entityNode.put("Pitch", loc.getPitch());
 
-        entityHandler.save(entity, entityNode);
+        try {
+            entityHandler.save(entity, entityNode);
+        } catch (RuntimeException e) {
+            // skipped instead of stopping the write (or the paste that collects late history entities)
+            Structra.getInstance().getLogger().log(Level.WARNING, "Failed to save %s".formatted(entity.getType().name()), e);
+            return null;
+        }
         return entityNode;
     }
 
