@@ -97,6 +97,15 @@ public class WriteCommand implements SubCommand {
             Util.tell(sender, "&cWorld not found.");
             return;
         }
+        String selectionWorld = position1.getWorldName() != null ? position1.getWorldName() : position2.getWorldName();
+        if(position1.getWorldName() != null && position2.getWorldName() != null && !position1.getWorldName().equals(position2.getWorldName())) {
+            Util.tell(sender, String.format("&cYour positions are in different worlds ('%s' and '%s').", position1.getWorldName(), position2.getWorldName()));
+            return;
+        }
+        if(selectionWorld != null && !selectionWorld.equals(world.getName())) {
+            Util.tell(sender, String.format("&cYour selection is in world '%s', but the origin is in world '%s'.", selectionWorld, world.getName()));
+            return;
+        }
         Location originLocation = new Location(world, x, y, z);
 
         StructureWriter structureWriter = new StructureWriter(file, sender, position1, position2, originLocation, 0, 20, batchSize, entityOptions, false);
