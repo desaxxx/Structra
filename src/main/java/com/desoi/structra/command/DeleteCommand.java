@@ -2,7 +2,6 @@ package com.desoi.structra.command;
 
 import com.desoi.structra.Structra;
 import com.desoi.structra.util.Util;
-import com.desoi.structra.util.Validate;
 import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNullByDefault;
 import org.jetbrains.annotations.Nullable;
@@ -47,10 +46,11 @@ public class DeleteCommand implements SubCommand {
             return;
         }
 
-        boolean result = Validate.validateException(file::delete, "Failed to delete file.", true);
-        if(result) {
-            Util.tell(sender, "&aFile was deleted successfully!");
+        if(!file.delete()) {
+            Util.tell(sender, "&cCouldn't delete file '" + fileName + "'.");
+            return;
         }
+        Util.tell(sender, "&aFile was deleted successfully!");
     }
 
     @Override
