@@ -61,7 +61,11 @@ public class PasteCommand implements SubCommand {
     public void execute(CommandSender sender, CommandArgs parsed) {
         List<String> args = parsed.args();
         String fileName = args.get(1);
-        File file = new File(Structra.getInstance().getSavesFolder(), fileName + Structra.FILE_EXTENSION);
+        File file = Util.structraFile(Structra.getInstance().getSavesFolder(), fileName);
+        if(file == null) {
+            Util.tell(sender, "&cInvalid file name '" + fileName + "'.");
+            return;
+        }
         if(!file.exists()) {
             Util.tell(sender, "&cFile doesn't exist.");
             return;

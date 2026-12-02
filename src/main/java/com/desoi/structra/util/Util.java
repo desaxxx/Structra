@@ -7,8 +7,10 @@ import com.desoi.structra.service.Cache;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.*;
 
 public class Util {
@@ -92,5 +94,20 @@ public class Util {
         } catch (ClassNotFoundException e) {
             return false;
         }
+    }
+
+    /**
+     * The Structra file named {@code name} directly inside {@code folder}, or null when the name would leave the folder
+     * (a path separator, or a name the file system resolves elsewhere) or is empty.
+     */
+    public static @Nullable File structraFile(@NotNull File folder, @NotNull String name) {
+        if (name.isEmpty() || name.contains("/") || name.contains("\\") || name.indexOf('\0') >= 0) return null;
+        File file = new File(folder, name + Structra.FILE_EXTENSION);
+        try {
+            if (!file.getCanonicalFile().getParentFile().equals(folder.getCanonicalFile())) return null;
+        } catch (IOException e) {
+            return null;
+        }
+        return file;
     }
 }

@@ -51,7 +51,11 @@ public class WriteCommand implements SubCommand {
             return;
         }
         String fileName = args.get(1);
-        File file = new File(Structra.getInstance().getSavesFolder(), fileName + Structra.FILE_EXTENSION);
+        File file = Util.structraFile(Structra.getInstance().getSavesFolder(), fileName);
+        if(file == null) {
+            Util.tell(sender, "&cInvalid file name '" + fileName + "'.");
+            return;
+        }
         if(file.exists()) {
             Util.tell(sender, "&cFile already exists, you can't overwrite it.");
             return;
