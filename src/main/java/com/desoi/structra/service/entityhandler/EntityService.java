@@ -2,6 +2,7 @@ package com.desoi.structra.service.entityhandler;
 
 import com.desoi.structra.service.entity.ArmorStandHandler;
 import com.desoi.structra.service.entity.BlockDisplayHandler;
+import com.desoi.structra.service.entity.ItemFrameHandler;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.jetbrains.annotations.NotNull;
@@ -18,6 +19,8 @@ public class EntityService {
     static {
         handlers.put(EntityType.ARMOR_STAND, new ArmorStandHandler());
         tryPutting("BLOCK_DISPLAY", new BlockDisplayHandler());
+        handlers.put(EntityType.ITEM_FRAME, new ItemFrameHandler(EntityType.ITEM_FRAME));
+        handlers.put(EntityType.GLOW_ITEM_FRAME, new ItemFrameHandler(EntityType.GLOW_ITEM_FRAME));
     }
 
     private static void tryPutting(@NotNull String entityType, @NotNull IEntityHandler<?> handler) {
