@@ -1,6 +1,8 @@
 package com.desoi.structra.command;
 
 import com.desoi.structra.Structra;
+import com.desoi.structra.model.Position;
+import com.desoi.structra.service.Cache;
 import org.bukkit.command.PluginCommand;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -122,5 +124,52 @@ class MainCommandTest {
     void tabCompleteDelegatesToSubCommand() {
         player.setOp(true);
         assertEquals(List.of("<x>"), tabComplete("pos1", ""));
+    }
+
+    @Test
+    void flagsDoNotCountAsRequiredArguments() {
+        player.setOp(true);
+        player.performCommand("structra delete --skipHistory");
+        player.assertSaid("Usage: /structra delete <fileName>");
+    }
+
+    @Test
+    void valuedFlagWithoutValueIsReported() {
+        player.setOp(true);
+        player.performCommand("structra paste house --rotate");
+        player.assertSaid("Missing value for --rotate");
+    }
+
+    @Test
+    void aliasWithoutValueIsReportedWithCanonicalName() {
+        player.setOp(true);
+        player.performCommand("structra paste house -r --skipHistory");
+        player.assertSaid("Missing value for --rotate");
+    }
+
+    @Test
+    void invalidRotationIsRejected() throws IOException {
+        player.setOp(true);
+        assertTrue(new File(plugin.getSavesFolder(), "house" + Structra.FILE_EXTENSION).createNewFile());
+
+        player.performCommand("structra paste house --rotate 45");
+
+        String message = player.nextMessage();
+        assertNotNull(message);
+        assertTrue(message.contains("Invalid rotation '45'"), message);
+    }
+
+    @Test
+    void negativeCoordinatesAreNotFlags() {
+        player.setOp(true);
+        String world = player.getWorld().getName();
+
+        player.performCommand("structra pos1 -5 64 -120 " + world);
+
+        Position position = Cache.getSelections(player).getPosition1();
+        assertNotNull(position);
+        assertEquals(-5, position.getX());
+        assertEquals(64, position.getY());
+        assertEquals(-120, position.getZ());
     }
 }
