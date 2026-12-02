@@ -115,7 +115,9 @@ class UndoTest {
         if (history) runUntil(() -> historyFiles().stream().allMatch(f -> readIfReady(f) != null && readIfReady(f).has("SpawnedEntities")));
     }
 
+    /** Waits for the history lock first: it is released only after the async history file update, not with it. */
     private void undo(String historyName) {
+        runUntil(() -> !HistoryLocks.isLocked(historyName));
         long before = finishedPastes();
         player.performCommand("structra pasteHistory " + historyName + " 1000");
         runUntil(() -> finishedPastes() > before);
