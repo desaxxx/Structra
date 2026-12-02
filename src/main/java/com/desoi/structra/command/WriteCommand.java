@@ -42,6 +42,8 @@ public class WriteCommand implements SubCommand {
         return "/structra write <fileName> [batchSize] [x y z world]";
     }
 
+    private static final List<String> FLAGS = List.of("--skipDecorations", "--skipEntities");
+
     @Override
     public void execute(CommandSender sender, CommandArgs parsed) {
         List<String> args = parsed.args();
@@ -122,31 +124,38 @@ public class WriteCommand implements SubCommand {
 
     @Override
     public Collection<String> suggest(CommandSender sender, String[] args) {
-        if (args.length == 2) {
+        String current = args[args.length - 1];
+        CommandArgs before = CommandArgs.beforeLast(args, valuedFlags(), flagAliases());
+        if (CommandArgs.isTypingFlag(current)) {
+            return CommandArgs.startingWith(FLAGS.stream().filter(flag -> !before.has(flag)).toList(), current);
+        }
+
+        int length = before.size() + 1; // positional arguments including the one being typed
+        if (length == 2) {
             return List.of("<fileName>");
         }
         if (sender instanceof Player) {
-            if (args.length == 3) {
+            if (length == 3) {
                 return List.of("50","100","500","1000");
-            } else if (args.length == 4) {
+            } else if (length == 4) {
                 return List.of("<x>");
-            } else if (args.length == 5) {
+            } else if (length == 5) {
                 return List.of("<y>");
-            } else if (args.length == 6) {
+            } else if (length == 6) {
                 return List.of("<z>");
-            } else if (args.length == 7) {
+            } else if (length == 7) {
                 return List.of("<world>");
             }
         }else {
-            if (args.length == 3) {
+            if (length == 3) {
                 return List.of("<x>");
-            } else if (args.length == 4) {
+            } else if (length == 4) {
                 return List.of("<y>");
-            } else if (args.length == 5) {
+            } else if (length == 5) {
                 return List.of("<z>");
-            } else if (args.length == 6) {
+            } else if (length == 6) {
                 return List.of("<world>");
-            } else if (args.length == 7) {
+            } else if (length == 7) {
                 return List.of("50","100","500","1000");
             }
         }

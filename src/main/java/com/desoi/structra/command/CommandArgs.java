@@ -49,6 +49,22 @@ public record CommandArgs(List<String> args, Map<String, @Nullable String> flags
         return new CommandArgs(List.copyOf(args), Collections.unmodifiableMap(flags), List.copyOf(missingValues));
     }
 
+    /** The arguments before the token being completed: flags anywhere are told apart from positional arguments. */
+    public static CommandArgs beforeLast(String[] commandArgs, Set<String> valuedFlags, Map<String, String> flagAliases) {
+        return from(Arrays.copyOf(commandArgs, Math.max(0, commandArgs.length - 1)), valuedFlags, flagAliases);
+    }
+
+    /** Whether the token being completed is a flag ({@code -} alone included), not a negative number. */
+    public static boolean isTypingFlag(String token) {
+        return token.equals("-") || isFlag(token);
+    }
+
+    /** The options starting with the token, ignoring case. */
+    public static List<String> startingWith(Collection<String> options, String token) {
+        String prefix = token.toLowerCase(Locale.ROOT);
+        return options.stream().filter(option -> option.toLowerCase(Locale.ROOT).startsWith(prefix)).toList();
+    }
+
     static boolean isFlag(String token) {
         return token.length() > 1 && token.charAt(0) == '-' && !Character.isDigit(token.charAt(1));
     }
