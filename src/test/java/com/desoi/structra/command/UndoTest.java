@@ -110,7 +110,7 @@ class UndoTest {
         player.performCommand(("structra paste sample 1000 " + String.join(" ", flags)).trim());
         runUntil(() -> finishedPastes() > before);
         boolean history = !Arrays.asList(flags).contains("--skipHistory");
-        if (history) runUntil(() -> historyFiles().stream().allMatch(f -> read(f).has("SpawnedEntities")));
+        if (history) runUntil(() -> historyFiles().stream().allMatch(f -> readIfReady(f) != null && readIfReady(f).has("SpawnedEntities")));
     }
 
     private void undo(String historyName) {
@@ -129,6 +129,15 @@ class UndoTest {
         assertEquals(1, files.size(), "history files: " + files);
         String name = files.get(0).getName();
         return name.substring(0, name.length() - Structra.FILE_EXTENSION.length());
+    }
+
+    /** The file's content, or null while an async atomic write is replacing it (Windows refuses the read then). */
+    private static ObjectNode readIfReady(File file) {
+        try {
+            return (ObjectNode) JsonHelper.OBJECT_MAPPER.readTree(file);
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     private static ObjectNode read(File file) {
@@ -392,7 +401,10 @@ class UndoTest {
 
         undo(history);
         Entity restored = pastedArea().get(0);
-        runUntil(() -> savedEntitiesByUuid(file).containsKey(restored.getUniqueId().toString()));
+        runUntil(() -> {
+            ObjectNode root = readIfReady(file);
+            return root != null && savedEntities(root).stream().anyMatch(e -> e.path("UUID").asText().equals(restored.getUniqueId().toString()));
+        });
         undo(history);
 
         assertEquals(List.of(restored), pastedArea());
