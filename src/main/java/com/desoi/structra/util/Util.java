@@ -83,4 +83,14 @@ public class Util {
         if (historyFiles == null) return new ArrayList<>();
         return Arrays.stream(historyFiles).map(f -> f.getName().substring(0, f.getName().length() - Structra.FILE_EXTENSION.length())).toList();
     }
+
+    /** Whether a class is present on this server, e.g. API added after the oldest supported version. */
+    public static boolean classExists(@NotNull String className) {
+        try {
+            Class.forName(className, false, Util.class.getClassLoader());
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
 }

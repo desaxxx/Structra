@@ -1,7 +1,10 @@
 package com.desoi.structra;
 
 import com.desoi.structra.command.MainCommand;
+import com.desoi.structra.history.UndoneHistories;
 import com.desoi.structra.listener.BukkitListener;
+import com.desoi.structra.listener.LegacyUndoneEntityListener;
+import com.desoi.structra.listener.UndoneEntityListener;
 import com.desoi.structra.util.ItemCreator;
 import com.desoi.structra.util.Util;
 import com.desoi.structra.util.Wrapper;
@@ -29,6 +32,7 @@ public class Structra extends JavaPlugin {
     private File savesFolder;
     private File historyFolder;
     private Wrapper wrapper;
+    private UndoneHistories undoneHistories;
 
     @Override
     public void onEnable() {
@@ -43,12 +47,20 @@ public class Structra extends JavaPlugin {
 
         initFolders();
 
+        undoneHistories = new UndoneHistories(this, new File(getDataFolder(), "undone-histories.json"));
+        if (Util.classExists("org.bukkit.event.world.EntitiesLoadEvent")) {
+            Bukkit.getPluginManager().registerEvents(new UndoneEntityListener(undoneHistories), this);
+        } else {
+            Bukkit.getPluginManager().registerEvents(new LegacyUndoneEntityListener(this, undoneHistories), this);
+        }
+
         wrapper = new Wrapper(this);
         initMetrics();
     }
 
     @Override
     public void onDisable() {
+        if (undoneHistories != null) undoneHistories.save();
         instance = null;
     }
 
@@ -74,6 +86,10 @@ public class Structra extends JavaPlugin {
 
     public File getHistoryFolder() {
         return historyFolder;
+    }
+
+    public UndoneHistories getUndoneHistories() {
+        return undoneHistories;
     }
 
     public Wrapper getWrapper() {

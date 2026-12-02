@@ -149,6 +149,8 @@ public class StructurePasteTask implements IInform {
             Location max = structureLoader.getMaxPosition().copy().add(new Position(1,1,1)).toLocation(world);
             BoundingBox box = BoundingBox.of(min, max).expand(1);
 
+            Structra.getInstance().getUndoneHistories().add(historyName);
+
             final String name = historyName;
             for (Entity e : world.getNearbyEntities(box, e -> name.equals(e.getPersistentDataContainer().get(HISTORY_TAG, PersistentDataType.STRING)))) {
                 e.remove();
@@ -379,6 +381,7 @@ public class StructurePasteTask implements IInform {
         if (pending.location == null) return;
         if (pending.originalId != null) {
             if (Bukkit.getEntity(pending.originalId) != null) return;
+            if (pending.node.get("HistoryTag") instanceof TextNode tagNode && Structra.getInstance().getUndoneHistories().contains(tagNode.asText())) return;
             if (!entitiesLoaded(pending.location)) return;
         }
 
