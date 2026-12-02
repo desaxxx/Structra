@@ -172,4 +172,60 @@ class MainCommandTest {
         assertEquals(64, position.getY());
         assertEquals(-120, position.getZ());
     }
+
+    // --- flag suggestions ---
+
+    @Test
+    void pasteSuggestsAllFlagsForADash() {
+        player.setOp(true);
+        assertEquals(List.of("--rotate", "--skipHistory", "--skipDecorations", "--skipEntities"), tabComplete("paste", "house", "-"));
+    }
+
+    @Test
+    void flagSuggestionsAreFilteredByPrefixAnywhereInTheCommand() {
+        player.setOp(true);
+        assertEquals(List.of("--skipHistory", "--skipDecorations", "--skipEntities"), tabComplete("paste", "house", "--s"));
+        assertEquals(List.of("--skipEntities"), tabComplete("paste", "house", "100", "1", "2", "3", "world", "--skipe"));
+    }
+
+    @Test
+    void flagsAlreadyGivenAreNotSuggestedAgain() {
+        player.setOp(true);
+        assertEquals(List.of("--skipDecorations", "--skipEntities"), tabComplete("paste", "house", "--skipHistory", "--s"));
+    }
+
+    @Test
+    void rotationValuesAreSuggestedAfterTheRotateFlagOrItsAlias() {
+        player.setOp(true);
+        assertEquals(List.of("90", "180", "270", "LEFT", "RIGHT", "BACK"), tabComplete("paste", "house", "--rotate", ""));
+        assertEquals(List.of("180"), tabComplete("paste", "house", "-r", "1"));
+    }
+
+    @Test
+    void positionalSuggestionsSkipFlags() {
+        player.setOp(true);
+        assertEquals(List.of("50", "100", "500", "1000"), tabComplete("paste", "house", "--rotate", "90", "--skipHistory", ""));
+        assertEquals(List.of("<x>"), tabComplete("write", "house", "--skipEntities", "100", ""));
+    }
+
+    @Test
+    void negativeCoordinatesAreNotTakenForFlags() {
+        player.setOp(true);
+        assertEquals(List.of("<x>"), tabComplete("paste", "house", "100", "-5"));
+    }
+
+    @Test
+    void writeSuggestsItsEntityFlags() {
+        player.setOp(true);
+        assertEquals(List.of("--skipDecorations", "--skipEntities"), tabComplete("write", "house", "-"));
+    }
+
+    @Test
+    void usageListsTheFlags() {
+        player.setOp(true);
+        player.performCommand("structra paste");
+        player.assertSaid("Usage: /structra paste <fileName> [batchSize] [x y z world] [--rotate <90|180|270>] [--skipHistory] [--skipDecorations] [--skipEntities]");
+        player.performCommand("structra write");
+        player.assertSaid("Usage: /structra write <fileName> [batchSize] [x y z world] [--skipDecorations] [--skipEntities]");
+    }
 }
