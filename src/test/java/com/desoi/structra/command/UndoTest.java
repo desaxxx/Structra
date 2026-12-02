@@ -1,6 +1,7 @@
 package com.desoi.structra.command;
 
 import com.desoi.structra.Structra;
+import com.desoi.structra.history.HistoryFile;
 import com.desoi.structra.loader.StructureFile;
 import com.desoi.structra.loader.StructureLoader;
 import com.desoi.structra.model.BlockTraversalOrder;
@@ -10,9 +11,14 @@ import com.desoi.structra.service.Cache;
 import com.desoi.structra.testutil.EntityTestWorld;
 import com.desoi.structra.testutil.Ticks;
 import com.desoi.structra.util.JsonHelper;
+import com.desoi.structra.writer.StructureWriter;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Rotation;
+import org.bukkit.block.BlockFace;
+import org.bukkit.entity.ItemFrame;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
@@ -36,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** End-to-end checks of undo (pasteHistory) for the entities a paste spawned. */
 class UndoTest {
 
-    private static final NamespacedKey HISTORY_TAG = new NamespacedKey("structra", "history");
+    private static final NamespacedKey HISTORY_TAG = HistoryFile.HISTORY_TAG;
 
     private ServerMock server;
     private Structra plugin;
@@ -135,6 +141,18 @@ class UndoTest {
                 .collect(Collectors.toList());
     }
 
+    private static List<JsonNode> savedEntities(ObjectNode root) {
+        List<JsonNode> entities = new ArrayList<>();
+        root.path("Entities").forEach(list -> list.forEach(entities::add));
+        return entities;
+    }
+
+    private static Map<String, JsonNode> savedEntitiesByUuid(File file) {
+        Map<String, JsonNode> byUuid = new HashMap<>();
+        for (JsonNode entity : savedEntities(read(file))) byUuid.put(entity.path("UUID").asText(), entity);
+        return byUuid;
+    }
+
     private static List<String> types(Collection<Entity> entities) {
         return entities.stream().map(e -> e.getType().name()).sorted().collect(Collectors.toList());
     }
@@ -167,10 +185,49 @@ class UndoTest {
     }
 
     @Test
-    void historyFileStoresNoEntities() {
-        world.spawnEntity(new Location(world, 101.5, 64, 101.5), EntityType.ARMOR_STAND);
+    void historyFileStoresTheAreaEntitiesWithUuidAndTag() {
+        Entity plain = world.spawnEntity(new Location(world, 101.5, 64, 101.5), EntityType.ARMOR_STAND);
+        Entity tagged = world.spawnEntity(new Location(world, 100.5, 64, 100.5), EntityType.ARMOR_STAND);
+        tagged.getPersistentDataContainer().set(HISTORY_TAG, PersistentDataType.STRING, "history_other");
         paste();
-        assertTrue(read(historyFiles().get(0)).path("Entities").isEmpty());
+
+        Map<String, JsonNode> saved = savedEntitiesByUuid(historyFiles().get(0));
+        assertEquals(Set.of(plain.getUniqueId().toString(), tagged.getUniqueId().toString()), saved.keySet());
+        assertFalse(saved.get(plain.getUniqueId().toString()).has("HistoryTag"));
+        assertEquals("history_other", saved.get(tagged.getUniqueId().toString()).path("HistoryTag").asText());
+    }
+
+    @Test
+    void normalSaveStoresNoUuidOrTag() {
+        File sample = new File(plugin.getSavesFolder(), "sample" + Structra.FILE_EXTENSION);
+        List<JsonNode> entities = savedEntities(read(sample));
+        assertEquals(2, entities.size());
+        for (JsonNode entity : entities) {
+            assertFalse(entity.has("UUID"), "UUID in " + entity);
+            assertFalse(entity.has("HistoryTag"), "HistoryTag in " + entity);
+        }
+    }
+
+    @Test
+    void skipEntitiesPasteStillStoresEntitiesInHistory() {
+        Entity preExisting = world.spawnEntity(new Location(world, 101.5, 64, 101.5), EntityType.ARMOR_STAND);
+        paste("--skipEntities");
+        assertEquals(Set.of(preExisting.getUniqueId().toString()), savedEntitiesByUuid(historyFiles().get(0)).keySet());
+    }
+
+    @Test
+    void writeSkipsEntitiesRemovedBeforeTheirBatch() {
+        Entity entity = world.spawnEntity(new Location(world, 1.5, 64, 1.5), EntityType.ARMOR_STAND);
+        File file = new File(plugin.getSavesFolder(), "removed" + Structra.FILE_EXTENSION);
+        Position min = new Position(0, 64, 0, "world");
+        Position max = new Position(2, 66, 2, "world");
+        StructureWriter writer = new StructureWriter(file, player, min, max, new Location(world, 0, 64, 0), 0, 1, 1, EntityOptions.ALL, false);
+        writer.createWriteTask().execute(); // entities are collected here, blocks are written one per tick
+        entity.remove();
+
+        runUntil(file::exists);
+
+        assertEquals(List.of(), savedEntities(read(file)));
     }
 
     @Test
@@ -247,5 +304,92 @@ class UndoTest {
         undo(onlyHistoryName());
 
         assertEquals(List.of(other), pastedArea());
+    }
+
+    // --- full restore ---
+
+    @Test
+    void undoRestoresAnEntityThePasteDestroyed() {
+        Entity preExisting = world.spawnEntity(new Location(world, 101.5, 64, 101.5), EntityType.ARMOR_STAND);
+        paste();
+        preExisting.remove(); // destroyed by the paste
+
+        undo(onlyHistoryName());
+
+        List<Entity> area = pastedArea();
+        assertEquals(List.of("ARMOR_STAND"), types(area));
+        Entity restored = area.get(0);
+        assertNotEquals(preExisting.getUniqueId(), restored.getUniqueId());
+        assertEquals(101.5, restored.getLocation().getX(), 1e-6);
+        assertEquals(64, restored.getLocation().getY(), 1e-6);
+        assertEquals(101.5, restored.getLocation().getZ(), 1e-6);
+        assertNull(tag(restored));
+    }
+
+    @Test
+    void undoRestoresAnItemFrameOnItsWall() {
+        world.getBlockAt(100, 64, 101).setType(Material.STONE);
+        world.getBlockAt(100, 64, 100).setType(Material.AIR);
+        ItemFrame frame = (ItemFrame) world.spawnEntity(new Location(world, 100.5, 64.5, 100.97), EntityType.ITEM_FRAME);
+        assertEquals(BlockFace.NORTH, frame.getFacing(), "precondition: frame hangs on the wall");
+        frame.setRotation(Rotation.CLOCKWISE);
+        paste();
+        frame.remove(); // its wall was replaced
+
+        undo(onlyHistoryName());
+
+        List<Entity> area = pastedArea();
+        assertEquals(List.of("ITEM_FRAME"), types(area));
+        ItemFrame restored = (ItemFrame) area.get(0);
+        assertEquals(BlockFace.NORTH, restored.getFacing());
+        assertEquals(Rotation.CLOCKWISE, restored.getRotation());
+        assertEquals(Material.STONE, world.getBlockAt(100, 64, 101).getType());
+        assertTrue(EntityTestWorld.wasSupportedWhenHung(restored), "restored after its wall");
+    }
+
+    @Test
+    void restoredEntityKeepsItsEarlierHistoryTag() {
+        Entity fromEarlierPaste = world.spawnEntity(new Location(world, 101.5, 64, 101.5), EntityType.ARMOR_STAND);
+        fromEarlierPaste.getPersistentDataContainer().set(HISTORY_TAG, PersistentDataType.STRING, "history_other");
+        paste();
+        fromEarlierPaste.remove();
+
+        undo(onlyHistoryName());
+
+        List<Entity> area = pastedArea();
+        assertEquals(1, area.size());
+        assertEquals("history_other", tag(area.get(0)));
+    }
+
+    @Test
+    void historyEntityWithoutUuidIsNotRestored() throws IOException {
+        Entity preExisting = world.spawnEntity(new Location(world, 101.5, 64, 101.5), EntityType.ARMOR_STAND);
+        paste();
+        preExisting.remove();
+        File file = historyFiles().get(0);
+        ObjectNode root = read(file);
+        for (JsonNode entity : savedEntities(root)) ((ObjectNode) entity).remove("UUID");
+        JsonHelper.writeAtomically(file, root);
+
+        undo(onlyHistoryName());
+
+        assertEquals(List.of(), pastedArea());
+        assertTrue(messages.stream().noneMatch(m -> m.contains("&c") || m.contains("§c")), "error messages: " + messages);
+    }
+
+    @Test
+    void undoingTwiceDoesNotRestoreTwice() {
+        Entity preExisting = world.spawnEntity(new Location(world, 101.5, 64, 101.5), EntityType.ARMOR_STAND);
+        paste();
+        preExisting.remove();
+        String history = onlyHistoryName();
+        File file = historyFiles().get(0);
+
+        undo(history);
+        Entity restored = pastedArea().get(0);
+        runUntil(() -> savedEntitiesByUuid(file).containsKey(restored.getUniqueId().toString()));
+        undo(history);
+
+        assertEquals(List.of(restored), pastedArea());
     }
 }
