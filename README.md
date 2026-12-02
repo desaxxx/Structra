@@ -22,6 +22,23 @@ Async, time-based schematic loader and saver for Paper.
 
 $\color{lightgreen}{\textsf{ batchSize (optional): Number of blocks processed per period (default: 50). }}$
 
+### Undo (`pasteHistory`)
+
+Every paste first saves the area to a history file. Pasting that history back:
+
+- removes the entities the paste spawned,
+- restores the blocks,
+- removes pasted entities that were in unloaded chunks once their chunk loads,
+- brings back the entities that were in the area before the paste and no longer exist (for example an item frame
+  whose wall the paste replaced). Entities that are still alive are left where they are.
+
+Known limitations:
+
+- A restored entity gets a new UUID, so anything tied to the old one (leashes, passengers, other plugins' data) does
+  not follow it.
+- What a destroyed entity dropped stays on the ground: undoing a paste that broke an item frame or suffocated a mob
+  leaves its dropped items next to the restored entity.
+
 ### Media
 <p align="center">
   <img src="https://i.imgur.com/dXgtOyu.png" width="48%" />
