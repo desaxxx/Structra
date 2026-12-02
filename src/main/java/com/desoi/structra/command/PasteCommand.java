@@ -44,7 +44,7 @@ public class PasteCommand implements SubCommand {
 
     @Override
     public String usage() {
-        return "/structra paste <fileName> [batchSize] [x y z world]";
+        return "/structra paste <fileName> [batchSize] [x y z world] [--rotate <90|180|270>] [--skipHistory] [--skipDecorations] [--skipEntities]";
     }
 
     private static final List<String> FLAGS = List.of("--rotate", "--skipHistory", "--skipDecorations", "--skipEntities");

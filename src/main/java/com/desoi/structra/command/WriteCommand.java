@@ -39,7 +39,7 @@ public class WriteCommand implements SubCommand {
 
     @Override
     public String usage() {
-        return "/structra write <fileName> [batchSize] [x y z world]";
+        return "/structra write <fileName> [batchSize] [x y z world] [--skipDecorations] [--skipEntities]";
     }
 
     private static final List<String> FLAGS = List.of("--skipDecorations", "--skipEntities");
