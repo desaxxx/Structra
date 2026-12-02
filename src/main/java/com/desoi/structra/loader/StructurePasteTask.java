@@ -37,6 +37,7 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.util.*;
+import java.util.logging.Level;
 
 /**
  * @since 1.0-SNAPSHOT
@@ -385,7 +386,14 @@ public class StructurePasteTask implements IInform {
             if (!entitiesLoaded(pending.location)) return;
         }
 
-        Entity entitySpawned = pending.handler.spawnAndLoad(pending.location, rotatedNode(pending.node));
+        Entity entitySpawned;
+        try {
+            entitySpawned = pending.handler.spawnAndLoad(pending.location, rotatedNode(pending.node));
+        } catch (RuntimeException e) {
+            // one entity must not stop the paste: the batch would repeat, or the last one would never finish
+            Structra.getInstance().getLogger().log(Level.WARNING, "Failed to spawn %s at %s".formatted(pending.node.path("Type").asText("?"), pending.ownKey), e);
+            return;
+        }
         if (entitySpawned == null) return;
 
         entityCount++;
