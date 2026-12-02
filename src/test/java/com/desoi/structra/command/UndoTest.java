@@ -474,4 +474,22 @@ class UndoTest {
         assertTrue(listeners.stream().anyMatch(l -> l instanceof UndoneEntityListener), "listeners: " + listeners);
         assertTrue(listeners.stream().noneMatch(l -> l instanceof LegacyUndoneEntityListener), "listeners: " + listeners);
     }
+
+    // --- spawn errors and randomized spawns ---
+
+    @Test
+    void pasteFinishesWhenAnEntityFailsToSpawn() {
+        ((EntityTestWorld) world).failOn = EntityType.ZOMBIE;
+
+        paste();
+
+        assertEquals(List.of("ARMOR_STAND"), types(pastedArea()));
+        assertEquals(1, read(historyFiles().get(0)).get("SpawnedEntities").size());
+    }
+
+    @Test
+    void mobsArePastedWithoutRandomizedData() {
+        paste();
+        assertEquals(Boolean.FALSE, ((EntityTestWorld) world).randomizeData.get(EntityType.ZOMBIE));
+    }
 }

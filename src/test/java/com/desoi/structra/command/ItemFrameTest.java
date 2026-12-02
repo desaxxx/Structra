@@ -221,6 +221,28 @@ class ItemFrameTest {
     }
 
     @Test
+    void pasteFinishesWhenAFrameSpawnedAtTheEndFails() throws IOException {
+        spawnFrame(EntityType.ITEM_FRAME);
+        write();
+        // an unreadable wall block: the frame never sees its wall placed and is spawned when the paste finishes
+        File file = new File(plugin.getSavesFolder(), "frame" + Structra.FILE_EXTENSION);
+        ObjectNode root = (ObjectNode) JsonHelper.OBJECT_MAPPER.readTree(file);
+        int stoneId = root.path("Palette").path("minecraft:stone").asInt(-1);
+        assertNotEquals(-1, stoneId, "palette: " + root.path("Palette"));
+        com.fasterxml.jackson.databind.node.ArrayNode blockData = (com.fasterxml.jackson.databind.node.ArrayNode) root.get("BlockData");
+        for (int i = 0; i < blockData.size(); i++) {
+            if (blockData.get(i).asInt() == stoneId) blockData.set(i, "broken");
+        }
+        JsonHelper.writeAtomically(file, root);
+        ((EntityTestWorld) world).failOn = EntityType.ITEM_FRAME;
+
+        List<ItemFrame> pasted = paste();
+
+        assertTrue(pasteFinished());
+        assertEquals(List.of(), pasted);
+    }
+
+    @Test
     void frameIsSpawnedInTheBatchOfItsWallNotAfterThePaste() throws IOException {
         spawnFrame(EntityType.ITEM_FRAME);
         write();

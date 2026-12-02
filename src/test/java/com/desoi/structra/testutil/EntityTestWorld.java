@@ -51,8 +51,20 @@ public class EntityTestWorld extends WorldMock {
         return world;
     }
 
+    /** Spawning this type throws, like a server rejecting the spawn. */
+    public @Nullable EntityType failOn;
+    /** The {@code randomizeData} argument of the last {@link #spawnEntity(Location, EntityType, boolean)} per type. */
+    public final java.util.Map<EntityType, Boolean> randomizeData = new java.util.EnumMap<>(EntityType.class);
+
+    @Override
+    public Entity spawnEntity(@NotNull Location loc, @NotNull EntityType type, boolean randomizeData) {
+        this.randomizeData.put(type, randomizeData);
+        return spawnEntity(loc, type);
+    }
+
     @Override
     public @NotNull Entity spawnEntity(@NotNull Location loc, @NotNull EntityType type) {
+        if (type == failOn) throw new IllegalArgumentException("Cannot spawn " + type + " (test)");
         ServerMock server = MockBukkit.getMock();
         EntityMock entity = switch (type) {
             case ARMOR_STAND -> new TestArmorStand(server, UUID.randomUUID());
