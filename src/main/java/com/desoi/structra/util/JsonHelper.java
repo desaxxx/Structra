@@ -13,11 +13,32 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.Base64;
 import java.util.Map;
 
 public class JsonHelper {
     public static final @NotNull ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
+    public static void writeAtomically(@NotNull File file, @NotNull JsonNode node) throws IOException {
+        Path target = file.toPath().toAbsolutePath();
+        Path temp = Files.createTempFile(target.getParent(), target.getFileName().toString(), ".tmp");
+        try {
+            OBJECT_MAPPER.writerWithDefaultPrettyPrinter().writeValue(temp.toFile(), node);
+            try {
+                Files.move(temp, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(temp);
+        }
+    }
 
     @NotNull
     public static ObjectNode getOrCreate(@NotNull ObjectNode parent, @NotNull String key) {

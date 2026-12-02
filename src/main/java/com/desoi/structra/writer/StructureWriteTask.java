@@ -173,7 +173,7 @@ public class StructureWriteTask implements IInform {
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
             IOException error = null;
             try {
-                JsonHelper.OBJECT_MAPPER.writerWithDefaultPrettyPrinter().writeValue(structureWriter.getFile(), structureWriter.getRoot());
+                JsonHelper.writeAtomically(structureWriter.getFile(), structureWriter.getRoot());
             } catch (IOException e) {
                 error = e;
             }
