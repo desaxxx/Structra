@@ -29,6 +29,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.BoundingBox;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -144,26 +145,9 @@ public class StructureWriteTask implements IInform {
                         ArrayNode nearbyNode = JsonHelper.OBJECT_MAPPER.createArrayNode();
 
                         for (Entity entity : entities) {
-                            if (!entity.isValid()) continue;
-                            IEntityHandler<Entity> entityHandler = EntityService.getHandler(entity.getType());
-                            if (entityHandler == null) continue;
-                            Location loc = entity.getLocation();
-
-                            ObjectNode entityNode = nearbyNode.addObject();
-                            entityNode.put("Type", entity.getType().name());
-                            if (structureWriter.isHistoryWriter()) {
-                                entityNode.put("UUID", entity.getUniqueId().toString());
-                                String historyTag = entity.getPersistentDataContainer().get(HistoryFile.HISTORY_TAG, PersistentDataType.STRING);
-                                if (historyTag != null) entityNode.put("HistoryTag", historyTag);
-                            }
-                            ObjectNode offsetNode = entityNode.putObject("Offset");
-                            offsetNode.put("x", loc.getX() - blockLocation.getX());
-                            offsetNode.put("y", loc.getY() - blockLocation.getY());
-                            offsetNode.put("z", loc.getZ() - blockLocation.getZ());
-                            entityNode.put("Yaw", loc.getYaw());
-                            entityNode.put("Pitch", loc.getPitch());
-
-                            entityHandler.save(entity, entityNode);
+                            ObjectNode entityNode = entityNode(entity, blockLocation, structureWriter.isHistoryWriter());
+                            if (entityNode == null) continue;
+                            nearbyNode.add(entityNode);
                             entityCount++;
                         }
 
@@ -176,6 +160,34 @@ public class StructureWriteTask implements IInform {
                 looped += structureWriter.getBatchSize();
             }
         }.runTaskTimer(Structra.getInstance(), structureWriter.getDelayTicks(), structureWriter.getPeriodTicks());
+    }
+
+    /**
+     * The saved form of an entity, relative to the block it stands in; null if it is gone or has no handler.
+     * A history node also carries the entity's UUID and its {@code structra:history} tag.
+     */
+    public static @Nullable ObjectNode entityNode(@NotNull Entity entity, @NotNull Location blockLocation, boolean history) {
+        if (!entity.isValid()) return null;
+        IEntityHandler<Entity> entityHandler = EntityService.getHandler(entity.getType());
+        if (entityHandler == null) return null;
+        Location loc = entity.getLocation();
+
+        ObjectNode entityNode = JsonHelper.OBJECT_MAPPER.createObjectNode();
+        entityNode.put("Type", entity.getType().name());
+        if (history) {
+            entityNode.put("UUID", entity.getUniqueId().toString());
+            String historyTag = entity.getPersistentDataContainer().get(HistoryFile.HISTORY_TAG, PersistentDataType.STRING);
+            if (historyTag != null) entityNode.put("HistoryTag", historyTag);
+        }
+        ObjectNode offsetNode = entityNode.putObject("Offset");
+        offsetNode.put("x", loc.getX() - blockLocation.getX());
+        offsetNode.put("y", loc.getY() - blockLocation.getY());
+        offsetNode.put("z", loc.getZ() - blockLocation.getZ());
+        entityNode.put("Yaw", loc.getYaw());
+        entityNode.put("Pitch", loc.getPitch());
+
+        entityHandler.save(entity, entityNode);
+        return entityNode;
     }
 
     private void saveToFileAsync(int blockCount, int entityCount, Runnable completeTask) {
