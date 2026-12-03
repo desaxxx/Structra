@@ -17,6 +17,19 @@ rm -rf "$dir" && mkdir -p "$dir"
 : > "$log"
 echo "Boot test on Paper $version (log: $log)"
 
+# The server JVM runs in the run directory; find it by its working directory (Linux only, e.g. CI).
+kill_server() {
+  local abs_dir p
+  abs_dir="$(cd "$dir" && pwd -P)"
+  if [[ "$(uname -s)" != Linux ]]; then
+    echo "boot-test: can't find the server process on this OS; stop it yourself" >> "$log"
+    return
+  fi
+  for p in /proc/[0-9]*; do
+    [[ "$(readlink "$p/cwd" 2>/dev/null)" == "$abs_dir" ]] && kill -9 "${p#/proc/}" 2>/dev/null
+  done
+}
+
 # Feed "stop" to the server console once it is up (or give up after the timeout),
 # so the server also runs the plugin's onDisable.
 {
@@ -28,7 +41,14 @@ echo "Boot test on Paper $version (log: $log)"
   done
   sleep 3
   echo stop 2>/dev/null # Gradle may have exited already
-} | ./gradlew runServer --console=plain -PmcVersion="$version" -PbootTestDir="$dir" >> "$log" 2>&1
+  # Paper 1.17 sometimes hangs after saving the worlds and never exits: kill the server, the log decides.
+  for ((i = 0; i < 60; i += 2)); do
+    grep -qE 'BUILD (FAILED|SUCCESSFUL)' "$log" && exit 0
+    sleep 2
+  done
+  echo "boot-test: server did not exit within 60s after stop, killing it" >> "$log"
+  kill_server
+} |./gradlew runServer --console=plain -PmcVersion="$version" -PbootTestDir="$dir" >> "$log" 2>&1
 gradle_status=${PIPESTATUS[1]}
 
 # Gradle failed before the server started (compile error, dependency download, ...): not a plugin load problem.
@@ -53,6 +73,7 @@ check() { # description, grep -E pattern, expected (present|absent)
 
 check "server finished starting"            'Done \('                                         present
 check "$name enabled"                       "\\[$name\\] Enabling $name"                      present
+check "$name disabled"                      "\[$name\] Disabling $name"                    present
 check "$name enabled without errors"        "Error occurred while enabling $name"             absent
 check "$name disabled without errors"       "Error occurred while disabling $name"            absent
 check "every plugin loaded"                 'Could not load (plugin|.*\.jar)|Unsupported API version' absent

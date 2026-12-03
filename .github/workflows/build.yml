@@ -60,6 +60,7 @@ jobs:
   boot-test:
     needs: [ build, versions ]
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     strategy:
       fail-fast: false
       matrix:
@@ -89,6 +90,8 @@ jobs:
           restore-keys: run-paper-${{ matrix.mc }}-
 
       - name: Boot Paper ${{ matrix.mc }} with the plugin
+        env:
+          BOOT_TIMEOUT: 180
         run: scripts/boot-test.sh "${{ matrix.mc }}"
 
       - name: Upload server log
