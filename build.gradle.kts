@@ -169,7 +169,7 @@ tasks.register("generateBlockStatesReport") {
 
                             val methods = clazz.declaredMethods
                                 .filter { Modifier.isPublic(it.modifiers) && !it.isSynthetic && !it.isBridge }
-                                .sortedBy { it.name }
+                                .sortedWith(compareBy({ it.name }, { it.parameterTypes.joinToString(",") { p -> p.name } }))
                                 .map { m ->
                                     val params = m.parameterTypes.joinToString(", ") { p -> p.simpleName }
                                     val deprecated = if (m.isAnnotationPresent(Deprecated::class.java)) " [DEPRECATED]" else ""
@@ -264,7 +264,7 @@ tasks.register("generateEntitiesReport") {
 
                             val methods = clazz.declaredMethods
                                 .filter { Modifier.isPublic(it.modifiers) && !it.isSynthetic && !it.isBridge }
-                                .sortedBy { it.name }
+                                .sortedWith(compareBy({ it.name }, { it.parameterTypes.joinToString(",") { p -> p.name } }))
                                 .map { m ->
                                     val params = m.parameterTypes.joinToString(", ") { p -> p.simpleName }
                                     val deprecated = if (m.isAnnotationPresent(Deprecated::class.java)) " [DEPRECATED]" else ""
