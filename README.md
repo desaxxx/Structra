@@ -15,18 +15,19 @@ Time-based schematic loader and saver for Paper: blocks are pasted and saved in 
 | `/structra tool` | Wand item for pos1 (L-click) and pos2 (R-click) |
 | `/structra pos1 [x y z world]` | Sets selection position 1 |
 | `/structra pos2 [x y z world]` | Sets selection position 2 |
-| `/structra write <name> [batchSize] [x y z world] [flags]` | Saves the selected region |
-| `/structra paste <name> [batchSize] [x y z world] [flags]` | Pastes the structure |
-| `/structra pasteHistory <name> [batchSize]` | Undoes a paste by pasting its history |
+| `/structra write <name> [x y z world] [flags]` | Saves the selected region |
+| `/structra paste <name> [x y z world] [flags]` | Pastes the structure |
+| `/structra pasteHistory <name> [flags]` | Undoes a paste by pasting its history |
 | `/structra delete <name>` | Deletes saved structure |
 | `/structra terminate [id\|all]` | Lists running writes, pastes and undos, or stops them |
 
-$\color{lightgreen}{\textsf{ batchSize (optional): Number of blocks processed per period (default: 50). }}$
+`x y z world` is the origin: players can leave it out to use their own position, the console has to give it.
 
 Flags can go anywhere after the name:
 
 | Flag | Commands | Description |
 | :--- | :--- | :--- |
+| `--batchSize <n>` (`-b`) | write, paste, pasteHistory | Blocks processed per period (every second); default 500 |
 | `--rotate <90\|180\|270>` (`-r`) | paste | Rotates the structure clockwise |
 | `--skipHistory` | paste | Saves no history, so the paste cannot be undone |
 | `--skipDecorations` | write, paste | Leaves out armor stands, item frames, paintings, displays, boats, minecarts, leash knots, interactions and end crystals |
