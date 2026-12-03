@@ -132,6 +132,9 @@ public class PasteCommand implements SubCommand {
         if (CommandArgs.isTypingFlag(current)) {
             return CommandArgs.startingWith(FLAGS.stream().filter(flag -> !before.has(flag)).toList(), current);
         }
+        if (before.size() == 1) {
+            return CommandArgs.startingWith(Util.savesFileNames(), current);
+        }
 
         return CommandOptions.suggestPositional(before.size());
     }

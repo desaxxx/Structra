@@ -25,7 +25,11 @@ public class EndGatewayState implements IStateHandler<EndGateway> {
         blockState.setExactTeleport(node.has("ExactTeleport") && node.get("ExactTeleport").asBoolean());
 
         if (node.has("ExitLocation")) {
-            blockState.setExitLocation(JsonHelper.deserializeLocation(node.get("ExitLocation")));
+            Location exitLocation = JsonHelper.deserializeLocation(node.get("ExitLocation"));
+            // the server refuses an exit in another world, e.g. when the structure is pasted into a different world
+            if (exitLocation == null || exitLocation.getWorld() == null || exitLocation.getWorld().equals(blockState.getWorld())) {
+                blockState.setExitLocation(exitLocation);
+            }
         }
         loadToTileState(blockState, node);
 

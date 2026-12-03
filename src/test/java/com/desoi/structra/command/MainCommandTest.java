@@ -217,6 +217,27 @@ class MainCommandTest {
     }
 
     @Test
+    void pasteSuggestsSavedFileNames() throws IOException {
+        player.setOp(true);
+        assertTrue(new File(plugin.getSavesFolder(), "house" + Structra.FILE_EXTENSION).createNewFile());
+        assertTrue(new File(plugin.getSavesFolder(), "hut" + Structra.FILE_EXTENSION).createNewFile());
+        assertTrue(new File(plugin.getSavesFolder(), "tower" + Structra.FILE_EXTENSION).createNewFile());
+
+        assertEquals(List.of("house", "hut", "tower"), tabComplete("paste", "").stream().sorted().toList());
+        assertEquals(List.of("house", "hut"), tabComplete("paste", "h").stream().sorted().toList());
+        assertEquals(List.of("tower"), tabComplete("paste", "--rotate", "90", "-b", "100", "t"));
+        assertEquals(List.of("<x>"), tabComplete("paste", "house", ""));
+    }
+
+    @Test
+    void writeSuggestsAPlaceholderForTheNewFileName() throws IOException {
+        player.setOp(true);
+        assertTrue(new File(plugin.getSavesFolder(), "house" + Structra.FILE_EXTENSION).createNewFile());
+
+        assertEquals(List.of("<fileName>"), tabComplete("write", ""));
+    }
+
+    @Test
     void writeSuggestsItsEntityFlags() {
         player.setOp(true);
         assertEquals(List.of("--batchSize", "--skipDecorations", "--skipEntities"), tabComplete("write", "house", "-"));

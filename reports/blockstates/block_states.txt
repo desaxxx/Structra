@@ -1,4 +1,4 @@
-# paper-api version: 26.3.build.271-stable
+# paper-api version: 26.3.build.273-stable
 
 Banner implements Nameable, TileState:
   * void addPattern(Pattern)
@@ -39,10 +39,10 @@ Bell implements TileState:
   * int getShakingTicks()
   * boolean isResonating()
   * boolean isShaking()
-  * boolean ring(Entity, BlockFace)
-  * boolean ring(Entity)
-  * boolean ring(BlockFace)
   * boolean ring()
+  * boolean ring(BlockFace)
+  * boolean ring(Entity)
+  * boolean ring(Entity, BlockFace)
 
 BlastFurnace implements Furnace:
   (no declared methods)
@@ -92,8 +92,8 @@ ChiseledBookshelf implements TileStateInventoryHolder:
 CommandBlock implements CommandBlockHolder, TileState:
   * String getCommand()
   * String getName()
-  * void name(Component)
   * Component name()
+  * void name(Component)
   * void setCommand(String)
   * void setName(String)
 
@@ -234,8 +234,8 @@ PotentSulfur implements TileState:
   (no declared methods)
 
 SculkCatalyst implements TileState:
-  * void bloom(Block, int)
   * void bloom(Position, int)
+  * void bloom(Block, int)
 
 SculkSensor implements TileState:
   * int getLastVibrationFrequency()
@@ -260,8 +260,8 @@ Sign implements Colorable, TileState:
   * UUID getAllowedEditorUniqueId()
   * DyeColor getColor()
   * Side getInteractableSideFor(double, double)
-  * Side getInteractableSideFor(Entity)
   * Side getInteractableSideFor(Position)
+  * Side getInteractableSideFor(Entity)
   * String getLine(int)
   * String[] getLines()
   * SignSide getSide(Side)
@@ -270,8 +270,8 @@ Sign implements Colorable, TileState:
   * boolean isGlowingText()
   * boolean isOperatorFeaturesAllowed()
   * boolean isWaxed()
-  * void line(int, Component)
   * Component line(int)
+  * void line(int, Component)
   * List lines()
   * void setAllowedEditorUniqueId(UUID)
   * void setColor(DyeColor)
@@ -319,8 +319,8 @@ Structure implements TileState:
   * boolean isBoundingBoxVisible()
   * boolean isIgnoreEntities()
   * boolean isShowAir()
-  * void setAuthor(LivingEntity)
   * void setAuthor(String)
+  * void setAuthor(LivingEntity)
   * void setBoundingBoxVisible(boolean)
   * void setIgnoreEntities(boolean)
   * void setIntegrity(float)
