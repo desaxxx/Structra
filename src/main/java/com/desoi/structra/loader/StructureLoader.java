@@ -106,6 +106,11 @@ public class StructureLoader implements IInform {
         );
     }
 
+    /** @since 2.0-beta2; pastes without rotation and with every entity, as 2.0-beta2 did */
+    public StructureLoader(StructureFile structureFile, CommandSender executor, int delayTicks, int periodTicks, int batchSize, Location originLocation, BlockTraversalOrder blockTraversalOrder) {
+        this(structureFile, executor, delayTicks, periodTicks, batchSize, originLocation, blockTraversalOrder, Rotation.NONE, EntityOptions.ALL);
+    }
+
     /** @since 2.0-beta3 */
     public StructureLoader(StructureFile structureFile, CommandSender executor, int delayTicks, int periodTicks, int batchSize, Location originLocation, BlockTraversalOrder blockTraversalOrder, EntityOptions entityOptions) {
         this(structureFile, executor, delayTicks, periodTicks, batchSize, originLocation, blockTraversalOrder, Rotation.NONE, entityOptions);
