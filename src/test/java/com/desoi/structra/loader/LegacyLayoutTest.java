@@ -162,7 +162,7 @@ class LegacyLayoutTest {
         assertEquals(SIZE * SIZE * SIZE, file.getBlockDataNode().size());
 
         fill(10, 64, 10, SIZE + 1, Material.AIR);
-        player.performCommand("structra paste legacy 1000 --skipHistory");
+        player.performCommand("structra paste legacy -b 1000 --skipHistory");
         waitForPaste();
 
         assertSelection(10, 64, 10);
@@ -189,7 +189,7 @@ class LegacyLayoutTest {
         assertEquals(SIZE + 1, history.getXSize());
 
         fill(20, 64, 20, SIZE + 1, Material.DIAMOND_BLOCK);
-        player.performCommand("structra pasteHistory history_legacy 1000");
+        player.performCommand("structra pasteHistory history_legacy -b 1000");
         waitForPaste();
 
         assertSelection(20, 64, 20);

@@ -98,7 +98,7 @@ class PaintingTest {
     }
 
     private JsonNode write() throws IOException {
-        player.performCommand("structra write painting 1000");
+        player.performCommand("structra write painting -b 1000");
         File file = new File(plugin.getSavesFolder(), "painting" + Structra.FILE_EXTENSION);
         Ticks.runUntil(server, file::exists);
         for (Entity e : new ArrayList<>(world.getEntities())) {
@@ -118,7 +118,7 @@ class PaintingTest {
         drainMessages();
         messages.clear();
         player.teleport(new Location(world, 100, 64, 100));
-        player.performCommand(("structra paste painting 1000 --skipHistory " + String.join(" ", flags)).trim());
+        player.performCommand(("structra paste painting -b 1000 --skipHistory " + String.join(" ", flags)).trim());
         Ticks.runUntil(server, () -> {
             drainMessages();
             return messages.stream().anyMatch(m -> m.contains("Pasted '"));
