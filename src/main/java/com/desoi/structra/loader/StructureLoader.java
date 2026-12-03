@@ -8,6 +8,8 @@ import com.desoi.structra.model.IInform;
 import com.desoi.structra.model.Position;
 import com.desoi.structra.model.Rotation;
 import com.desoi.structra.service.entityhandler.EntityOptions;
+import com.desoi.structra.task.RunningTask;
+import com.desoi.structra.task.RunningTasks;
 import com.desoi.structra.util.Validate;
 import com.desoi.structra.writer.StructureWriteTask;
 import com.desoi.structra.writer.StructureWriter;
@@ -51,6 +53,7 @@ public class StructureLoader implements IInform {
 
     private @Nullable String historyName; // null if no history was saved
     private @Nullable Set<UUID> historyEntityIds; // entities the history writer saved
+    private @Nullable RunningTask job; // started by saveHistory, continued by the paste
 
     public StructureLoader(StructureFile structureFile,
                            CommandSender executor,
@@ -172,7 +175,22 @@ public class StructureLoader implements IInform {
         this.historyEntityIds = writer.getSavedEntityIds();
         StructureWriteTask writerTask = writer.createWriteTask();
         writerTask.setSilent(true);
+
+        RunningTask job = RunningTasks.start(RunningTask.Kind.PASTE, structureFile.getFile().getName(), executor);
+        job.setStage("saving history");
+        this.job = job;
+        final String lock = historyName;
+        writerTask.setJob(job);
+        writerTask.setOnTerminate(() -> {
+            HistoryLocks.unlock(lock);
+            informIgnoreSilent(String.format("&cPasting '%s' was terminated while saving its history; nothing was pasted.", structureFile.getFile().getName()));
+        });
         writerTask.execute(completeTask);
+    }
+
+    /** The task {@link #saveHistory(Runnable)} started for this paste; null without a history. */
+    public @Nullable RunningTask getJob() {
+        return job;
     }
 
     public StructureFile getStructureFile() {

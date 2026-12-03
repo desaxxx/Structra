@@ -12,6 +12,8 @@ import com.desoi.structra.service.entityhandler.EntityService;
 import com.desoi.structra.service.entityhandler.IEntityHandler;
 import com.desoi.structra.service.statehandler.IStateHandler;
 import com.desoi.structra.service.statehandler.StateService;
+import com.desoi.structra.task.RunningTask;
+import com.desoi.structra.task.RunningTasks;
 import com.desoi.structra.util.JsonHelper;
 import com.desoi.structra.util.Util;
 import com.desoi.structra.util.Validate;
@@ -144,6 +146,12 @@ public class StructurePasteTask implements IInform {
             HistoryLocks.lock(lockedHistory);
             collectHistoryChanges();
         }
+        final boolean undo = structureLoader.getStructureFile().isHistoryFile();
+        final RunningTask job = structureLoader.getJob() != null
+                ? structureLoader.getJob()
+                : RunningTasks.start(undo ? RunningTask.Kind.UNDO : RunningTask.Kind.PASTE, structureLoader.getStructureFile().getFile().getName(), informer());
+        job.setStage(job.getKind() == RunningTask.Kind.UNDO ? "undoing" : "pasting");
+        job.setProgress(0f);
         startNanoTime = System.nanoTime();
         final int size = structureLoader.getPositions().size();
         final World world = structureLoader.getOriginWorld();
@@ -188,7 +196,7 @@ public class StructurePasteTask implements IInform {
             }
         }
 
-        new BukkitRunnable() {
+        BukkitRunnable runnable = new BukkitRunnable() {
             int looped = 0;
             int index = 0;
             float ratio = 0f;
@@ -197,6 +205,7 @@ public class StructurePasteTask implements IInform {
             public void run() {
                 // information
                 ratio = (float) looped / size;
+                job.setProgress(ratio);
                 inform(String.format("&ePasting Structra to world '%s'... (%.1f%%)", structureLoader.getOriginWorld().getName(), ratio*100));
 
                 //
@@ -215,6 +224,7 @@ public class StructurePasteTask implements IInform {
                         inform(String.format("&aPasted '%d blocks and %d entities' to world '%s' in %d ms", size, entityCount, structureLoader.getOriginWorld().getName(), elapsedMS));
                         updateHistoryFile();
                         running = false;
+                        RunningTasks.finish(job);
                         completeTask.run();
                         return;
                     }
@@ -261,7 +271,16 @@ public class StructurePasteTask implements IInform {
 
                 looped += structureLoader.getBatchSize();
             }
-        }.runTaskTimer(Structra.getInstance(), structureLoader.getDelayTicks(), structureLoader.getPeriodTicks());
+        };
+        // what was placed stays; the history still records it, so a terminated paste or undo can be undone (again)
+        job.setTerminator(() -> {
+            runnable.cancel();
+            running = false;
+            informIgnoreSilent(String.format("&c%s '%s' was terminated at %.1f%%; what was placed stays.",
+                    undo ? "Undoing" : "Pasting", structureLoader.getStructureFile().getFile().getName(), job.getProgress()*100));
+            updateHistoryFile();
+        });
+        runnable.runTaskTimer(Structra.getInstance(), structureLoader.getDelayTicks(), structureLoader.getPeriodTicks());
     }
 
     /**
