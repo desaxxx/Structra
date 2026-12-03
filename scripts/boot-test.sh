@@ -27,8 +27,18 @@ echo "Boot test on Paper $version (log: $log)"
     sleep 2
   done
   sleep 3
-  echo stop
+  echo stop 2>/dev/null # Gradle may have exited already
 } | ./gradlew runServer --console=plain -PmcVersion="$version" -PbootTestDir="$dir" >> "$log" 2>&1
+gradle_status=${PIPESTATUS[1]}
+
+# Gradle failed before the server started (compile error, dependency download, ...): not a plugin load problem.
+if ! grep -q 'Done (' "$log" && grep -q 'BUILD FAILED' "$log"; then
+  echo "FAIL: Gradle failed before the server started (exit $gradle_status); the plugin was not booted"
+  echo "--- Gradle's error ---"
+  sed -n '/^\* What went wrong:/,/^\* Try:/p' "$log" | grep -v '^\* Try:'
+  echo "Boot test FAILED on Paper $version. Full log: $log"
+  exit 1
+fi
 
 name="$(sed -n 's/^name:[[:space:]]*//p' build/resources/main/plugin.yml | tr -d "'\"\r")"
 fail=0
