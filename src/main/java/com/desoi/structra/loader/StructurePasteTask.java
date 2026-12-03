@@ -404,12 +404,52 @@ public class StructurePasteTask implements IInform {
         Rotation rotation = structureLoader.getRotation();
         if (rotation == Rotation.NONE || !(entityNode.get("AttachedFace") instanceof TextNode faceNode)) return entityNode;
         try {
-            BlockFace rotated = rotateFacing(BlockFace.valueOf(faceNode.asText()), rotation);
+            BlockFace attachedFace = BlockFace.valueOf(faceNode.asText());
             ObjectNode copy = entityNode.deepCopy();
-            copy.put("AttachedFace", rotated.name());
+            copy.put("AttachedFace", rotateFacing(attachedFace, rotation).name());
+            if (entityNode.get("Rotation") instanceof TextNode itemRotationNode) {
+                copy.put("Rotation", rotateItemRotation(itemRotationNode.asText(), attachedFace, holdsMap(entityNode), rotation));
+            }
             return copy;
         } catch (IllegalArgumentException e) {
             return entityNode;
+        }
+    }
+
+    /**
+     * The item of a frame on a floor or ceiling points in a world direction, so it turns with the structure; on a wall
+     * it turns with the wall and keeps its rotation. A rotation step is 45 degrees, but 90 degrees for a map, which the
+     * game draws with {@code rotation % 4}. Seen from the front, a ceiling frame turns the other way than a floor frame.
+     *
+     * @param itemRotation  the saved {@link org.bukkit.Rotation} name; returned unchanged if it is not one
+     * @param attachedFace  the saved face the frame is attached to (DOWN: on a floor)
+     */
+    static String rotateItemRotation(String itemRotation, BlockFace attachedFace, boolean map, Rotation rotation) {
+        if (attachedFace != BlockFace.DOWN && attachedFace != BlockFace.UP) return itemRotation;
+        org.bukkit.Rotation[] values = org.bukkit.Rotation.values();
+        int current;
+        try {
+            current = org.bukkit.Rotation.valueOf(itemRotation).ordinal();
+        } catch (IllegalArgumentException e) {
+            return itemRotation;
+        }
+        int quarterTurns = switch (rotation) {
+            case NONE   -> 0;
+            case CW_90  -> 1;
+            case CW_180 -> 2;
+            case CW_270 -> 3;
+        };
+        int steps = quarterTurns * (map ? 1 : 2);
+        if (attachedFace == BlockFace.UP) steps = -steps;
+        return values[Math.floorMod(current + steps, values.length)].name();
+    }
+
+    private static boolean holdsMap(ObjectNode entityNode) {
+        if (!(entityNode.get("Item") instanceof TextNode itemNode)) return false;
+        try {
+            return JsonHelper.deserializeItemStack(itemNode).getType() == Material.FILLED_MAP;
+        } catch (RuntimeException e) {
+            return false;
         }
     }
 
