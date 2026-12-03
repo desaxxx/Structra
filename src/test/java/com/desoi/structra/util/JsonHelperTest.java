@@ -1,5 +1,6 @@
 package com.desoi.structra.util;
 
+import com.fasterxml.jackson.databind.node.NullNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.POJONode;
 import org.junit.jupiter.api.Test;
@@ -27,6 +28,11 @@ class JsonHelperTest {
         String[] names = dir.toFile().list();
         assertNotNull(names);
         return names;
+    }
+
+    @Test
+    void deserializeLocationReturnsNullForANullNode() {
+        assertNull(JsonHelper.deserializeLocation(NullNode.getInstance()));
     }
 
     @Test
