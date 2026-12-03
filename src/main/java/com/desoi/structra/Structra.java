@@ -2,6 +2,7 @@ package com.desoi.structra;
 
 import com.desoi.structra.command.MainCommand;
 import com.desoi.structra.history.HistoryLocks;
+import com.desoi.structra.task.RunningTasks;
 import com.desoi.structra.history.UndoneHistories;
 import com.desoi.structra.listener.BukkitListener;
 import com.desoi.structra.listener.LegacyUndoneEntityListener;
@@ -48,6 +49,7 @@ public class Structra extends JavaPlugin {
 
         initFolders();
         HistoryLocks.clear();
+        RunningTasks.clear();
 
         undoneHistories = new UndoneHistories(this, new File(getDataFolder(), "undone-histories.json"));
         if (Util.classExists("org.bukkit.event.world.EntitiesLoadEvent")) {

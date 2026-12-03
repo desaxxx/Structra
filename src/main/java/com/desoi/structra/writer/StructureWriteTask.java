@@ -10,6 +10,8 @@ import com.desoi.structra.service.entityhandler.EntityService;
 import com.desoi.structra.service.entityhandler.IEntityHandler;
 import com.desoi.structra.service.statehandler.IStateHandler;
 import com.desoi.structra.service.statehandler.StateService;
+import com.desoi.structra.task.RunningTask;
+import com.desoi.structra.task.RunningTasks;
 import com.desoi.structra.util.JsonHelper;
 import com.desoi.structra.util.Util;
 import com.desoi.structra.util.Validate;
@@ -48,6 +50,19 @@ public class StructureWriteTask implements IInform {
     }
 
     private boolean running = false;
+    private @Nullable RunningTask job;
+    private boolean ownJob;
+    private @Nullable Runnable onTerminate;
+
+    /** Runs this write as a stage of another task (a paste saving its history) instead of as its own task. */
+    public void setJob(@NotNull RunningTask job) {
+        this.job = job;
+    }
+
+    /** Runs after the write was terminated; no file was saved. */
+    public void setOnTerminate(@Nullable Runnable onTerminate) {
+        this.onTerminate = onTerminate;
+    }
 
     @Override
     public @NotNull CommandSender informer() {
@@ -95,7 +110,13 @@ public class StructureWriteTask implements IInform {
 
         Map<String, Collection<Entity>> positionKeyToEntities = collectEntities();
 
-        new BukkitRunnable() {
+        ownJob = job == null;
+        final RunningTask job = ownJob
+                ? RunningTasks.start(RunningTask.Kind.WRITE, structureWriter.getFile().getName(), informer())
+                : this.job;
+        this.job = job;
+
+        BukkitRunnable runnable = new BukkitRunnable() {
             int looped = 0;
             short nextId = 0;
             int index = 0;
@@ -106,12 +127,14 @@ public class StructureWriteTask implements IInform {
             public void run() {
                 // information
                 ratio = (float) looped / size;
+                job.setProgress(ratio);
                 inform(String.format("&eCopying Structra to file... (%.1f%%)", ratio*100));
 
                 for(int i = 0; i < structureWriter.getBatchSize(); i++) {
                     index = i + looped;
                     if(index >= size) {
                         cancel();
+                        job.setTerminator(null);
                         saveToFileAsync(size, entityCount, completeTask);
                         return;
                     }
@@ -165,7 +188,16 @@ public class StructureWriteTask implements IInform {
 
                 looped += structureWriter.getBatchSize();
             }
-        }.runTaskTimer(Structra.getInstance(), structureWriter.getDelayTicks(), structureWriter.getPeriodTicks());
+        };
+        job.setTerminator(() -> {
+            runnable.cancel();
+            running = false;
+            if (ownJob) {
+                informIgnoreSilent(String.format("&cWriting to '%s' was terminated at %.1f%%; no file was saved.", structureWriter.getFile().getName(), job.getProgress()*100));
+            }
+            if (onTerminate != null) onTerminate.run();
+        });
+        runnable.runTaskTimer(Structra.getInstance(), structureWriter.getDelayTicks(), structureWriter.getPeriodTicks());
     }
 
     /**
@@ -216,6 +248,8 @@ public class StructureWriteTask implements IInform {
             if(!plugin.isEnabled()) return;
             Bukkit.getScheduler().runTask(plugin, () -> {
                 running = false;
+                // a history write hands its task over to the paste, unless the paste will not start
+                if ((ownJob || finalError != null) && job != null) RunningTasks.finish(job);
                 if(finalError != null) {
                     plugin.getLogger().log(Level.SEVERE, String.format("Couldn't save to file '%s'", structureWriter.getFile().getName()), finalError);
                     informIgnoreSilent(String.format("&cCouldn't save to file '%s': %s", structureWriter.getFile().getName(), finalError.getMessage()));

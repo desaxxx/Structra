@@ -6,7 +6,7 @@ authors: [ desaxx, aysihuniks ]
 commands:
   structra:
     description: Structra structure tools.
-    usage: /structra <tool|pos1|pos2|write|paste|pasteHistory|delete>
+    usage: /structra <tool|pos1|pos2|write|paste|pasteHistory|delete|terminate>
 permissions:
   structra.admin:
     default: op
@@ -16,6 +16,12 @@ permissions:
       structra.select: true
       structra.tool: true
       structra.delete.*: true
+      structra.terminate: true
+      structra.terminate.others: true
+  structra.terminate:
+    default: op
+  structra.terminate.others:
+    default: op
   structra.paste.*:
     default: op
   structra.write:

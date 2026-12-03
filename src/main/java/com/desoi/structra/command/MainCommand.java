@@ -51,6 +51,12 @@ public class MainCommand extends BaseCommand {
      * <ul>
      *   <li><code>/structra delete &lt;file&gt;</code></li>
      * </ul>
+     *
+     * <p><b>Running tasks</b></p>
+     * <ul>
+     *   <li><code>/structra terminate</code> (list)</li>
+     *   <li><code>/structra terminate &lt;id|all&gt;</code></li>
+     * </ul>
      */
     public MainCommand() {
         register(new ToolCommand());
@@ -59,6 +65,7 @@ public class MainCommand extends BaseCommand {
         register(new PasteCommand());
         register(new PasteHistoryCommand());
         register(new DeleteCommand());
+        register(new TerminateCommand());
 
         registerPermissions();
     }

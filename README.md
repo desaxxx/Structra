@@ -19,6 +19,7 @@ Time-based schematic loader and saver for Paper: blocks are pasted and saved in 
 | `/structra paste <name> [batchSize] [x y z world] [flags]` | Pastes the structure |
 | `/structra pasteHistory <name> [batchSize]` | Undoes a paste by pasting its history |
 | `/structra delete <name>` | Deletes saved structure |
+| `/structra terminate [id\|all]` | Lists running writes, pastes and undos, or stops them |
 
 $\color{lightgreen}{\textsf{ batchSize (optional): Number of blocks processed per period (default: 50). }}$
 
@@ -30,6 +31,18 @@ Flags can go anywhere after the name:
 | `--skipHistory` | paste | Saves no history, so the paste cannot be undone |
 | `--skipDecorations` | write, paste | Leaves out armor stands, item frames, paintings, displays, boats, minecarts, leash knots, interactions and end crystals |
 | `--skipEntities` | write, paste | Leaves out all other entities (mobs, animals, ...) |
+
+### Stopping a task (`terminate`)
+
+`/structra terminate` lists the running tasks with their id, progress and owner; `/structra terminate <id>` or
+`all` stops them at once:
+
+- a stopped write saves no file,
+- a stopped paste or undo leaves the blocks and entities it already placed and still completes its history, so it can
+  be undone (again) with `pasteHistory`. A paste stopped while it is still saving its history pastes nothing.
+
+A task can't be stopped while it is saving its file. Players need `structra.terminate` to stop their own tasks and
+`structra.terminate.others` to see and stop everyone's.
 
 ### Undo (`pasteHistory`)
 
