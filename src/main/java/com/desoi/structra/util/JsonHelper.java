@@ -146,6 +146,9 @@ public class JsonHelper {
 
     @Nullable
     public static Location deserializeLocation(@NotNull JsonNode node) {
+        if (node.isNull()) {
+            return null;
+        }
         try {
             return Location.deserialize(nodeToMap(node));
         } catch (IllegalArgumentException e) {
