@@ -34,8 +34,8 @@ import java.util.UUID;
  * armor stand equipment locks).
  * Without them every write/paste with entities aborts with UnimplementedOperationException.
  * <p>
- * Item frames are spawned like Paper 26.3 does: the frame faces away from the first solid block next to it, and
- * spawning without one is not rejected (the server breaks the frame about 100 ticks later).
+ * Item frames are spawned like Paper 26.3 does: the frame faces away from the first solid block next to it (a floor
+ * or ceiling too), and spawning without one is not rejected (the server breaks the frame about 100 ticks later).
  * {@link #wasSupportedWhenHung(Entity)} tells whether the block behind the frame was solid when its facing was last set.
  * <p>
  * Paintings follow vanilla's placement: the painting keeps the block it was spawned in, and its location is recomputed
@@ -173,13 +173,28 @@ public class EntityTestWorld extends WorldMock {
         private boolean visibleByDefault = true;
         private boolean supportedWhenHung;
 
+        /** Set when the frame lies on a floor or ceiling, which Paper allows for item frames but MockBukkit does not. */
+        private @Nullable BlockFace verticalFacing;
+
         public TestItemFrame(ServerMock server, UUID uuid) { super(server, uuid); }
 
         @Override
         public boolean setFacingDirection(@NotNull BlockFace face, boolean force) {
-            boolean changed = super.setFacingDirection(face, force);
+            boolean changed;
+            if (face == BlockFace.UP || face == BlockFace.DOWN) {
+                changed = verticalFacing != face;
+                verticalFacing = face;
+            } else {
+                verticalFacing = null;
+                changed = super.setFacingDirection(face, force);
+            }
             supportedWhenHung = isSupported(this);
             return changed;
+        }
+
+        @Override
+        public @NotNull BlockFace getFacing() {
+            return verticalFacing != null ? verticalFacing : super.getFacing();
         }
 
         @Override public boolean wasSupportedWhenHung() { return supportedWhenHung; }
@@ -192,13 +207,28 @@ public class EntityTestWorld extends WorldMock {
         private boolean visibleByDefault = true;
         private boolean supportedWhenHung;
 
+        /** Set when the frame lies on a floor or ceiling, which Paper allows for item frames but MockBukkit does not. */
+        private @Nullable BlockFace verticalFacing;
+
         public TestGlowItemFrame(ServerMock server, UUID uuid) { super(server, uuid); }
 
         @Override
         public boolean setFacingDirection(@NotNull BlockFace face, boolean force) {
-            boolean changed = super.setFacingDirection(face, force);
+            boolean changed;
+            if (face == BlockFace.UP || face == BlockFace.DOWN) {
+                changed = verticalFacing != face;
+                verticalFacing = face;
+            } else {
+                verticalFacing = null;
+                changed = super.setFacingDirection(face, force);
+            }
             supportedWhenHung = isSupported(this);
             return changed;
+        }
+
+        @Override
+        public @NotNull BlockFace getFacing() {
+            return verticalFacing != null ? verticalFacing : super.getFacing();
         }
 
         @Override public boolean wasSupportedWhenHung() { return supportedWhenHung; }

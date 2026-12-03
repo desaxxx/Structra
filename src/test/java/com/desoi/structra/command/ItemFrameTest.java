@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Rotation;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.World;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Entity;
@@ -189,6 +190,54 @@ class ItemFrameTest {
         assertEquals(1, pasted.size());
         assertEquals(BlockFace.EAST, pasted.get(0).getFacing());
         assertTrue(EntityTestWorld.wasSupportedWhenHung(pasted.get(0)), "frame spawned before its wall was placed");
+    }
+
+    /** A frame on the floor at (0, 64, 0), facing up, standing on stone outside the structure. */
+    private ItemFrame spawnFloorFrame() {
+        world.getBlockAt(0, 64, 1).setType(Material.AIR);
+        world.getBlockAt(0, 63, 0).setType(Material.STONE);
+        ItemFrame frame = (ItemFrame) world.spawnEntity(new Location(world, 0.5, 64.03, 0.5), EntityType.ITEM_FRAME);
+        frame.setFacingDirection(BlockFace.UP, true);
+        assertEquals(BlockFace.UP, frame.getFacing(), "precondition: frame lies on the floor");
+        return frame;
+    }
+
+    @Test
+    void rotatedPasteTurnsTheItemOfAFloorFrame() throws IOException {
+        spawnFloorFrame().setRotation(Rotation.CLOCKWISE_45);
+        write();
+        world.getBlockAt(101, 63, 100).setType(Material.STONE);
+
+        List<ItemFrame> pasted = paste("--rotate", "90");
+
+        assertEquals(1, pasted.size());
+        assertEquals(BlockFace.UP, pasted.get(0).getFacing());
+        assertEquals(Rotation.CLOCKWISE_135, pasted.get(0).getRotation());
+    }
+
+    @Test
+    void rotatedPasteTurnsAMapOnTheFloorByOneStep() throws IOException {
+        ItemFrame frame = spawnFloorFrame();
+        frame.setItem(new ItemStack(Material.FILLED_MAP));
+        write();
+        world.getBlockAt(101, 63, 100).setType(Material.STONE);
+
+        List<ItemFrame> pasted = paste("--rotate", "90");
+
+        assertEquals(1, pasted.size());
+        assertEquals(Material.FILLED_MAP, pasted.get(0).getItem().getType());
+        assertEquals(Rotation.CLOCKWISE_45, pasted.get(0).getRotation());
+    }
+
+    @Test
+    void rotatedPasteKeepsTheItemRotationOfAWallFrame() throws IOException {
+        spawnFrame(EntityType.ITEM_FRAME).setRotation(Rotation.CLOCKWISE_45);
+        write();
+
+        List<ItemFrame> pasted = paste("--rotate", "90");
+
+        assertEquals(1, pasted.size());
+        assertEquals(Rotation.CLOCKWISE_45, pasted.get(0).getRotation());
     }
 
     @Test
