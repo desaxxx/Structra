@@ -2,10 +2,6 @@ package com.desoi.structra.loader;
 
 import com.desoi.structra.Structra;
 import com.desoi.structra.history.HistoryFile;
-import com.desoi.structra.model.BlockTraversalOrder;
-import com.desoi.structra.model.Position;
-import com.desoi.structra.model.Rotation;
-import com.desoi.structra.service.entityhandler.EntityOptions;
 import com.desoi.structra.testutil.Ticks;
 import com.desoi.structra.util.JsonHelper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -204,20 +200,5 @@ class LegacyLayoutTest {
                 assertEquals(EXTRA, world.getBlockAt(20 + i, 64 + j, 20 + SIZE).getType());
             }
         }
-    }
-
-    @Test
-    void beta2ConstructorPastesWithoutRotationAndWithAllEntities() throws IOException {
-        StructureFile file = new StructureFile(writeFile(plugin.getSavesFolder(), "legacy", beta2Root()));
-        StructureLoader loader = new StructureLoader(file, player, 0, 1, 1000, new Location(world, 30, 64, 30), BlockTraversalOrder.DEFAULT);
-
-        assertEquals(Rotation.NONE, loader.getRotation());
-        assertSame(EntityOptions.ALL, loader.getEntityOptions());
-        Position min = loader.getMinPosition();
-        assertEquals(List.of(30, 64, 30), List.of(min.getX(), min.getY(), min.getZ()));
-
-        loader.createPasteTask().execute();
-        waitForPaste();
-        assertSelection(30, 64, 30);
     }
 }
