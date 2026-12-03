@@ -2,10 +2,12 @@ package com.desoi.structra.loader;
 
 import com.desoi.structra.Structra;
 import com.desoi.structra.history.HistoryFile;
+import com.desoi.structra.history.HistoryLocks;
 import com.desoi.structra.model.BlockTraversalOrder;
 import com.desoi.structra.model.IInform;
 import com.desoi.structra.model.Position;
 import com.desoi.structra.model.Rotation;
+import com.desoi.structra.service.entityhandler.EntityOptions;
 import com.desoi.structra.util.Validate;
 import com.desoi.structra.writer.StructureWriteTask;
 import com.desoi.structra.writer.StructureWriter;
@@ -13,32 +15,42 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 
+@NotNullByDefault
 public class StructureLoader implements IInform {
 
-    private final @NotNull StructureFile structureFile;
+    private static long lastHistoryMillis;
 
-    private final @NotNull CommandSender executor;
+    private final StructureFile structureFile;
+
+    private final CommandSender executor;
     private final int delayTicks;
     private final int periodTicks;
     private final int batchSize;
 
-    private final @NotNull Location originLocation;
-    private final @NotNull World originWorld;
-    private final @NotNull Position minPosition;
-    private final @NotNull Position maxPosition;
-    private final @NotNull BlockTraversalOrder blockTraversalOrder;
-    private final @NotNull ArrayNode reorderedBlockDataNode;
+    private final Location originLocation;
+    private final World originWorld;
+    private final Position minPosition;
+    private final Position maxPosition;
+    private final BlockTraversalOrder blockTraversalOrder;
+    private final ArrayNode reorderedBlockDataNode;
 
-    private final @NotNull Rotation rotation;
-    private final @NotNull List<Position> positions;
+    private final Rotation rotation;
+    private final EntityOptions entityOptions; // TODO: need builder class for options
+    private final List<Position> positions;
+
+    private @Nullable String historyName; // null if no history was saved
+    private @Nullable Set<UUID> historyEntityIds; // entities the history writer saved
 
     public StructureLoader(StructureFile structureFile,
                            CommandSender executor,
@@ -47,7 +59,8 @@ public class StructureLoader implements IInform {
                            int batchSize,
                            Location originLocation,
                            BlockTraversalOrder blockTraversalOrder,
-                           Rotation rotation) {
+                           Rotation rotation,
+                           EntityOptions entityOptions) {
         Validate.notNull(structureFile, "StructureFile cannot be null.");
         Validate.notNull(executor, "Executor cannot be null.");
         Validate.validate(delayTicks >= 0, "Delay ticks cannot be negative.");
@@ -57,6 +70,7 @@ public class StructureLoader implements IInform {
         Validate.notNull(originLocation.getWorld(), "Origin world cannot be null.");
         Validate.notNull(blockTraversalOrder, "BlockTraversalOrder cannot be null.");
         Validate.notNull(rotation, "Rotation cannot be null.");
+        Validate.notNull(entityOptions, "EntityOptions cannot be null.");
 
         this.structureFile = structureFile;
         this.executor = executor;
@@ -71,6 +85,7 @@ public class StructureLoader implements IInform {
         int actualSizeX = (rotation == Rotation.CW_90 || rotation == Rotation.CW_270) ? structureFile.getZSize() : structureFile.getXSize();
         int actualSizeZ = (rotation == Rotation.CW_90 || rotation == Rotation.CW_270) ? structureFile.getXSize() : structureFile.getZSize();
         Position rotatedRelative = structureFile.getRelative().rotateRelative(rotation, structureFile.getXSize(), structureFile.getZSize());
+        this.entityOptions = entityOptions;
 
         this.minPosition = rotatedRelative.copy().add(Position.fromLocation(this.originLocation, false));
         this.maxPosition = minPosition.copy().add(new Position(actualSizeX-1, structureFile.getYSize()-1, actualSizeZ-1));
@@ -89,16 +104,16 @@ public class StructureLoader implements IInform {
     }
 
     /** @since 2.0-beta3 */
-    public StructureLoader(StructureFile structureFile, CommandSender executor, int delayTicks, int periodTicks, int batchSize, Location originLocation, BlockTraversalOrder blockTraversalOrder) {
-        this(structureFile, executor, delayTicks, periodTicks, batchSize, originLocation, blockTraversalOrder, Rotation.NONE);
+    public StructureLoader(StructureFile structureFile, CommandSender executor, int delayTicks, int periodTicks, int batchSize, Location originLocation, BlockTraversalOrder blockTraversalOrder, EntityOptions entityOptions) {
+        this(structureFile, executor, delayTicks, periodTicks, batchSize, originLocation, blockTraversalOrder, Rotation.NONE, entityOptions);
     }
 
     public StructureLoader(HistoryFile historyFile, CommandSender executor, int delayTicks, int periodTicks, int batchSize, BlockTraversalOrder blockTraversalOrder) {
-        this(historyFile, executor, delayTicks, periodTicks, batchSize, historyFile.getOriginLocation(), blockTraversalOrder);
+        this(historyFile, executor, delayTicks, periodTicks, batchSize, historyFile.getOriginLocation(), blockTraversalOrder, EntityOptions.ALL);
     }
 
     @Override
-    public @NotNull CommandSender informer() {
+    public CommandSender informer() {
         return executor;
     }
 
@@ -133,7 +148,6 @@ public class StructureLoader implements IInform {
      * @return Paste task object
      * @since 1.1
      */
-    @NotNull
     public StructurePasteTask createPasteTask() {
         return new StructurePasteTask(this);
     }
@@ -144,19 +158,28 @@ public class StructureLoader implements IInform {
      * @since 1.0-SNAPSHOT
      */
     public void saveHistory(Runnable completeTask) {
+        Validate.validate(!structureFile.isHistoryFile(), "You cannot save history of a history file.");
+        Validate.validate(historyName == null, "You cannot save a history more than once.");
         //Validate.validate(pasteTask == null || !pasteTask.isRunning(), "You cannot save history while loader is running.");
-        File file = new File(Structra.getInstance().getHistoryFolder(), String.format("history_%s" + Structra.FILE_EXTENSION, new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss").format(new Date())));
-        StructureWriter writer = new StructureWriter(file, executor, minPosition, maxPosition, originLocation, delayTicks, periodTicks, batchSize, true);
+
+        long now = Math.max(System.currentTimeMillis(), lastHistoryMillis+1);
+        lastHistoryMillis = now;
+        this.historyName = String.format("history_%s", new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss-SSS").format(new Date(now)));
+        HistoryLocks.lock(historyName);
+        File file = new File(Structra.getInstance().getHistoryFolder(), historyName + Structra.FILE_EXTENSION);
+
+        StructureWriter writer = new StructureWriter(file, executor, minPosition, maxPosition, originLocation, delayTicks, periodTicks, batchSize, EntityOptions.ALL, true);
+        this.historyEntityIds = writer.getSavedEntityIds();
         StructureWriteTask writerTask = writer.createWriteTask();
         writerTask.setSilent(true);
         writerTask.execute(completeTask);
     }
 
-    public @NotNull StructureFile getStructureFile() {
+    public StructureFile getStructureFile() {
         return structureFile;
     }
 
-    public @NotNull CommandSender getExecutor() {
+    public CommandSender getExecutor() {
         return executor;
     }
 
@@ -172,35 +195,47 @@ public class StructureLoader implements IInform {
         return batchSize;
     }
 
-    public @NotNull Location getOriginLocation() {
+    public Location getOriginLocation() {
         return originLocation;
     }
 
-    public @NotNull World getOriginWorld() {
+    public World getOriginWorld() {
         return originWorld;
     }
 
-    public @NotNull Position getMinPosition() {
+    public Position getMinPosition() {
         return minPosition;
     }
 
-    public @NotNull Position getMaxPosition() {
+    public Position getMaxPosition() {
         return maxPosition;
     }
 
-    public @NotNull BlockTraversalOrder getBlockTraversalOrder() {
+    public BlockTraversalOrder getBlockTraversalOrder() {
         return blockTraversalOrder;
     }
 
-    public @NotNull ArrayNode getReorderedBlockDataNode() {
+    public ArrayNode getReorderedBlockDataNode() {
         return reorderedBlockDataNode;
     }
 
-    public @NotNull Rotation getRotation() {
+    public Rotation getRotation() {
         return rotation;
     }
 
-    public @NotNull List<Position> getPositions() {
+    public EntityOptions getEntityOptions() {
+        return entityOptions;
+    }
+
+    public List<Position> getPositions() {
         return positions;
+    }
+
+    public @Nullable Set<UUID> getHistoryEntityIds() {
+        return historyEntityIds;
+    }
+
+    public @Nullable String getHistoryName() {
+        return historyName;
     }
 }

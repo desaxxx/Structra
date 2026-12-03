@@ -1,7 +1,6 @@
 package com.desoi.structra.service.entity;
 
-import com.desoi.structra.service.entityhandler.NonEntity;
-import com.desoi.structra.service.entityhandler.IEntityHandler;
+import com.desoi.structra.service.entityhandler.GenericEntityHandler;
 import com.desoi.structra.util.JsonHelper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -10,19 +9,22 @@ import com.fasterxml.jackson.databind.node.TextNode;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
-public class ArmorStandHandler implements IEntityHandler<ArmorStand> {
+public class ArmorStandHandler extends GenericEntityHandler<ArmorStand> {
 
     @SuppressWarnings("deprecation")
     @Override
     public void save(@NotNull ArmorStand entity, @NotNull ObjectNode node) {
+        super.save(entity, node);
         putEulerAngle(node.putObject("BodyPose"),       entity.getBodyPose());
         putEulerAngle(node.putObject("LeftArmPose"),    entity.getLeftArmPose());
         putEulerAngle(node.putObject("RightArmPose"),   entity.getRightArmPose());
@@ -49,12 +51,10 @@ public class ArmorStandHandler implements IEntityHandler<ArmorStand> {
         node.put("Riptiding", entity.isRiptiding());
         node.put("AI", entity.hasAI());
         node.put("Collidable", entity.isCollidable());
-
-        NonEntity.save(entity, node);
     }
 
     @Override
-    public void spawnAndLoad(@NotNull Location location, @NotNull ObjectNode node) {
+    protected @Nullable LivingEntity spawnAndLoad0(@NotNull Location location, @NotNull ObjectNode node) {
         ArmorStand armorStand = (ArmorStand) location.getWorld().spawnEntity(location, EntityType.ARMOR_STAND);
 
         if (node.get("BodyPose") instanceof ObjectNode bodyPoseNode)            armorStand.setBodyPose(readEulerAngle(bodyPoseNode));
@@ -84,7 +84,7 @@ public class ArmorStandHandler implements IEntityHandler<ArmorStand> {
         if (node.has("AI")) armorStand.setAI(node.get("AI").asBoolean());
         if (node.has("Collidable")) armorStand.setCollidable(node.get("Collidable").asBoolean());
 
-        NonEntity.load(armorStand, node);
+        return armorStand;
     }
 
 

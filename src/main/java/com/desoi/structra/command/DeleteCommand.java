@@ -2,16 +2,15 @@ package com.desoi.structra.command;
 
 import com.desoi.structra.Structra;
 import com.desoi.structra.util.Util;
-import com.desoi.structra.util.Validate;
 import org.bukkit.command.CommandSender;
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.util.Collection;
 import java.util.List;
 
-@NullMarked
+@NotNullByDefault
 public class DeleteCommand implements SubCommand {
 
     @Override
@@ -35,18 +34,23 @@ public class DeleteCommand implements SubCommand {
     }
 
     @Override
-    public void execute(CommandSender sender, String[] args) {
-        String fileName = args[1];
-        File file = new File(Structra.getInstance().getSavesFolder(), fileName + Structra.FILE_EXTENSION);
+    public void execute(CommandSender sender, CommandArgs args) {
+        String fileName = args.args().get(1);
+        File file = Util.structraFile(Structra.getInstance().getSavesFolder(), fileName);
+        if(file == null) {
+            Util.tell(sender, "&cInvalid file name '" + fileName + "'.");
+            return;
+        }
         if(!file.exists()) {
             Util.tell(sender, "&cFile doesn't exist.");
             return;
         }
 
-        boolean result = Validate.validateException(file::delete, "Failed to delete file.", true);
-        if(result) {
-            Util.tell(sender, "&aFile was deleted successfully!");
+        if(!file.delete()) {
+            Util.tell(sender, "&cCouldn't delete file '" + fileName + "'.");
+            return;
         }
+        Util.tell(sender, "&aFile was deleted successfully!");
     }
 
     @Override

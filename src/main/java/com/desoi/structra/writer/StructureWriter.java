@@ -4,6 +4,7 @@ import com.desoi.structra.Structra;
 import com.desoi.structra.model.BlockTraversalOrder;
 import com.desoi.structra.model.IInform;
 import com.desoi.structra.model.Position;
+import com.desoi.structra.service.entityhandler.EntityOptions;
 import com.desoi.structra.util.JsonHelper;
 import com.desoi.structra.util.Validate;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -15,7 +16,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
+import java.util.HashSet;
 import java.util.LinkedList;
+import java.util.Set;
+import java.util.UUID;
 
 public class StructureWriter implements IInform {
     public static final @NotNull String WRITER_VERSION = "2";
@@ -46,12 +50,15 @@ public class StructureWriter implements IInform {
     private final int delayTicks;
     private final int periodTicks;
     private final int batchSize;
+    private final EntityOptions entityOptions; // TODO: need builder class to modify instead of a huge constructor
+    private final boolean historyWriter;
+    private final Set<UUID> savedEntityIds = new HashSet<>(); // history writer only
 
     private final @NotNull LinkedList<Position> positions;
     private long startNanoTime;
 
     public StructureWriter(File file, CommandSender executor, Position position1, Position position2, Location originLocation,
-                           int delayTicks, int periodTicks, int batchSize, boolean historyWriter) {
+                           int delayTicks, int periodTicks, int batchSize, @Nullable EntityOptions entityOptions, boolean historyWriter) {
         Validate.notNull(file, "File cannot be null.");
         Validate.validate(file.getName().endsWith(Structra.FILE_EXTENSION), String.format("File extension must be '%s'.", Structra.FILE_EXTENSION));
         Validate.notNull(executor, "Executor cannot be null.");
@@ -60,7 +67,7 @@ public class StructureWriter implements IInform {
         Validate.notNull(originLocation.getWorld(), "Origin world cannot be null.");
         Validate.validate(delayTicks >= 0, "Delay ticks cannot be negative.");
         Validate.validate(periodTicks >= 0, "Period ticks cannot be negative.");
-        Validate.validate(batchSize > 0, "Batch size cannot be non-positive.");
+        Validate.validate(batchSize > 0, "Batch size must be positive.");
 
         this.file = file;
         this.root = JsonHelper.OBJECT_MAPPER.createObjectNode();
@@ -103,11 +110,14 @@ public class StructureWriter implements IInform {
         this.delayTicks = delayTicks;
         this.periodTicks = periodTicks;
         this.batchSize = batchSize;
+        this.entityOptions = historyWriter ? EntityOptions.ALL : (entityOptions == null ? EntityOptions.ALL : entityOptions);
+        this.historyWriter = historyWriter;
+
         this.positions = new LinkedList<>(BLOCK_TRAVERSAL_ORDER.getPositions(minPosition, maxPosition));
     }
     public StructureWriter(File file, CommandSender executor, Position position1, Position position2, Location originLocation,
                            int delayTicks, int periodTicks, int batchSize) {
-        this(file, executor, position1, position2, originLocation, delayTicks, periodTicks, batchSize, false);
+        this(file, executor, position1, position2, originLocation, delayTicks, periodTicks, batchSize, EntityOptions.ALL, false);
     }
 
     @Override
@@ -218,6 +228,19 @@ public class StructureWriter implements IInform {
 
     public int getBatchSize() {
         return batchSize;
+    }
+
+    public EntityOptions getEntityOptions() {
+        return entityOptions;
+    }
+
+    /** UUIDs of the entities a history writer saved so far. */
+    public @NotNull Set<UUID> getSavedEntityIds() {
+        return savedEntityIds;
+    }
+
+    public boolean isHistoryWriter() {
+        return historyWriter;
     }
 
     public @NotNull LinkedList<Position> getPositions() {

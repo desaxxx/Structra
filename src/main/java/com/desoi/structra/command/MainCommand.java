@@ -2,14 +2,14 @@ package com.desoi.structra.command;
 
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jspecify.annotations.NullMarked;
+import org.jetbrains.annotations.NotNullByDefault;
 
 import java.util.Locale;
 
 /**
  * @since 1.0-SNAPSHOT
  */
-@NullMarked
+@NotNullByDefault
 public class MainCommand extends BaseCommand {
 
     /**
@@ -86,11 +86,17 @@ public class MainCommand extends BaseCommand {
             return;
         }
 
-        if(args.length < subCommand.minArgs()) {
+        CommandArgs parsed = CommandArgs.from(args, subCommand.valuedFlags(), subCommand.flagAliases());
+        if(!parsed.missingValues().isEmpty()) {
+            sender.sendMessage("Missing value for " + String.join(", ", parsed.missingValues()));
+            return;
+        }
+
+        if(parsed.size() < subCommand.minArgs()) {
             sender.sendMessage("Usage: " + subCommand.usage());
             return;
         }
 
-        subCommand.execute(sender, args);
+        subCommand.execute(sender, parsed);
     }
 }

@@ -1,7 +1,6 @@
 package com.desoi.structra.service.entity;
 
-import com.desoi.structra.service.entityhandler.NonEntity;
-import com.desoi.structra.service.entityhandler.IEntityHandler;
+import com.desoi.structra.service.entityhandler.GenericEntityHandler;
 import com.desoi.structra.util.Wrapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -11,13 +10,15 @@ import org.bukkit.Location;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.util.Transformation;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-public class BlockDisplayHandler implements IEntityHandler<BlockDisplay> {
+public class BlockDisplayHandler extends GenericEntityHandler<BlockDisplay> {
 
     @Override
     public int minSupportedVersion() {
@@ -26,6 +27,7 @@ public class BlockDisplayHandler implements IEntityHandler<BlockDisplay> {
 
     @Override
     public void save(@NotNull BlockDisplay entity, @NotNull ObjectNode node) {
+        super.save(entity, node);
         node.put("Block", entity.getBlock().getAsString());
 
         Transformation t = entity.getTransformation();
@@ -55,12 +57,10 @@ public class BlockDisplayHandler implements IEntityHandler<BlockDisplay> {
             brightnessNode.put("BlockLight", brightness.getBlockLight());
             brightnessNode.put("SkyLight", brightness.getSkyLight());
         }
-
-        NonEntity.save(entity, node);
     }
 
     @Override
-    public void spawnAndLoad(@NotNull Location location, @NotNull ObjectNode node) {
+    protected @Nullable Entity spawnAndLoad0(@NotNull Location location, @NotNull ObjectNode node) {
         BlockDisplay display = (BlockDisplay) location.getWorld().spawnEntity(location, EntityType.BLOCK_DISPLAY);
 
         if (node.has("Block")) {
@@ -100,7 +100,7 @@ public class BlockDisplayHandler implements IEntityHandler<BlockDisplay> {
             display.setBrightness(new Display.Brightness(brightnessNode.get("BlockLight").asInt(), brightnessNode.get("SkyLight").asInt()));
         }
 
-        NonEntity.load(display, node);
+        return display;
     }
 
     private void putVector3f(ObjectNode node, Vector3f v) {

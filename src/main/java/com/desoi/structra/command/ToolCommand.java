@@ -4,13 +4,13 @@ import com.desoi.structra.Structra;
 import com.desoi.structra.util.Util;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.List;
 
-@NullMarked
+@NotNullByDefault
 public class ToolCommand implements SubCommand {
 
     @Override
@@ -29,7 +29,7 @@ public class ToolCommand implements SubCommand {
     }
 
     @Override
-    public void execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, CommandArgs args) {
         Player player = (Player) sender;
         player.getInventory().addItem(Structra.SELECTOR_TOOL);
         Util.tell(player, "&eHere your tool!");

@@ -41,7 +41,6 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
-    compileOnly("org.jspecify:jspecify:1.0.1")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0")
     implementation("org.bstats:bstats-bukkit:3.2.1")
 
@@ -209,6 +208,104 @@ tasks.register("generateBlockStatesReport") {
     }
 }
 
+tasks.register("generateEntitiesReport") {
+    group = "documentation"
+    description = "Exports org.bukkit.entity.Entity and its sub types with their parents and methods to a txt file."
+
+    notCompatibleWithConfigurationCache("This task loads JARs using reflection, which is not supported by the configuration cache.")
+
+    val outputDir = file((findProperty("entitiesOutputDir") as String?)
+        ?: "${project.projectDir}/reports/entities")
+
+    val classpathFiles = configurations.compileClasspath.get().files
+
+    inputs.files(classpathFiles)
+    outputs.dir(outputDir)
+
+    doLast {
+        val paperJar = classpathFiles.firstOrNull { it.name.contains("paper-api") }
+            ?: throw GradleException("paper-api JAR could not be found on the compileClasspath!")
+
+        val paperVersion = Regex("""paper-api-(.+)\.jar""").find(paperJar.name)
+            ?.groupValues?.get(1) ?: "unknown"
+
+        val urls = classpathFiles.map { it.toURI().toURL() }.toTypedArray()
+        URLClassLoader(urls, javaClass.classLoader).use { loader ->
+            val entityClass = loader.loadClass("org.bukkit.entity.Entity")
+
+            fun ancestors(clazz: Class<*>): List<String> {
+                val seen = linkedSetOf<String>()
+                val queue = ArrayDeque(clazz.interfaces.toList() + listOfNotNull(clazz.superclass))
+                while (queue.isNotEmpty()) {
+                    val next = queue.removeFirst()
+                    if (next == Any::class.java || !seen.add(next.simpleName)) continue
+                    queue.addAll(next.interfaces)
+                    next.superclass?.let { queue.add(it) }
+                }
+                return seen.toList()
+            }
+
+            data class Entry(val name: String, val qualifiedName: String, val parents: List<String>, val ancestors: List<String>, val methods: List<String>)
+            val results = mutableListOf<Entry>()
+
+            JarFile(paperJar).use { jar ->
+                jar.entries().asSequence()
+                    .filter { it.name.endsWith(".class") && !it.name.startsWith("META-INF") }
+                    .forEach { entry ->
+                        val className = entry.name.removeSuffix(".class").replace('/', '.')
+                        try {
+                            val clazz = loader.loadClass(className)
+                            if (!entityClass.isAssignableFrom(clazz)) return@forEach
+
+                            val parents = (clazz.interfaces.toList() + listOfNotNull(clazz.superclass))
+                                .filter { it != Any::class.java }
+                                .map { it.simpleName }
+                                .sorted()
+
+                            val methods = clazz.declaredMethods
+                                .filter { Modifier.isPublic(it.modifiers) && !it.isSynthetic && !it.isBridge }
+                                .sortedBy { it.name }
+                                .map { m ->
+                                    val params = m.parameterTypes.joinToString(", ") { p -> p.simpleName }
+                                    val deprecated = if (m.isAnnotationPresent(Deprecated::class.java)) " [DEPRECATED]" else ""
+                                    "${m.returnType.simpleName} ${m.name}($params)$deprecated"
+                                }
+
+                            results += Entry(clazz.simpleName, clazz.name, parents, ancestors(clazz), methods)
+                        } catch (_: Throwable) {
+                        }
+                    }
+            }
+
+            results.sortBy { it.name }
+
+            outputDir.mkdirs()
+            val outFile = File(outputDir, "entities.txt")
+            outFile.bufferedWriter().use { w ->
+                w.write("# paper-api version: $paperVersion\n")
+                w.write("# ${results.size} types assignable to org.bukkit.entity.Entity\n\n")
+                for (e in results) {
+                    w.write("${e.name} (${e.qualifiedName})")
+                    if (e.parents.isNotEmpty()) {
+                        w.write(" extends ${e.parents.joinToString(", ")}")
+                    }
+                    w.write(":\n")
+                    if (e.ancestors.size > e.parents.size) {
+                        w.write("  ancestors: ${e.ancestors.joinToString(", ")}\n")
+                    }
+                    if (e.methods.isEmpty()) {
+                        w.write("  (no declared methods)\n")
+                    } else {
+                        e.methods.forEach { w.write("  * $it\n") }
+                    }
+                    w.write("\n")
+                }
+            }
+            logger.lifecycle("Entities report written to: ${outFile.absolutePath}")
+        }
+    }
+}
+
 tasks.build {
-    dependsOn("generateBlockStatesReport")
+    dependsOn("generateBlockStatesReport", "generateEntitiesReport")
 }

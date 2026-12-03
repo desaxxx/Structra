@@ -8,13 +8,13 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.List;
 
-@NullMarked
+@NotNullByDefault
 public class PosCommand implements SubCommand {
 
     @Override
@@ -33,14 +33,15 @@ public class PosCommand implements SubCommand {
     }
 
     @Override
-    public void execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, CommandArgs parsed) {
+        List<String> args = parsed.args();
         int x, y, z;
         World world;
-        if(args.length > 4) {
-            x = Util.parseInt(args[1], 0);
-            y = Util.parseInt(args[2], 0);
-            z = Util.parseInt(args[3], 0);
-            world = Bukkit.getWorld(args[4]);
+        if(args.size() > 4) {
+            x = Util.parseInt(args.get(1), 0);
+            y = Util.parseInt(args.get(2), 0);
+            z = Util.parseInt(args.get(3), 0);
+            world = Bukkit.getWorld(args.get(4));
         }else {
             if(!(sender instanceof Player player)) {
                 Util.tell(sender, "&cUsage: /structra <pos1|pos2> <x> <y> <z> <world>");
@@ -57,7 +58,7 @@ public class PosCommand implements SubCommand {
         }
 
         Position position = new Position(x, y, z, world == null ? null : world.getName());
-        Util.selectPosition(sender, position, args[0].equals("pos1") ? 1 : 2);
+        Util.selectPosition(sender, position, args.get(0).equalsIgnoreCase("pos1") ? 1 : 2);
     }
 
     @Override

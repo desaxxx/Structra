@@ -3,14 +3,16 @@ package com.desoi.structra.command;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
-@NullMarked
+@NotNullByDefault
 public interface SubCommand {
 
     String getName();
@@ -32,8 +34,16 @@ public interface SubCommand {
     default String usage() {
         return "/structra " + getName();
     }
+    /** Canonical lower-case names of the flags that take a value, e.g. {@code --rotate}. */
+    default Set<String> valuedFlags() {
+        return Set.of();
+    }
+    /** Lower-case flag alias to its canonical name, e.g. {@code -r -> --rotate}. */
+    default Map<String, String> flagAliases() {
+        return Map.of();
+    }
 
-    void execute(CommandSender sender, String[] args);
+    void execute(CommandSender sender, CommandArgs args);
     Collection<String> suggest(CommandSender sender, String[] args);
 
     default Collection<String> suggestPlayerNames(String arg) {

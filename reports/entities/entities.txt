@@ -1,0 +1,2494 @@
+# paper-api version: 26.3.build.271-stable
+# 217 types assignable to org.bukkit.entity.Entity
+
+AbstractArrow (org.bukkit.entity.AbstractArrow) extends Projectile:
+  ancestors: Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Block getAttachedBlock()
+  * List getAttachedBlocks()
+  * double getDamage()
+  * Sound getHitSound()
+  * ItemStack getItem()
+  * ItemStack getItemStack()
+  * int getKnockbackStrength()
+  * int getLifetimeTicks()
+  * PickupRule getPickupRule()
+  * PickupStatus getPickupStatus()
+  * int getPierceLevel()
+  * ItemStack getWeapon()
+  * boolean isCritical()
+  * boolean isInBlock()
+  * boolean isShotFromCrossbow()
+  * void setCritical(boolean)
+  * void setDamage(double)
+  * void setHitSound(Sound)
+  * void setItem(ItemStack)
+  * void setItemStack(ItemStack)
+  * void setKnockbackStrength(int)
+  * void setLifetimeTicks(int)
+  * void setPickupRule(PickupRule)
+  * void setPickupStatus(PickupStatus)
+  * void setPierceLevel(int)
+  * void setShooter(ProjectileSource, boolean)
+  * void setShotFromCrossbow(boolean)
+  * void setWeapon(ItemStack)
+
+AbstractCow (org.bukkit.entity.AbstractCow) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+AbstractCubeMob (org.bukkit.entity.AbstractCubeMob) extends Creature:
+  ancestors: Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canWander()
+  * int getSize()
+  * void setSize(int)
+  * void setWander(boolean)
+
+AbstractHorse (org.bukkit.entity.AbstractHorse) extends InventoryHolder, Tameable, Vehicle:
+  ancestors: Vehicle, InventoryHolder, Tameable, Entity, Animals, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * int getDomestication()
+  * AbstractHorseInventory getInventory()
+  * double getJumpStrength()
+  * int getMaxDomestication()
+  * Variant getVariant()
+  * boolean isEating()
+  * boolean isEatingGrass()
+  * boolean isEatingHaystack()
+  * boolean isRearing()
+  * void setDomestication(int)
+  * void setEating(boolean)
+  * void setEatingGrass(boolean)
+  * void setEatingHaystack(boolean)
+  * void setJumpStrength(double)
+  * void setMaxDomestication(int)
+  * void setRearing(boolean)
+  * void setVariant(Variant)
+
+AbstractNautilus (org.bukkit.entity.AbstractNautilus) extends InventoryHolder, Tameable, Vehicle:
+  ancestors: Tameable, InventoryHolder, Vehicle, Animals, Entity, Breedable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Ageable, Audience, Permissible, PersistentDataViewHolder, Creature, Pointered, ServerOperator, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * ArmoredSaddledMountInventory getInventory()
+
+AbstractSkeleton (org.bukkit.entity.AbstractSkeleton) extends Monster, RangedEntity:
+  ancestors: Monster, RangedEntity, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * SkeletonType getSkeletonType()
+  * void setShouldBurnInDay(boolean)
+  * void setSkeletonType(SkeletonType)
+  * boolean shouldBurnInDay()
+
+AbstractVillager (org.bukkit.entity.AbstractVillager) extends Breedable, InventoryHolder, Merchant, NPC:
+  ancestors: Breedable, NPC, InventoryHolder, Merchant, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Inventory getInventory()
+  * void resetOffers()
+
+AbstractWindCharge (org.bukkit.entity.AbstractWindCharge) extends Fireball:
+  ancestors: Fireball, Projectile, Explosive, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void explode()
+
+AcaciaBoat (org.bukkit.entity.boat.AcaciaBoat) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+AcaciaChestBoat (org.bukkit.entity.boat.AcaciaChestBoat) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Ageable (org.bukkit.entity.Ageable) extends Creature:
+  ancestors: Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canBreed()
+  * int getAge()
+  * boolean getAgeLock()
+  * boolean isAdult()
+  * void setAdult()
+  * void setAge(int)
+  * void setAgeLock(boolean)
+  * void setBaby()
+  * void setBreed(boolean)
+
+Allay (org.bukkit.entity.Allay) extends Creature, InventoryHolder:
+  ancestors: Creature, InventoryHolder, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canDuplicate()
+  * Allay duplicateAllay()
+  * long getDuplicationCooldown()
+  * Location getJukebox()
+  * boolean isDancing()
+  * void resetDuplicationCooldown()
+  * void setCanDuplicate(boolean)
+  * void setDuplicationCooldown(long)
+  * void startDancing()
+  * void startDancing(Location)
+  * void stopDancing()
+
+Ambient (org.bukkit.entity.Ambient) extends Mob:
+  ancestors: Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Animals (org.bukkit.entity.Animals) extends Breedable:
+  ancestors: Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * UUID getBreedCause()
+  * int getLoveModeTicks()
+  * boolean isBreedItem(Material)
+  * boolean isBreedItem(ItemStack)
+  * boolean isLoveMode()
+  * void setBreedCause(UUID)
+  * void setLoveModeTicks(int)
+
+AreaEffectCloud (org.bukkit.entity.AreaEffectCloud) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean addCustomEffect(PotionEffect, boolean)
+  * void clearCustomEffects()
+  * PotionData getBasePotionData()
+  * PotionType getBasePotionType()
+  * Color getColor()
+  * List getCustomEffects()
+  * int getDuration()
+  * int getDurationOnUse()
+  * UUID getOwnerUniqueId()
+  * Particle getParticle()
+  * float getRadius()
+  * float getRadiusOnUse()
+  * float getRadiusPerTick()
+  * int getReapplicationDelay()
+  * ProjectileSource getSource()
+  * int getWaitTime()
+  * boolean hasCustomEffect(PotionEffectType)
+  * boolean hasCustomEffects()
+  * boolean removeCustomEffect(PotionEffectType)
+  * void setBasePotionData(PotionData)
+  * void setBasePotionType(PotionType)
+  * void setColor(Color)
+  * void setDuration(int)
+  * void setDurationOnUse(int)
+  * void setOwnerUniqueId(UUID)
+  * void setParticle(Particle, Object)
+  * void setParticle(Particle)
+  * void setRadius(float)
+  * void setRadiusOnUse(float)
+  * void setRadiusPerTick(float)
+  * void setReapplicationDelay(int)
+  * void setSource(ProjectileSource)
+  * void setWaitTime(int)
+
+Armadillo (org.bukkit.entity.Armadillo) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * State getState()
+  * void rollOut()
+  * void rollUp()
+
+ArmorStand (org.bukkit.entity.ArmorStand) extends LivingEntity:
+  ancestors: LivingEntity, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void addDisabledSlots(EquipmentSlot[])
+  * void addEquipmentLock(EquipmentSlot, LockType)
+  * boolean canMove()
+  * boolean canTick()
+  * EulerAngle getBodyPose()
+  * Rotations getBodyRotations()
+  * ItemStack getBoots()
+  * ItemStack getChestplate()
+  * Set getDisabledSlots()
+  * EntityEquipment getEquipment()
+  * EulerAngle getHeadPose()
+  * Rotations getHeadRotations()
+  * ItemStack getHelmet()
+  * ItemStack getItem(EquipmentSlot)
+  * ItemStack getItemInHand()
+  * EulerAngle getLeftArmPose()
+  * Rotations getLeftArmRotations()
+  * EulerAngle getLeftLegPose()
+  * Rotations getLeftLegRotations()
+  * ItemStack getLeggings()
+  * EulerAngle getRightArmPose()
+  * Rotations getRightArmRotations()
+  * EulerAngle getRightLegPose()
+  * Rotations getRightLegRotations()
+  * boolean hasArms()
+  * boolean hasBasePlate()
+  * boolean hasEquipmentLock(EquipmentSlot, LockType)
+  * boolean isMarker()
+  * boolean isSlotDisabled(EquipmentSlot)
+  * boolean isSmall()
+  * boolean isVisible()
+  * void removeDisabledSlots(EquipmentSlot[])
+  * void removeEquipmentLock(EquipmentSlot, LockType)
+  * void setArms(boolean)
+  * void setBasePlate(boolean)
+  * void setBodyPose(EulerAngle)
+  * void setBodyRotations(Rotations)
+  * void setBoots(ItemStack)
+  * void setCanMove(boolean)
+  * void setCanTick(boolean)
+  * void setChestplate(ItemStack)
+  * void setDisabledSlots(EquipmentSlot[])
+  * void setHeadPose(EulerAngle)
+  * void setHeadRotations(Rotations)
+  * void setHelmet(ItemStack)
+  * void setItem(EquipmentSlot, ItemStack)
+  * void setItemInHand(ItemStack)
+  * void setLeftArmPose(EulerAngle)
+  * void setLeftArmRotations(Rotations)
+  * void setLeftLegPose(EulerAngle)
+  * void setLeftLegRotations(Rotations)
+  * void setLeggings(ItemStack)
+  * void setMarker(boolean)
+  * void setRightArmPose(EulerAngle)
+  * void setRightArmRotations(Rotations)
+  * void setRightLegPose(EulerAngle)
+  * void setRightLegRotations(Rotations)
+  * void setSmall(boolean)
+  * void setVisible(boolean)
+
+Arrow (org.bukkit.entity.Arrow) extends AbstractArrow:
+  ancestors: AbstractArrow, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean addCustomEffect(PotionEffect, boolean)
+  * void clearCustomEffects()
+  * PotionData getBasePotionData()
+  * PotionType getBasePotionType()
+  * Color getColor()
+  * List getCustomEffects()
+  * boolean hasCustomEffect(PotionEffectType)
+  * boolean hasCustomEffects()
+  * boolean removeCustomEffect(PotionEffectType)
+  * void setBasePotionData(PotionData)
+  * void setBasePotionType(PotionType)
+  * void setColor(Color)
+
+Axolotl (org.bukkit.entity.Axolotl) extends Animals, Bucketable:
+  ancestors: Animals, Bucketable, Breedable, Entity, Ageable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Creature, Audience, Permissible, PersistentDataViewHolder, Mob, Pointered, ServerOperator, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * Variant getVariant()
+  * boolean isPlayingDead()
+  * void setPlayingDead(boolean)
+  * void setVariant(Variant)
+
+BambooChestRaft (org.bukkit.entity.boat.BambooChestRaft) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+BambooRaft (org.bukkit.entity.boat.BambooRaft) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Bat (org.bukkit.entity.Bat) extends Ambient:
+  ancestors: Ambient, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Location getTargetLocation()
+  * boolean isAwake()
+  * void setAwake(boolean)
+  * void setTargetLocation(Location)
+
+Bee (org.bukkit.entity.Bee) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getAnger()
+  * int getCannotEnterHiveTicks()
+  * int getCropsGrownSincePollination()
+  * Location getFlower()
+  * Location getHive()
+  * TriState getRollingOverride()
+  * int getTicksSincePollination()
+  * int getTimeSinceSting()
+  * boolean hasNectar()
+  * boolean hasStung()
+  * boolean isRolling()
+  * void setAnger(int)
+  * void setCannotEnterHiveTicks(int)
+  * void setCropsGrownSincePollination(int)
+  * void setFlower(Location)
+  * void setHasNectar(boolean)
+  * void setHasStung(boolean)
+  * void setHive(Location)
+  * void setRollingOverride(TriState)
+  * void setTicksSincePollination(int)
+  * void setTimeSinceSting(int)
+
+BirchBoat (org.bukkit.entity.boat.BirchBoat) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+BirchChestBoat (org.bukkit.entity.boat.BirchChestBoat) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Blaze (org.bukkit.entity.Blaze) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+BlockDisplay (org.bukkit.entity.BlockDisplay) extends Display:
+  ancestors: Display, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * BlockData getBlock()
+  * void setBlock(BlockData)
+
+Boat (org.bukkit.entity.Boat) extends Leashable, Vehicle:
+  ancestors: Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Material getBoatMaterial()
+  * Type getBoatType()
+  * double getMaxSpeed()
+  * double getOccupiedDeceleration()
+  * Status getStatus()
+  * double getUnoccupiedDeceleration()
+  * TreeSpecies getWoodType()
+  * boolean getWorkOnLand()
+  * void setBoatType(Type)
+  * void setMaxSpeed(double)
+  * void setOccupiedDeceleration(double)
+  * void setUnoccupiedDeceleration(double)
+  * void setWoodType(TreeSpecies)
+  * void setWorkOnLand(boolean)
+
+Bogged (org.bukkit.entity.Bogged) extends AbstractSkeleton, Shearable, Shearable:
+  ancestors: AbstractSkeleton, Shearable, Monster, RangedEntity, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean isSheared()
+  * void setSheared(boolean)
+
+Boss (org.bukkit.entity.Boss) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * BossBar getBossBar()
+
+Breedable (org.bukkit.entity.Breedable) extends Ageable:
+  ancestors: Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canBreed()
+  * void setBreed(boolean)
+
+Breeze (org.bukkit.entity.Breeze) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+BreezeWindCharge (org.bukkit.entity.BreezeWindCharge) extends AbstractWindCharge:
+  ancestors: AbstractWindCharge, Fireball, Projectile, Explosive, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Bucketable (io.papermc.paper.entity.Bucketable) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * ItemStack getBaseBucketItem()
+  * Sound getPickupSound()
+  * boolean isFromBucket()
+  * void setFromBucket(boolean)
+
+Camel (org.bukkit.entity.Camel) extends AbstractHorse, Sittable:
+  ancestors: AbstractHorse, Sittable, Vehicle, InventoryHolder, Tameable, Entity, Animals, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * boolean isDashing()
+  * void setDashing(boolean)
+
+CamelHusk (org.bukkit.entity.CamelHusk) extends Camel:
+  ancestors: Camel, AbstractHorse, Sittable, Vehicle, InventoryHolder, Tameable, Entity, Animals, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  (no declared methods)
+
+Cat (org.bukkit.entity.Cat) extends CollarColorable, Sittable, Tameable:
+  ancestors: Tameable, Sittable, CollarColorable, Animals, Entity, LivingEntity, Breedable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Attributable, Damageable, ProjectileSource, Frictional, Ageable, Audience, Permissible, PersistentDataViewHolder, Creature, Pointered, ServerOperator, Mob, Lootable, Leashable
+  * Type getCatType()
+  * DyeColor getCollarColor()
+  * SoundVariant getSoundVariant()
+  * boolean isHeadUp()
+  * boolean isLyingDown()
+  * void setCatType(Type)
+  * void setCollarColor(DyeColor)
+  * void setHeadUp(boolean)
+  * void setLyingDown(boolean)
+  * void setSoundVariant(SoundVariant)
+
+CaveSpider (org.bukkit.entity.CaveSpider) extends Spider:
+  ancestors: Spider, Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+CherryBoat (org.bukkit.entity.boat.CherryBoat) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+CherryChestBoat (org.bukkit.entity.boat.CherryChestBoat) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+ChestBoat (org.bukkit.entity.ChestBoat) extends Boat, InventoryHolder, LootableEntityInventory:
+  ancestors: Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+ChestedHorse (org.bukkit.entity.ChestedHorse) extends AbstractHorse:
+  ancestors: AbstractHorse, Vehicle, InventoryHolder, Tameable, Entity, Animals, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * boolean isCarryingChest()
+  * void setCarryingChest(boolean)
+
+Chicken (org.bukkit.entity.Chicken) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getEggLayTime()
+  * SoundVariant getSoundVariant()
+  * Variant getVariant()
+  * boolean isChickenJockey()
+  * void setEggLayTime(int)
+  * void setIsChickenJockey(boolean)
+  * void setSoundVariant(SoundVariant)
+  * void setVariant(Variant)
+
+Cod (org.bukkit.entity.Cod) extends SchoolableFish:
+  ancestors: SchoolableFish, Fish, WaterMob, Bucketable, Creature, Entity, Mob, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, LivingEntity, Lootable, Leashable, Audience, Permissible, PersistentDataViewHolder, Attributable, Damageable, ProjectileSource, Frictional, Pointered, ServerOperator
+  (no declared methods)
+
+CollarColorable (io.papermc.paper.entity.CollarColorable) extends LivingEntity:
+  ancestors: LivingEntity, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * DyeColor getCollarColor()
+  * void setCollarColor(DyeColor)
+
+CommandMinecart (org.bukkit.entity.minecart.CommandMinecart) extends CommandBlockHolder, Minecart:
+  ancestors: Minecart, CommandBlockHolder, Vehicle, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * String getCommand()
+  * void setCommand(String)
+  * void setName(String)
+
+ComplexEntityPart (org.bukkit.entity.ComplexEntityPart) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * ComplexLivingEntity getParent()
+
+ComplexLivingEntity (org.bukkit.entity.ComplexLivingEntity) extends LivingEntity:
+  ancestors: LivingEntity, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Set getParts()
+
+CopperGolem (org.bukkit.entity.CopperGolem) extends Golem, Shearable:
+  ancestors: Golem, Shearable, Creature, Entity, Mob, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, LivingEntity, Lootable, Leashable, Audience, Permissible, PersistentDataViewHolder, Attributable, Damageable, ProjectileSource, Frictional, Pointered, ServerOperator
+  * State getGolemState()
+  * Oxidizing getOxidizing()
+  * WeatheringCopperState getWeatheringState()
+  * void setGolemState(State)
+  * void setOxidizing(Oxidizing)
+  * void setWeatheringState(WeatheringCopperState)
+
+Cow (org.bukkit.entity.Cow) extends AbstractCow:
+  ancestors: AbstractCow, Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * SoundVariant getSoundVariant()
+  * Variant getVariant()
+  * void setSoundVariant(SoundVariant)
+  * void setVariant(Variant)
+
+Creaking (org.bukkit.entity.Creaking) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void activate(Player)
+  * void deactivate()
+  * Location getHome()
+  * boolean isActive()
+
+Creature (org.bukkit.entity.Creature) extends Mob:
+  ancestors: Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Creeper (org.bukkit.entity.Creeper) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void explode()
+  * int getExplosionRadius()
+  * int getFuseTicks()
+  * Entity getIgniter()
+  * int getMaxFuseTicks()
+  * void ignite(Entity)
+  * void ignite()
+  * boolean isIgnited()
+  * boolean isPowered()
+  * void setExplosionRadius(int)
+  * void setFuseTicks(int)
+  * void setIgnited(boolean)
+  * void setMaxFuseTicks(int)
+  * void setPowered(boolean)
+
+Cushion (org.bukkit.entity.Cushion) extends Colorable, Entity:
+  ancestors: Colorable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Damageable (org.bukkit.entity.Damageable) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void damage(double, Entity)
+  * void damage(double)
+  * void damage(double, DamageSource)
+  * double getAbsorptionAmount()
+  * double getHealth()
+  * double getMaxHealth()
+  * void heal(double, RegainReason)
+  * void heal(double)
+  * void kill()
+  * void kill(DamageSource)
+  * void resetMaxHealth()
+  * void setAbsorptionAmount(double)
+  * void setHealth(double)
+  * void setMaxHealth(double)
+
+DarkOakBoat (org.bukkit.entity.boat.DarkOakBoat) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+DarkOakChestBoat (org.bukkit.entity.boat.DarkOakChestBoat) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Display (org.bukkit.entity.Display) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Billboard getBillboard()
+  * Brightness getBrightness()
+  * float getDisplayHeight()
+  * float getDisplayWidth()
+  * Color getGlowColorOverride()
+  * int getInterpolationDelay()
+  * int getInterpolationDuration()
+  * float getShadowRadius()
+  * float getShadowStrength()
+  * int getTeleportDuration()
+  * Transformation getTransformation()
+  * float getViewRange()
+  * void setBillboard(Billboard)
+  * void setBrightness(Brightness)
+  * void setDisplayHeight(float)
+  * void setDisplayWidth(float)
+  * void setGlowColorOverride(Color)
+  * void setInterpolationDelay(int)
+  * void setInterpolationDuration(int)
+  * void setShadowRadius(float)
+  * void setShadowStrength(float)
+  * void setTeleportDuration(int)
+  * void setTransformation(Transformation)
+  * void setTransformationMatrix(Matrix4f)
+  * void setViewRange(float)
+
+Dolphin (org.bukkit.entity.Dolphin) extends Ageable, WaterMob:
+  ancestors: Ageable, WaterMob, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getMoistness()
+  * Location getTreasureLocation()
+  * boolean hasFish()
+  * void setHasFish(boolean)
+  * void setMoistness(int)
+  * void setTreasureLocation(Location)
+
+Donkey (org.bukkit.entity.Donkey) extends ChestedHorse:
+  ancestors: ChestedHorse, AbstractHorse, Vehicle, InventoryHolder, Tameable, Entity, Animals, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  (no declared methods)
+
+DragonFireball (org.bukkit.entity.DragonFireball) extends Fireball:
+  ancestors: Fireball, Projectile, Explosive, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Drowned (org.bukkit.entity.Drowned) extends RangedEntity, Zombie:
+  ancestors: Zombie, RangedEntity, Monster, Ageable, Mob, Creature, Enemy, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Egg (org.bukkit.entity.Egg) extends ThrowableProjectile:
+  ancestors: ThrowableProjectile, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+ElderGuardian (org.bukkit.entity.ElderGuardian) extends Guardian:
+  ancestors: Guardian, Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+EnderCrystal (org.bukkit.entity.EnderCrystal) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Location getBeamTarget()
+  * boolean isShowingBottom()
+  * void setBeamTarget(Location)
+  * void setShowingBottom(boolean)
+
+EnderDragon (org.bukkit.entity.EnderDragon) extends Boss, ComplexLivingEntity, Enemy, Mob:
+  ancestors: ComplexLivingEntity, Boss, Mob, Enemy, LivingEntity, Entity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getDeathAnimationTicks()
+  * DragonBattle getDragonBattle()
+  * Phase getPhase()
+  * Location getPodium()
+  * void setPhase(Phase)
+  * void setPodium(Location)
+
+EnderDragonPart (org.bukkit.entity.EnderDragonPart) extends ComplexEntityPart, Damageable:
+  ancestors: ComplexEntityPart, Damageable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * EnderDragon getParent()
+
+EnderPearl (org.bukkit.entity.EnderPearl) extends ThrowableProjectile:
+  ancestors: ThrowableProjectile, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+EnderSignal (org.bukkit.entity.EnderSignal) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getDespawnTimer()
+  * boolean getDropItem()
+  * ItemStack getItem()
+  * Location getTargetLocation()
+  * void setDespawnTimer(int)
+  * void setDropItem(boolean)
+  * void setItem(ItemStack)
+  * void setTargetLocation(Location, boolean)
+  * void setTargetLocation(Location)
+
+Enderman (org.bukkit.entity.Enderman) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * BlockData getCarriedBlock()
+  * MaterialData getCarriedMaterial()
+  * boolean hasBeenStaredAt()
+  * boolean isScreaming()
+  * void setCarriedBlock(BlockData)
+  * void setCarriedMaterial(MaterialData)
+  * void setHasBeenStaredAt(boolean)
+  * void setScreaming(boolean)
+  * boolean teleport()
+  * boolean teleportRandomly()
+  * boolean teleportTowards(Entity)
+
+Endermite (org.bukkit.entity.Endermite) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getLifetimeTicks()
+  * boolean isPlayerSpawned()
+  * void setLifetimeTicks(int)
+  * void setPlayerSpawned(boolean)
+
+Enemy (org.bukkit.entity.Enemy) extends LivingEntity:
+  ancestors: LivingEntity, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Entity (org.bukkit.entity.Entity) extends CommandSender, DataComponentView, Emitter, HoverEventSource, Metadatable, Nameable, PersistentDataHolder, Provider:
+  ancestors: Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void addAdditionalAlliedRule(Key, Predicate)
+  * boolean addPassenger(Entity)
+  * boolean addScoreboardTag(String)
+  * HoverEvent asHoverEvent(UnaryOperator)
+  * void broadcastHurtAnimation(Collection)
+  * boolean collidesAt(Location)
+  * Entity copy(Location)
+  * Entity copy()
+  * EntitySnapshot createSnapshot()
+  * boolean eject()
+  * boolean fromMobSpawner()
+  * Map getAdditionalAlliedRules()
+  * float getAirDrag()
+  * String getAsString()
+  * BoundingBox getBoundingBox()
+  * Chunk getChunk()
+  * double getDefaultGravity()
+  * int getEntityId()
+  * SpawnReason getEntitySpawnReason()
+  * BlockFace getFacing()
+  * float getFallDistance()
+  * int getFireTicks()
+  * int getFreezeTicks()
+  * double getGravity()
+  * double getHeight()
+  * int getInvulnerableTime()
+  * EntityDamageEvent getLastDamageCause()
+  * Location getLocation()
+  * Location getLocation(Location)
+  * int getMaxFireTicks()
+  * int getMaxFreezeTicks()
+  * List getNearbyEntities(double, double, double)
+  * Location getOrigin()
+  * Entity getPassenger()
+  * List getPassengers()
+  * ItemStack getPickItemStack()
+  * PistonMoveReaction getPistonMoveReaction()
+  * float getPitch()
+  * int getPortalCooldown()
+  * Pose getPose()
+  * RemovalReason getRemovalReason()
+  * Cause getRemoveEventCause()
+  * EntityScheduler getScheduler()
+  * String getScoreboardEntryName()
+  * Set getScoreboardTags()
+  * Server getServer()
+  * SoundCategory getSoundCategory()
+  * SpawnCategory getSpawnCategory()
+  * Sound getSwimHighSpeedSplashSound()
+  * Sound getSwimSound()
+  * Sound getSwimSplashSound()
+  * int getTicksLived()
+  * Set getTrackedBy()
+  * Set getTrackedPlayers()
+  * EntityType getType()
+  * UUID getUniqueId()
+  * Entity getVehicle()
+  * Vector getVelocity()
+  * TriState getVisualFire()
+  * ItemStack getWeapon()
+  * double getWidth()
+  * World getWorld()
+  * double getX()
+  * double getY()
+  * float getYaw()
+  * double getZ()
+  * boolean hasFixedPose()
+  * boolean hasGravity()
+  * boolean hasNoPhysics()
+  * boolean isAlliedTo(Entity)
+  * boolean isCustomNameVisible()
+  * boolean isDead()
+  * boolean isEmpty()
+  * boolean isFreezeTickingLocked()
+  * boolean isFrozen()
+  * boolean isGlowing()
+  * boolean isInBubbleColumn()
+  * boolean isInLava()
+  * boolean isInPowderedSnow()
+  * boolean isInRain()
+  * boolean isInWater()
+  * boolean isInWaterOrBubbleColumn()
+  * boolean isInWaterOrRain()
+  * boolean isInWaterOrRainOrBubbleColumn()
+  * boolean isInWorld()
+  * boolean isInsideVehicle()
+  * boolean isInvisible()
+  * boolean isInvulnerable()
+  * boolean isInvulnerableTo(DamageSource)
+  * boolean isMarkedInvulnerable()
+  * boolean isOnGround()
+  * boolean isPersistent()
+  * boolean isSilent()
+  * boolean isSneaking()
+  * boolean isTicking()
+  * boolean isTrackedBy(Player)
+  * boolean isUnderWater()
+  * boolean isValid()
+  * boolean isVisibleByDefault()
+  * boolean isVisualFire()
+  * boolean leaveVehicle()
+  * void lockFreezeTicks(boolean)
+  * void lookAt(double, double, double, LookAnchor)
+  * void lookAt(Position, LookAnchor)
+  * void playEffect(EntityEffect)
+  * void remove()
+  * void removeAdditionalAlliedRule(Namespaced)
+  * void removeAdditionalAlliedRule(Key)
+  * boolean removePassenger(Entity)
+  * boolean removeScoreboardTag(String)
+  * void setCustomNameVisible(boolean)
+  * void setFallDistance(float)
+  * void setFireTicks(int)
+  * void setFreezeTicks(int)
+  * void setGlowing(boolean)
+  * void setGravity(boolean)
+  * void setInvisible(boolean)
+  * void setInvulnerable(boolean)
+  * void setInvulnerableTime(int)
+  * void setLastDamageCause(EntityDamageEvent)
+  * void setNoPhysics(boolean)
+  * boolean setPassenger(Entity)
+  * void setPersistent(boolean)
+  * void setPortalCooldown(int)
+  * void setPose(Pose, boolean)
+  * void setPose(Pose)
+  * void setRotation(float, float)
+  * void setRotation(Angle, Angle)
+  * void setSilent(boolean)
+  * void setSneaking(boolean)
+  * void setTicksLived(int)
+  * void setVelocity(Vector)
+  * void setVisibleByDefault(boolean)
+  * void setVisualFire(TriState)
+  * void setVisualFire(boolean)
+  * boolean spawnAt(Location, SpawnReason)
+  * boolean spawnAt(Location)
+  * Spigot spigot()
+  * Component teamDisplayName()
+  * boolean teleport(Location, TeleportCause, TeleportFlag[])
+  * boolean teleport(Entity, TeleportCause)
+  * boolean teleport(Entity)
+  * boolean teleport(Location, TeleportFlag[])
+  * boolean teleport(Location, TeleportCause)
+  * boolean teleport(Location)
+  * CompletableFuture teleportAsync(Location, TeleportFlag[])
+  * CompletableFuture teleportAsync(Location)
+  * CompletableFuture teleportAsync(Location, TeleportCause, TeleportFlag[])
+  * CompletableFuture teleportAsync(Location, TeleportCause)
+  * boolean wouldCollideUsing(BoundingBox)
+
+Evoker (org.bukkit.entity.Evoker) extends Spellcaster:
+  ancestors: Spellcaster, Illager, Raider, Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Spell getCurrentSpell()
+  * Sheep getWololoTarget()
+  * void setCurrentSpell(Spell)
+  * void setWololoTarget(Sheep)
+
+EvokerFangs (org.bukkit.entity.EvokerFangs) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getAttackDelay()
+  * LivingEntity getOwner()
+  * void setAttackDelay(int)
+  * void setOwner(LivingEntity)
+
+ExperienceOrb (org.bukkit.entity.ExperienceOrb) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getCount()
+  * int getExperience()
+  * UUID getSourceEntityId()
+  * SpawnReason getSpawnReason()
+  * UUID getTriggerEntityId()
+  * boolean isFromBottle()
+  * void setCount(int)
+  * void setExperience(int)
+
+Explosive (org.bukkit.entity.Explosive) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * float getYield()
+  * boolean isIncendiary()
+  * void setIsIncendiary(boolean)
+  * void setYield(float)
+
+ExplosiveMinecart (org.bukkit.entity.minecart.ExplosiveMinecart) extends Explosive, Minecart:
+  ancestors: Minecart, Explosive, Vehicle, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void explode()
+  * void explode(double)
+  * float getExplosionSpeedFactor()
+  * int getFuseTicks()
+  * void ignite()
+  * boolean isIgnited()
+  * void setExplosionSpeedFactor(float)
+  * void setFuseTicks(int)
+
+FallingBlock (org.bukkit.entity.FallingBlock) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canHurtEntities()
+  * boolean doesAutoExpire()
+  * BlockData getBlockData()
+  * BlockState getBlockState()
+  * boolean getCancelDrop()
+  * float getDamagePerBlock()
+  * boolean getDropItem()
+  * Material getMaterial()
+  * int getMaxDamage()
+  * Location getSourceLoc()
+  * void setBlockData(BlockData)
+  * void setBlockState(BlockState)
+  * void setCancelDrop(boolean)
+  * void setDamagePerBlock(float)
+  * void setDropItem(boolean)
+  * void setHurtEntities(boolean)
+  * void setMaxDamage(int)
+  * void shouldAutoExpire(boolean)
+
+Fireball (org.bukkit.entity.Fireball) extends Explosive, Projectile:
+  ancestors: Projectile, Explosive, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Vector getAcceleration()
+  * Vector getDirection()
+  * Vector getPower()
+  * void setAcceleration(Vector)
+  * void setDirection(Vector)
+  * void setPower(Vector)
+
+Firework (org.bukkit.entity.Firework) extends Projectile:
+  ancestors: Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void detonate()
+  * LivingEntity getAttachedTo()
+  * LivingEntity getBoostedEntity()
+  * FireworkMeta getFireworkMeta()
+  * ItemStack getItem()
+  * int getLife()
+  * int getMaxLife()
+  * UUID getSpawningEntity()
+  * int getTicksFlown()
+  * int getTicksToDetonate()
+  * boolean isDetonated()
+  * boolean isShotAtAngle()
+  * boolean setAttachedTo(LivingEntity)
+  * void setFireworkMeta(FireworkMeta)
+  * void setItem(ItemStack)
+  * boolean setLife(int)
+  * boolean setMaxLife(int)
+  * void setShotAtAngle(boolean)
+  * void setTicksFlown(int)
+  * void setTicksToDetonate(int)
+
+Fish (org.bukkit.entity.Fish) extends Bucketable, WaterMob:
+  ancestors: WaterMob, Bucketable, Creature, Entity, Mob, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, LivingEntity, Lootable, Leashable, Audience, Permissible, PersistentDataViewHolder, Attributable, Damageable, ProjectileSource, Frictional, Pointered, ServerOperator
+  (no declared methods)
+
+FishHook (org.bukkit.entity.FishHook) extends Projectile:
+  ancestors: Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean getApplyLure()
+  * double getBiteChance()
+  * Entity getHookedEntity()
+  * float getMaxFishHookDistance()
+  * float getMaxLureAngle()
+  * int getMaxLureTime()
+  * int getMaxWaitTime()
+  * float getMinLureAngle()
+  * int getMinLureTime()
+  * int getMinWaitTime()
+  * HookState getState()
+  * int getTimeUntilBite()
+  * int getWaitTime()
+  * boolean isInOpenWater()
+  * boolean isRainInfluenced()
+  * boolean isSkyInfluenced()
+  * boolean pullHookedEntity()
+  * void resetFishingState()
+  * int retrieve(EquipmentSlot)
+  * void setApplyLure(boolean)
+  * void setBiteChance(double)
+  * void setHookedEntity(Entity)
+  * void setLureAngle(float, float)
+  * void setLureTime(int, int)
+  * void setMaxFishHookDistance(float)
+  * void setMaxLureAngle(float)
+  * void setMaxLureTime(int)
+  * void setMaxWaitTime(int)
+  * void setMinLureAngle(float)
+  * void setMinLureTime(int)
+  * void setMinWaitTime(int)
+  * void setRainInfluenced(boolean)
+  * void setSkyInfluenced(boolean)
+  * void setTimeUntilBite(int)
+  * void setWaitTime(int, int)
+  * void setWaitTime(int)
+
+Flying (org.bukkit.entity.Flying) extends Mob:
+  ancestors: Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Fox (org.bukkit.entity.Fox) extends Animals, Sittable:
+  ancestors: Animals, Sittable, Breedable, Entity, Ageable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Creature, Audience, Permissible, PersistentDataViewHolder, Mob, Pointered, ServerOperator, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * AnimalTamer getFirstTrustedPlayer()
+  * Type getFoxType()
+  * AnimalTamer getSecondTrustedPlayer()
+  * boolean isCrouching()
+  * boolean isDefending()
+  * boolean isFaceplanted()
+  * boolean isInterested()
+  * boolean isLeaping()
+  * void setCrouching(boolean)
+  * void setDefending(boolean)
+  * void setFaceplanted(boolean)
+  * void setFirstTrustedPlayer(AnimalTamer)
+  * void setFoxType(Type)
+  * void setInterested(boolean)
+  * void setLeaping(boolean)
+  * void setSecondTrustedPlayer(AnimalTamer)
+  * void setSleeping(boolean)
+
+Frog (org.bukkit.entity.Frog) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Entity getTongueTarget()
+  * Variant getVariant()
+  * void setTongueTarget(Entity)
+  * void setVariant(Variant)
+
+Ghast (org.bukkit.entity.Ghast) extends Enemy, Flying:
+  ancestors: Flying, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getExplosionPower()
+  * boolean isCharging()
+  * void setCharging(boolean)
+  * void setExplosionPower(int)
+
+Giant (org.bukkit.entity.Giant) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+GlowItemFrame (org.bukkit.entity.GlowItemFrame) extends ItemFrame:
+  ancestors: ItemFrame, Hanging, Entity, Attachable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Directional, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+GlowSquid (org.bukkit.entity.GlowSquid) extends Squid:
+  ancestors: Squid, Ageable, WaterMob, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getDarkTicksRemaining()
+  * void setDarkTicksRemaining(int)
+
+Goat (org.bukkit.entity.Goat) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean hasLeftHorn()
+  * boolean hasRightHorn()
+  * boolean isScreaming()
+  * void ram(LivingEntity)
+  * void setLeftHorn(boolean)
+  * void setRightHorn(boolean)
+  * void setScreaming(boolean)
+
+Golem (org.bukkit.entity.Golem) extends Creature:
+  ancestors: Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Guardian (org.bukkit.entity.Guardian) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getLaserDuration()
+  * int getLaserTicks()
+  * boolean hasLaser()
+  * boolean isElder()
+  * boolean isMoving()
+  * void setElder(boolean)
+  * boolean setLaser(boolean)
+  * void setLaserTicks(int)
+
+Hanging (org.bukkit.entity.Hanging) extends Attachable, Entity:
+  ancestors: Entity, Attachable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Directional, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean setFacingDirection(BlockFace, boolean)
+
+HappyGhast (org.bukkit.entity.HappyGhast) extends Animals, Vehicle:
+  ancestors: Vehicle, Animals, Entity, Breedable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Ageable, Audience, Permissible, PersistentDataViewHolder, Creature, Pointered, ServerOperator, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  (no declared methods)
+
+Hoglin (org.bukkit.entity.Hoglin) extends Animals, Enemy:
+  ancestors: Animals, Enemy, Breedable, LivingEntity, Ageable, Attributable, Damageable, ProjectileSource, Frictional, Creature, Entity, Mob, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Lootable, Leashable, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getConversionTime()
+  * boolean isAbleToBeHunted()
+  * boolean isConverting()
+  * boolean isImmuneToZombification()
+  * void setConversionTime(int)
+  * void setImmuneToZombification(boolean)
+  * void setIsAbleToBeHunted(boolean)
+
+HopperMinecart (org.bukkit.entity.minecart.HopperMinecart) extends InventoryHolder, LootableEntityInventory, Minecart:
+  ancestors: Minecart, InventoryHolder, LootableEntityInventory, Vehicle, Frictional, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getPickupCooldown()
+  * boolean isEnabled()
+  * void setEnabled(boolean)
+  * void setPickupCooldown(int)
+
+Horse (org.bukkit.entity.Horse) extends AbstractHorse:
+  ancestors: AbstractHorse, Vehicle, InventoryHolder, Tameable, Entity, Animals, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * Color getColor()
+  * HorseInventory getInventory()
+  * Style getStyle()
+  * boolean isCarryingChest()
+  * void setCarryingChest(boolean)
+  * void setColor(Color)
+  * void setStyle(Style)
+
+HumanEntity (org.bukkit.entity.HumanEntity) extends AnimalTamer, InventoryHolder, LivingEntity:
+  ancestors: LivingEntity, AnimalTamer, InventoryHolder, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canCriticalAttack(Entity)
+  * void closeInventory(Reason)
+  * void closeInventory()
+  * boolean discoverRecipe(NamespacedKey)
+  * int discoverRecipes(Collection)
+  * Item dropItem(ItemStack)
+  * Item dropItem(EquipmentSlot, int, boolean, Consumer)
+  * Item dropItem(ItemStack, boolean, Consumer)
+  * Item dropItem(int, int, boolean, Consumer)
+  * Item dropItem(int, int)
+  * Item dropItem(int)
+  * boolean dropItem(boolean)
+  * Item dropItem(EquipmentSlot)
+  * Item dropItem(EquipmentSlot, int)
+  * Firework fireworkBoost(ItemStack)
+  * Firework fireworkBoost()
+  * float getAttackCooldown()
+  * Location getBedLocation()
+  * int getCooldown(ItemStack)
+  * int getCooldown(Key)
+  * int getCooldown(Material)
+  * Set getDiscoveredRecipes()
+  * int getEnchantmentSeed()
+  * Inventory getEnderChest()
+  * EntityEquipment getEquipment()
+  * float getExhaustion()
+  * int getExpToLevel()
+  * FishHook getFishHook()
+  * int getFoodLevel()
+  * GameMode getGameMode()
+  * PlayerInventory getInventory()
+  * ItemStack getItemInHand()
+  * ItemStack getItemOnCursor()
+  * Location getLastDeathLocation()
+  * MainHand getMainHand()
+  * String getName()
+  * InventoryView getOpenInventory()
+  * Location getPotentialBedLocation()
+  * Location getPotentialRespawnLocation()
+  * int getSaturatedRegenRate()
+  * float getSaturation()
+  * Entity getShoulderEntityLeft()
+  * Entity getShoulderEntityRight()
+  * int getSleepTicks()
+  * int getStarvationRate()
+  * int getUnsaturatedRegenRate()
+  * boolean hasCooldown(ItemStack)
+  * boolean hasCooldown(Material)
+  * boolean hasDiscoveredRecipe(NamespacedKey)
+  * boolean isBlocking()
+  * boolean isDeeplySleeping()
+  * boolean isHandRaised()
+  * InventoryView openAnvil(Location, boolean)
+  * InventoryView openCartographyTable(Location, boolean)
+  * InventoryView openEnchanting(Location, boolean)
+  * InventoryView openGrindstone(Location, boolean)
+  * InventoryView openInventory(Inventory)
+  * void openInventory(InventoryView)
+  * InventoryView openLoom(Location, boolean)
+  * InventoryView openMerchant(Merchant, boolean)
+  * InventoryView openMerchant(Villager, boolean)
+  * void openSign(Sign)
+  * void openSign(Sign, Side)
+  * InventoryView openSmithingTable(Location, boolean)
+  * InventoryView openStonecutter(Location, boolean)
+  * InventoryView openWorkbench(Location, boolean)
+  * Entity releaseLeftShoulderEntity()
+  * Entity releaseRightShoulderEntity()
+  * void setCooldown(Key, int)
+  * void setCooldown(ItemStack, int)
+  * void setCooldown(Material, int)
+  * void setEnchantmentSeed(int)
+  * void setExhaustion(float)
+  * void setFoodLevel(int)
+  * void setGameMode(GameMode)
+  * void setHurtDirection(float)
+  * void setItemInHand(ItemStack)
+  * void setItemOnCursor(ItemStack)
+  * void setLastDeathLocation(Location)
+  * void setSaturatedRegenRate(int)
+  * void setSaturation(float)
+  * void setShoulderEntityLeft(Entity)
+  * void setShoulderEntityRight(Entity)
+  * void setStarvationRate(int)
+  * void setUnsaturatedRegenRate(int)
+  * boolean setWindowProperty(Property, int)
+  * boolean sleep(Location, boolean)
+  * void startRiptideAttack(int, float, ItemStack)
+  * boolean undiscoverRecipe(NamespacedKey)
+  * int undiscoverRecipes(Collection)
+  * void wakeup(boolean)
+
+Husk (org.bukkit.entity.Husk) extends Zombie:
+  ancestors: Zombie, Monster, Ageable, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getConversionTime()
+  * boolean isConverting()
+  * void setConversionTime(int)
+
+Illager (org.bukkit.entity.Illager) extends Raider:
+  ancestors: Raider, Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Illusioner (org.bukkit.entity.Illusioner) extends RangedEntity, Spellcaster:
+  ancestors: Spellcaster, RangedEntity, Illager, Mob, Raider, LivingEntity, Lootable, Leashable, Monster, Attributable, Damageable, ProjectileSource, Frictional, Entity, Creature, Enemy, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Interaction (org.bukkit.entity.Interaction) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * float getInteractionHeight()
+  * float getInteractionWidth()
+  * PreviousInteraction getLastAttack()
+  * PreviousInteraction getLastInteraction()
+  * boolean isResponsive()
+  * void setInteractionHeight(float)
+  * void setInteractionWidth(float)
+  * void setResponsive(boolean)
+
+IronGolem (org.bukkit.entity.IronGolem) extends Golem:
+  ancestors: Golem, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean isPlayerCreated()
+  * void setPlayerCreated(boolean)
+
+Item (org.bukkit.entity.Item) extends Entity, Frictional:
+  ancestors: Entity, Frictional, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canMobPickup()
+  * boolean canPlayerPickup()
+  * int getHealth()
+  * ItemStack getItemStack()
+  * UUID getOwner()
+  * int getPickupDelay()
+  * UUID getThrower()
+  * boolean isUnlimitedLifetime()
+  * void setCanMobPickup(boolean)
+  * void setCanPlayerPickup(boolean)
+  * void setHealth(int)
+  * void setItemStack(ItemStack)
+  * void setOwner(UUID)
+  * void setPickupDelay(int)
+  * void setThrower(UUID)
+  * void setUnlimitedLifetime(boolean)
+  * void setWillAge(boolean)
+  * boolean willAge()
+
+ItemDisplay (org.bukkit.entity.ItemDisplay) extends Display:
+  ancestors: Display, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * ItemDisplayTransform getItemDisplayTransform()
+  * ItemStack getItemStack()
+  * void setItemDisplayTransform(ItemDisplayTransform)
+  * void setItemStack(ItemStack)
+
+ItemFrame (org.bukkit.entity.ItemFrame) extends Hanging:
+  ancestors: Hanging, Entity, Attachable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Directional, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * ItemStack getItem()
+  * float getItemDropChance()
+  * Rotation getRotation()
+  * boolean isFixed()
+  * boolean isVisible()
+  * void setFixed(boolean)
+  * void setItem(ItemStack)
+  * void setItem(ItemStack, boolean)
+  * void setItemDropChance(float)
+  * void setRotation(Rotation)
+  * void setVisible(boolean)
+
+JungleBoat (org.bukkit.entity.boat.JungleBoat) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+JungleChestBoat (org.bukkit.entity.boat.JungleChestBoat) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+LargeFireball (org.bukkit.entity.LargeFireball) extends SizedFireball:
+  ancestors: SizedFireball, Fireball, Projectile, Explosive, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+LeashHitch (org.bukkit.entity.LeashHitch) extends Hanging:
+  ancestors: Hanging, Entity, Attachable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Directional, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Leashable (io.papermc.paper.entity.Leashable) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Entity getLeashHolder()
+  * boolean isLeashed()
+  * boolean setLeashHolder(Entity)
+
+LightningStrike (org.bukkit.entity.LightningStrike) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Entity getCausingEntity()
+  * Player getCausingPlayer()
+  * int getFlashCount()
+  * int getFlashes()
+  * int getLifeTicks()
+  * boolean isEffect()
+  * void setCausingPlayer(Player)
+  * void setFlashCount(int)
+  * void setFlashes(int)
+  * void setLifeTicks(int)
+  * Spigot spigot()
+
+LingeringPotion (org.bukkit.entity.LingeringPotion) extends ThrownPotion:
+  ancestors: ThrownPotion, ThrowableProjectile, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+LivingEntity (org.bukkit.entity.LivingEntity) extends Attributable, Damageable, Frictional, ProjectileSource:
+  ancestors: Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean addPotionEffect(PotionEffect)
+  * boolean addPotionEffect(PotionEffect, boolean)
+  * boolean addPotionEffects(Collection)
+  * void attack(Entity)
+  * void broadcastSlotBreak(EquipmentSlot, Collection)
+  * void broadcastSlotBreak(EquipmentSlot)
+  * boolean canBreatheUnderwater()
+  * boolean canUseEquipmentSlot(EquipmentSlot)
+  * void clearActiveItem()
+  * boolean clearActivePotionEffects()
+  * void completeUsingActiveItem()
+  * ItemStack damageItemStack(ItemStack, int)
+  * void damageItemStack(EquipmentSlot, int)
+  * ItemStack getActiveItem()
+  * EquipmentSlot getActiveItemHand()
+  * int getActiveItemRemainingTime()
+  * int getActiveItemUsedTime()
+  * Collection getActivePotionEffects()
+  * int getArrowCooldown()
+  * int getArrowsInBody()
+  * int getArrowsStuck()
+  * int getBeeStingerCooldown()
+  * int getBeeStingersInBody()
+  * float getBodyYaw()
+  * boolean getCanPickupItems()
+  * EntityCategory getCategory()
+  * Set getCollidableExemptions()
+  * CombatTracker getCombatTracker()
+  * Sound getDeathSound()
+  * Sound getDrinkingSound(ItemStack)
+  * Sound getEatingSound(ItemStack)
+  * EntityEquipment getEquipment()
+  * double getEyeHeight()
+  * double getEyeHeight(boolean)
+  * Location getEyeLocation()
+  * Sound getFallDamageSound(int)
+  * Sound getFallDamageSoundBig()
+  * Sound getFallDamageSoundSmall()
+  * float getForwardsMovement()
+  * EquipmentSlot getHandRaised()
+  * int getHandRaisedTime()
+  * float getHurtDirection()
+  * Sound getHurtSound(DamageSource)
+  * Sound getHurtSound()
+  * ItemStack getItemInUse()
+  * int getItemInUseTicks()
+  * int getItemUseRemainingTime()
+  * Player getKiller()
+  * double getLastDamage()
+  * List getLastTwoTargetBlocks(Set, int)
+  * Entity getLeashHolder()
+  * List getLineOfSight(Set, int)
+  * int getMaximumAir()
+  * int getMaximumNoDamageTicks()
+  * Object getMemory(MemoryKey)
+  * int getNextArrowRemoval()
+  * int getNextBeeStingerRemoval()
+  * int getNoActionTicks()
+  * int getNoDamageTicks()
+  * PotionEffect getPotionEffect(PotionEffectType)
+  * int getRemainingAir()
+  * boolean getRemoveWhenFarAway()
+  * int getShieldBlockingDelay()
+  * float getSidewaysMovement()
+  * float getSoundPitch()
+  * float getSoundVolume()
+  * Block getTargetBlock(Set, int)
+  * Block getTargetBlock(int)
+  * Block getTargetBlock(int, FluidMode)
+  * Block getTargetBlockExact(int)
+  * Block getTargetBlockExact(int, FluidCollisionMode)
+  * BlockFace getTargetBlockFace(int, FluidMode)
+  * BlockFace getTargetBlockFace(int, FluidCollisionMode)
+  * BlockFace getTargetBlockFace(int)
+  * TargetBlockInfo getTargetBlockInfo(int)
+  * TargetBlockInfo getTargetBlockInfo(int, FluidMode)
+  * Entity getTargetEntity(int)
+  * Entity getTargetEntity(int, boolean)
+  * TargetEntityInfo getTargetEntityInfo(int)
+  * TargetEntityInfo getTargetEntityInfo(int, boolean)
+  * float getUpwardsMovement()
+  * Color getWaypointColor()
+  * Key getWaypointStyle()
+  * boolean hasAI()
+  * boolean hasActiveItem()
+  * boolean hasLineOfSight(Entity)
+  * boolean hasLineOfSight(Location)
+  * boolean hasPotionEffect(PotionEffectType)
+  * boolean isClimbing()
+  * boolean isCollidable()
+  * boolean isGliding()
+  * boolean isHandRaised()
+  * boolean isJumping()
+  * boolean isLeashed()
+  * boolean isRiptiding()
+  * boolean isSleeping()
+  * boolean isSwimming()
+  * void knockback(double, double, double)
+  * void playHurtAnimation(float)
+  * void playPickupItemAnimation(Item)
+  * void playPickupItemAnimation(Item, int)
+  * RayTraceResult rayTraceBlocks(double)
+  * RayTraceResult rayTraceBlocks(double, FluidCollisionMode)
+  * RayTraceResult rayTraceEntities(int, boolean)
+  * RayTraceResult rayTraceEntities(int)
+  * void removePotionEffect(PotionEffectType)
+  * void setAI(boolean)
+  * void setActiveItemRemainingTime(int)
+  * void setArrowCooldown(int)
+  * void setArrowsInBody(int, boolean)
+  * void setArrowsInBody(int)
+  * void setArrowsStuck(int)
+  * void setBeeStingerCooldown(int)
+  * void setBeeStingersInBody(int)
+  * void setBodyYaw(float)
+  * void setCanPickupItems(boolean)
+  * void setCollidable(boolean)
+  * void setGliding(boolean)
+  * void setHurtDirection(float)
+  * void setItemInUseTicks(int)
+  * void setJumping(boolean)
+  * void setKiller(Player)
+  * void setLastDamage(double)
+  * boolean setLeashHolder(Entity)
+  * void setMaximumAir(int)
+  * void setMaximumNoDamageTicks(int)
+  * void setMemory(MemoryKey, Object)
+  * void setNextArrowRemoval(int)
+  * void setNextBeeStingerRemoval(int)
+  * void setNoActionTicks(int)
+  * void setNoDamageTicks(int)
+  * void setRemainingAir(int)
+  * void setRemoveWhenFarAway(boolean)
+  * void setRiptiding(boolean)
+  * void setShieldBlockingDelay(int)
+  * void setSwimming(boolean)
+  * void setWaypointColor(Color)
+  * void setWaypointStyle(Key)
+  * void startUsingItem(EquipmentSlot)
+  * void swingHand(EquipmentSlot, SwingAnimation)
+  * void swingHand(EquipmentSlot)
+  * void swingMainHand()
+  * void swingOffHand()
+
+Llama (org.bukkit.entity.Llama) extends ChestedHorse, RangedEntity:
+  ancestors: ChestedHorse, RangedEntity, AbstractHorse, Mob, Vehicle, InventoryHolder, Tameable, LivingEntity, Lootable, Leashable, Entity, Animals, Attributable, Damageable, ProjectileSource, Frictional, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature
+  * Llama getCaravanHead()
+  * Llama getCaravanTail()
+  * Color getColor()
+  * LlamaInventory getInventory()
+  * int getStrength()
+  * boolean hasCaravanTail()
+  * boolean inCaravan()
+  * void joinCaravan(Llama)
+  * void leaveCaravan()
+  * void setColor(Color)
+  * void setStrength(int)
+
+LlamaSpit (org.bukkit.entity.LlamaSpit) extends Projectile:
+  ancestors: Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+MagmaCube (org.bukkit.entity.MagmaCube) extends AbstractCubeMob, Enemy:
+  ancestors: AbstractCubeMob, Enemy, Creature, LivingEntity, Mob, Attributable, Damageable, ProjectileSource, Frictional, Lootable, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void setSize(int)
+
+MangroveBoat (org.bukkit.entity.boat.MangroveBoat) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+MangroveChestBoat (org.bukkit.entity.boat.MangroveChestBoat) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Mannequin (org.bukkit.entity.Mannequin) extends LivingEntity:
+  ancestors: LivingEntity, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Component defaultDescription()
+  * ResolvableProfile defaultProfile()
+  * Component getDescription()
+  * EntityEquipment getEquipment()
+  * MainHand getMainHand()
+  * ResolvableProfile getProfile()
+  * Mutable getSkinParts()
+  * boolean isImmovable()
+  * void setDescription(Component)
+  * void setImmovable(boolean)
+  * void setMainHand(MainHand)
+  * void setProfile(ResolvableProfile)
+  * void setSkinParts(SkinParts)
+  * Set validPoses()
+
+Marker (org.bukkit.entity.Marker) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Minecart (org.bukkit.entity.Minecart) extends Frictional, Vehicle:
+  ancestors: Vehicle, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * double getDamage()
+  * Vector getDerailedVelocityMod()
+  * MaterialData getDisplayBlock()
+  * BlockData getDisplayBlockData()
+  * int getDisplayBlockOffset()
+  * Vector getFlyingVelocityMod()
+  * double getMaxSpeed()
+  * Material getMinecartMaterial()
+  * boolean isSlowWhenEmpty()
+  * void setDamage(double)
+  * void setDerailedVelocityMod(Vector)
+  * void setDisplayBlock(MaterialData)
+  * void setDisplayBlockData(BlockData)
+  * void setDisplayBlockOffset(int)
+  * void setFlyingVelocityMod(Vector)
+  * void setMaxSpeed(double)
+  * void setSlowWhenEmpty(boolean)
+
+Mob (org.bukkit.entity.Mob) extends Leashable, LivingEntity, Lootable:
+  ancestors: LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Sound getAmbientSound()
+  * TriState getDespawnInPeacefulOverride()
+  * EntityEquipment getEquipment()
+  * int getHeadRotationSpeed()
+  * int getMaxHeadPitch()
+  * Pathfinder getPathfinder()
+  * int getPossibleExperienceReward()
+  * LivingEntity getTarget()
+  * boolean isAggressive()
+  * boolean isAware()
+  * boolean isInDaylight()
+  * boolean isLeftHanded()
+  * boolean isPersistenceRequired()
+  * void lookAt(Entity, float, float)
+  * void lookAt(Entity)
+  * void lookAt(Location, float, float)
+  * void lookAt(Location)
+  * void lookAt(double, double, double, float, float)
+  * void lookAt(double, double, double)
+  * void setAggressive(boolean)
+  * void setAware(boolean)
+  * void setDespawnInPeacefulOverride(TriState)
+  * void setLeftHanded(boolean)
+  * void setLootTable(LootTable, long)
+  * void setPersistenceRequired(boolean)
+  * void setTarget(LivingEntity)
+  * boolean shouldDespawnInPeaceful()
+
+Monster (org.bukkit.entity.Monster) extends Creature, Enemy:
+  ancestors: Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Mule (org.bukkit.entity.Mule) extends ChestedHorse:
+  ancestors: ChestedHorse, AbstractHorse, Vehicle, InventoryHolder, Tameable, Entity, Animals, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  (no declared methods)
+
+MushroomCow (org.bukkit.entity.MushroomCow) extends AbstractCow, Shearable:
+  ancestors: AbstractCow, Shearable, Animals, Entity, Breedable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Ageable, Audience, Permissible, PersistentDataViewHolder, Creature, Pointered, ServerOperator, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * boolean addEffectToNextStew(PotionEffect, boolean)
+  * boolean addEffectToNextStew(SuspiciousEffectEntry, boolean)
+  * void clearEffectsForNextStew()
+  * List getEffectsForNextStew()
+  * int getStewEffectDuration()
+  * PotionEffectType getStewEffectType()
+  * List getStewEffects()
+  * Variant getVariant()
+  * boolean hasEffectForNextStew(PotionEffectType)
+  * boolean hasEffectsForNextStew()
+  * boolean removeEffectFromNextStew(PotionEffectType)
+  * void setStewEffect(PotionEffectType)
+  * void setStewEffectDuration(int)
+  * void setStewEffects(List)
+  * void setVariant(Variant)
+
+NPC (org.bukkit.entity.NPC) extends Creature:
+  ancestors: Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Nautilus (org.bukkit.entity.Nautilus) extends AbstractNautilus:
+  ancestors: AbstractNautilus, Tameable, InventoryHolder, Vehicle, Animals, Entity, Breedable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Ageable, Audience, Permissible, PersistentDataViewHolder, Creature, Pointered, ServerOperator, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  (no declared methods)
+
+OakBoat (org.bukkit.entity.boat.OakBoat) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+OakChestBoat (org.bukkit.entity.boat.OakChestBoat) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Ocelot (org.bukkit.entity.Ocelot) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Type getCatType()
+  * boolean isTrusting()
+  * void setCatType(Type)
+  * void setTrusting(boolean)
+
+OminousItemSpawner (org.bukkit.entity.OminousItemSpawner) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * ItemStack getItem()
+  * long getSpawnItemAfterTicks()
+  * void setItem(ItemStack)
+  * void setSpawnItemAfterTicks(long)
+
+Painting (org.bukkit.entity.Painting) extends Hanging:
+  ancestors: Hanging, Entity, Attachable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Directional, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Art getArt()
+  * boolean setArt(Art)
+  * boolean setArt(Art, boolean)
+
+PaleOakBoat (org.bukkit.entity.boat.PaleOakBoat) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+PaleOakChestBoat (org.bukkit.entity.boat.PaleOakChestBoat) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Panda (org.bukkit.entity.Panda) extends Animals, Sittable:
+  ancestors: Animals, Sittable, Breedable, Entity, Ageable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Creature, Audience, Permissible, PersistentDataViewHolder, Mob, Pointered, ServerOperator, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * Gene getCombinedGene()
+  * int getEatingTicks()
+  * Gene getHiddenGene()
+  * Gene getMainGene()
+  * int getSneezeTicks()
+  * int getUnhappyTicks()
+  * boolean isEating()
+  * boolean isOnBack()
+  * boolean isRolling()
+  * boolean isScared()
+  * boolean isSneezing()
+  * void setEating(boolean)
+  * void setEatingTicks(int)
+  * void setHiddenGene(Gene)
+  * void setIsOnBack(boolean)
+  * void setIsSitting(boolean)
+  * void setMainGene(Gene)
+  * void setOnBack(boolean)
+  * void setRolling(boolean)
+  * void setSneezeTicks(int)
+  * void setSneezing(boolean)
+  * void setUnhappyTicks(int)
+
+Parched (org.bukkit.entity.Parched) extends AbstractSkeleton:
+  ancestors: AbstractSkeleton, Monster, RangedEntity, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Parrot (org.bukkit.entity.Parrot) extends Sittable, Tameable:
+  ancestors: Tameable, Sittable, Animals, Entity, Breedable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Ageable, Audience, Permissible, PersistentDataViewHolder, Creature, Pointered, ServerOperator, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * Variant getVariant()
+  * boolean isDancing()
+  * void setVariant(Variant)
+
+Phantom (org.bukkit.entity.Phantom) extends Enemy, Flying:
+  ancestors: Flying, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Location getAnchorLocation()
+  * int getSize()
+  * UUID getSpawningEntity()
+  * void setAnchorLocation(Location)
+  * void setShouldBurnInDay(boolean)
+  * void setSize(int)
+  * boolean shouldBurnInDay()
+
+Pig (org.bukkit.entity.Pig) extends Steerable, Vehicle:
+  ancestors: Steerable, Vehicle, Animals, Entity, Breedable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Ageable, Audience, Permissible, PersistentDataViewHolder, Creature, Pointered, ServerOperator, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * SoundVariant getSoundVariant()
+  * Variant getVariant()
+  * void setSoundVariant(SoundVariant)
+  * void setVariant(Variant)
+
+PigZombie (org.bukkit.entity.PigZombie) extends Zombie:
+  ancestors: Zombie, Monster, Ageable, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getAnger()
+  * int getConversionTime()
+  * boolean isAngry()
+  * boolean isConverting()
+  * void setAnger(int)
+  * void setAngry(boolean)
+  * void setConversionTime(int)
+
+Piglin (org.bukkit.entity.Piglin) extends InventoryHolder, PiglinAbstract, RangedEntity:
+  ancestors: PiglinAbstract, InventoryHolder, RangedEntity, Monster, Ageable, Mob, Creature, Enemy, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean addBarterMaterial(Material)
+  * boolean addMaterialOfInterest(Material)
+  * Set getBarterList()
+  * Set getInterestList()
+  * boolean isAbleToHunt()
+  * boolean isChargingCrossbow()
+  * boolean isDancing()
+  * boolean removeBarterMaterial(Material)
+  * boolean removeMaterialOfInterest(Material)
+  * void setChargingCrossbow(boolean)
+  * void setDancing(boolean)
+  * void setDancing(long)
+  * void setIsAbleToHunt(boolean)
+
+PiglinAbstract (org.bukkit.entity.PiglinAbstract) extends Ageable, Monster:
+  ancestors: Monster, Ageable, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getConversionTime()
+  * boolean isBaby()
+  * boolean isConverting()
+  * boolean isImmuneToZombification()
+  * void setBaby(boolean)
+  * void setConversionTime(int)
+  * void setImmuneToZombification(boolean)
+
+PiglinBrute (org.bukkit.entity.PiglinBrute) extends PiglinAbstract:
+  ancestors: PiglinAbstract, Monster, Ageable, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Pillager (org.bukkit.entity.Pillager) extends Illager, InventoryHolder, RangedEntity:
+  ancestors: Illager, InventoryHolder, RangedEntity, Raider, Mob, Monster, LivingEntity, Lootable, Leashable, Creature, Enemy, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Player (org.bukkit.entity.Player) extends BossBarViewer, Conversable, HumanEntity, Identified, NetworkClient, ObjectContentsLike, OfflinePlayer, PluginMessageRecipient:
+  ancestors: HumanEntity, Conversable, OfflinePlayer, PluginMessageRecipient, Identified, BossBarViewer, NetworkClient, ObjectContentsLike, LivingEntity, AnimalTamer, InventoryHolder, ServerOperator, ConfigurationSerializable, PersistentDataViewHolder, SkinSource, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, Pointered
+  * Iterable activeBossBars()
+  * void addAdditionalChatCompletions(Collection)
+  * void addCustomChatCompletions(Collection)
+  * void addResourcePack(UUID, String, byte[], String, boolean)
+  * int applyMending(int)
+  * void applySkinToPlayerHeadContents(Builder)
+  * HoverEvent asHoverEvent(UnaryOperator)
+  * ObjectContents asObjectContents()
+  * BanEntry ban(String, Duration, String, boolean)
+  * BanEntry ban(String, Instant, String, boolean)
+  * BanEntry ban(String, Date, String, boolean)
+  * BanEntry banIp(String, Duration, String, boolean)
+  * BanEntry banIp(String, Instant, String, boolean)
+  * BanEntry banIp(String, Date, String, boolean)
+  * BanEntry banPlayerFull(String, Date)
+  * BanEntry banPlayerFull(String)
+  * BanEntry banPlayerFull(String, String)
+  * BanEntry banPlayerFull(String, Date, String)
+  * BanEntry banPlayerIP(String, boolean)
+  * BanEntry banPlayerIP(String, String, boolean)
+  * BanEntry banPlayerIP(String, Date, String)
+  * BanEntry banPlayerIP(String, Date)
+  * BanEntry banPlayerIP(String)
+  * BanEntry banPlayerIP(String, String)
+  * BanEntry banPlayerIP(String, Date, String, boolean)
+  * BanEntry banPlayerIP(String, Date, boolean)
+  * Firework boostElytra(ItemStack)
+  * boolean breakBlock(Block)
+  * int calculateTotalExperiencePoints()
+  * boolean canSee(Entity)
+  * boolean canSee(Player)
+  * void chat(String)
+  * void displayName(Component)
+  * Component displayName()
+  * InetSocketAddress getAddress()
+  * AdvancementProgress getAdvancementProgress(Advancement)
+  * boolean getAffectsSpawning()
+  * boolean getAllowFlight()
+  * String getClientBrandName()
+  * Object getClientOption(ClientOption)
+  * int getClientViewDistance()
+  * Location getCompassTarget()
+  * PlayerGameConnection getConnection()
+  * float getCooldownPeriod()
+  * float getCooledAttackStrength(float)
+  * Input getCurrentInput()
+  * int getDeathScreenScore()
+  * String getDisplayName()
+  * Collection getEnderPearls()
+  * float getExp()
+  * int getExpCooldown()
+  * int getExperiencePointsNeededForNextLevel()
+  * float getFlySpeed()
+  * InetSocketAddress getHAProxyAddress()
+  * double getHealthScale()
+  * Duration getIdleDuration()
+  * int getLevel()
+  * String getLocale()
+  * String getName()
+  * int getNoTickViewDistance()
+  * int getPing()
+  * String getPlayerListFooter()
+  * String getPlayerListHeader()
+  * String getPlayerListName()
+  * int getPlayerListOrder()
+  * PlayerProfile getPlayerProfile()
+  * long getPlayerTime()
+  * long getPlayerTimeOffset()
+  * WeatherType getPlayerWeather()
+  * GameMode getPreviousGameMode()
+  * String getResourcePackHash()
+  * Status getResourcePackStatus()
+  * Location getRespawnLocation()
+  * Scoreboard getScoreboard()
+  * int getSendViewDistance()
+  * Set getSentChunkKeys()
+  * Set getSentChunks()
+  * int getSimulationDistance()
+  * SocketAddress getSocketAddress()
+  * Entity getSpectatorTarget()
+  * int getTotalExperience()
+  * int getViewDistance()
+  * float getWalkSpeed()
+  * int getWardenTimeSinceLastWarning()
+  * int getWardenWarningCooldown()
+  * int getWardenWarningLevel()
+  * WorldBorder getWorldBorder()
+  * PlayerGiveResult give(Collection, boolean)
+  * PlayerGiveResult give(Collection)
+  * PlayerGiveResult give(ItemStack[])
+  * void giveExp(int)
+  * void giveExp(int, boolean)
+  * void giveExpLevels(int)
+  * TriState hasFlyingFallDamage()
+  * boolean hasResourcePack()
+  * boolean hasSeenWinScreen()
+  * void hideEntity(Plugin, Entity)
+  * void hidePlayer(Player)
+  * void hidePlayer(Plugin, Player)
+  * void hideTitle()
+  * Identity identity()
+  * void increaseWardenWarningLevel()
+  * boolean isAllowingServerListings()
+  * boolean isChunkSent(long)
+  * boolean isChunkSent(Chunk)
+  * boolean isFlying()
+  * boolean isHealthScaled()
+  * boolean isListed(Player)
+  * boolean isOnGround()
+  * boolean isPlayerTimeRelative()
+  * boolean isSleepingIgnored()
+  * boolean isSneaking()
+  * boolean isSprinting()
+  * boolean isTransferred()
+  * void kick()
+  * void kick(Component, Cause)
+  * void kick(Component)
+  * void kickPlayer(String)
+  * boolean listPlayer(Player)
+  * void loadData()
+  * Locale locale()
+  * void lookAt(Entity, LookAnchor, LookAnchor)
+  * void openBook(ItemStack)
+  * void openSign(Sign, Side)
+  * void openSign(Sign)
+  * void openVirtualSign(Position, Side)
+  * boolean performCommand(String)
+  * void playEffect(Location, Effect, Object)
+  * void playEffect(Location, Effect, int)
+  * void playNote(Location, byte, byte)
+  * void playNote(Location, Instrument, Note)
+  * void playSound(Location, Sound, float, float)
+  * void playSound(Location, String, float, float)
+  * void playSound(Location, String, SoundCategory, float, float, long)
+  * void playSound(Entity, Sound, SoundCategory, float, float)
+  * void playSound(Entity, Sound, SoundCategory, float, float, long)
+  * void playSound(Entity, String, SoundCategory, float, float, long)
+  * void playSound(Entity, String, float, float)
+  * void playSound(Sound, Position)
+  * void playSound(Entity, Sound, float, float)
+  * void playSound(Location, Sound, SoundCategory, float, float)
+  * void playSound(Location, String, SoundCategory, float, float)
+  * void playSound(Location, Sound, SoundCategory, float, float, long)
+  * void playSound(Entity, String, SoundCategory, float, float)
+  * Component playerListFooter()
+  * Component playerListHeader()
+  * Component playerListName()
+  * void playerListName(Component)
+  * PlayerPostEffects postEffects()
+  * void removeAdditionalChatCompletions(Collection)
+  * void removeCustomChatCompletions(Collection)
+  * void removeResourcePack(UUID)
+  * void removeResourcePacks()
+  * void resetCooldown()
+  * void resetFlyingTicks()
+  * void resetIdleDuration()
+  * void resetPlayerTime()
+  * void resetPlayerWeather()
+  * void resetTitle()
+  * CompletableFuture retrieveCookie(NamespacedKey)
+  * void saveData()
+  * void sendActionBar(String)
+  * void sendActionBar(char, String)
+  * void sendActionBar(BaseComponent[])
+  * void sendBlockChange(Location, BlockData)
+  * void sendBlockChange(Location, Material, byte)
+  * void sendBlockChanges(Collection)
+  * void sendBlockChanges(Collection, boolean)
+  * void sendBlockDamage(Location, float)
+  * void sendBlockDamage(Location, float, int)
+  * void sendBlockDamage(Location, float, Entity)
+  * void sendBlockUpdate(Location, TileState)
+  * void sendEntityEffect(EntityEffect, Entity)
+  * void sendEquipmentChange(LivingEntity, Map)
+  * void sendEquipmentChange(LivingEntity, EquipmentSlot, ItemStack)
+  * void sendExperienceChange(float)
+  * void sendExperienceChange(float, int)
+  * void sendHealthUpdate()
+  * void sendHealthUpdate(double, int, float)
+  * void sendHurtAnimation(float)
+  * void sendLinks(ServerLinks)
+  * void sendMap(MapView)
+  * void sendMessage(BaseComponent)
+  * void sendMessage(ChatMessageType, BaseComponent[])
+  * void sendMessage(BaseComponent[])
+  * void sendMultiBlockChange(Map)
+  * void sendMultiBlockChange(Map, boolean)
+  * void sendOpLevel(byte)
+  * void sendPotionEffectChange(LivingEntity, PotionEffect)
+  * void sendPotionEffectChangeRemove(LivingEntity, PotionEffectType)
+  * void sendRawMessage(String)
+  * void sendSignChange(Location, List)
+  * void sendSignChange(Location, List, DyeColor)
+  * void sendSignChange(Location, String[], DyeColor)
+  * void sendSignChange(Location, String[])
+  * void sendSignChange(Location, List, DyeColor, boolean)
+  * void sendSignChange(Location, String[], DyeColor, boolean)
+  * void sendSignChange(Location, List, boolean)
+  * void sendTitle(String, String)
+  * void sendTitle(String, String, int, int, int)
+  * void sendTitle(Title)
+  * void setAffectsSpawning(boolean)
+  * void setAllowFlight(boolean)
+  * void setBedSpawnLocation(Location)
+  * void setBedSpawnLocation(Location, boolean)
+  * void setCompassTarget(Location)
+  * void setCustomChatCompletions(Collection)
+  * void setDeathScreenScore(int)
+  * void setDisplayName(String)
+  * void setExp(float)
+  * void setExpCooldown(int)
+  * void setExperienceLevelAndProgress(int)
+  * void setFlySpeed(float)
+  * void setFlying(boolean)
+  * void setFlyingFallDamage(TriState)
+  * void setHasSeenWinScreen(boolean)
+  * void setHealthScale(double)
+  * void setHealthScaled(boolean)
+  * void setLevel(int)
+  * void setNoTickViewDistance(int)
+  * void setPlayerListFooter(String)
+  * void setPlayerListHeader(String)
+  * void setPlayerListHeaderFooter(BaseComponent, BaseComponent)
+  * void setPlayerListHeaderFooter(BaseComponent[], BaseComponent[])
+  * void setPlayerListHeaderFooter(String, String)
+  * void setPlayerListName(String)
+  * void setPlayerListOrder(int)
+  * void setPlayerProfile(PlayerProfile)
+  * void setPlayerTime(long, boolean)
+  * void setPlayerWeather(WeatherType)
+  * void setResourcePack(UUID, String, byte[], Component, boolean)
+  * void setResourcePack(UUID, String, byte[], String, boolean)
+  * void setResourcePack(String, byte[], Component, boolean)
+  * void setResourcePack(String, byte[], String, boolean)
+  * void setResourcePack(UUID, String, String, Component, boolean)
+  * void setResourcePack(String, String, boolean, Component)
+  * void setResourcePack(String, String, boolean)
+  * void setResourcePack(String, String)
+  * void setResourcePack(String)
+  * void setResourcePack(String, byte[])
+  * void setResourcePack(String, byte[], String)
+  * void setResourcePack(String, byte[], Component)
+  * void setResourcePack(String, byte[], boolean)
+  * void setRespawnLocation(Location)
+  * void setRespawnLocation(Location, boolean)
+  * void setRotation(Angle, Angle)
+  * void setRotation(float, float)
+  * void setScoreboard(Scoreboard)
+  * void setSendViewDistance(int)
+  * void setSimulationDistance(int)
+  * void setSleepingIgnored(boolean)
+  * void setSneaking(boolean)
+  * void setSpectatorTarget(Entity)
+  * void setSprinting(boolean)
+  * void setSubtitle(BaseComponent[])
+  * void setSubtitle(BaseComponent)
+  * void setTexturePack(String)
+  * void setTitleTimes(int, int, int)
+  * void setTotalExperience(int)
+  * void setViewDistance(int)
+  * void setWalkSpeed(float)
+  * void setWardenTimeSinceLastWarning(int)
+  * void setWardenWarningCooldown(int)
+  * void setWardenWarningLevel(int)
+  * void setWorldBorder(WorldBorder)
+  * void showDemoScreen()
+  * void showElderGuardian()
+  * void showElderGuardian(boolean)
+  * void showEntity(Plugin, Entity)
+  * void showPlayer(Plugin, Player)
+  * void showPlayer(Player)
+  * void showTitle(BaseComponent[])
+  * void showTitle(BaseComponent)
+  * void showTitle(BaseComponent, BaseComponent, int, int, int)
+  * void showTitle(BaseComponent[], BaseComponent[], int, int, int)
+  * void showWinScreen()
+  * void spawnParticle(Particle, double, double, double, int, double, double, double, double, Object)
+  * void spawnParticle(Particle, Location, int, double, double, double, double, Object, boolean)
+  * void spawnParticle(Particle, Location, int, double, double, double, double, Object)
+  * void spawnParticle(Particle, double, double, double, int, double, double, double, double, Object, boolean)
+  * void spawnParticle(Particle, double, double, double, int, double, double, double, double, double, double, Object, boolean, RandomizationType)
+  * void spawnParticle(Particle, Location, int, double, double, double)
+  * void spawnParticle(Particle, Location, int, Object)
+  * void spawnParticle(Particle, Location, int)
+  * void spawnParticle(Particle, double, double, double, int, Object)
+  * void spawnParticle(Particle, double, double, double, int)
+  * void spawnParticle(Particle, double, double, double, int, double, double, double, double)
+  * void spawnParticle(Particle, Location, int, double, double, double, double)
+  * void spawnParticle(Particle, double, double, double, int, double, double, double, Object)
+  * void spawnParticle(Particle, double, double, double, int, double, double, double)
+  * void spawnParticle(Particle, Location, int, double, double, double, Object)
+  * Spigot spigot()
+  * void stopAllSounds()
+  * void stopSound(String, SoundCategory)
+  * void stopSound(SoundCategory)
+  * void stopSound(Sound)
+  * void stopSound(Sound, SoundCategory)
+  * void stopSound(String)
+  * void storeCookie(NamespacedKey, byte[])
+  * void transfer(String, int)
+  * boolean unlistPlayer(Player)
+  * void unsetFixedPose()
+  * void updateCommands()
+  * void updateInventory()
+  * void updateTitle(Title)
+
+PolarBear (org.bukkit.entity.PolarBear) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean isStanding()
+  * void setStanding(boolean)
+
+PoplarBoat (org.bukkit.entity.boat.PoplarBoat) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+PoplarChestBoat (org.bukkit.entity.boat.PoplarChestBoat) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+PoweredMinecart (org.bukkit.entity.minecart.PoweredMinecart) extends Minecart:
+  ancestors: Minecart, Vehicle, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getFuel()
+  * double getPushX()
+  * double getPushZ()
+  * void setFuel(int)
+  * void setPushX(double)
+  * void setPushZ(double)
+
+Projectile (org.bukkit.entity.Projectile) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canHitEntity(Entity)
+  * boolean doesBounce()
+  * UUID getOwnerUniqueId()
+  * ProjectileSource getShooter()
+  * boolean hasBeenShot()
+  * boolean hasLeftShooter()
+  * void hitEntity(Entity)
+  * void hitEntity(Entity, Vector)
+  * void setBounce(boolean)
+  * void setHasBeenShot(boolean)
+  * void setHasLeftShooter(boolean)
+  * void setShooter(ProjectileSource)
+
+PufferFish (org.bukkit.entity.PufferFish) extends Fish:
+  ancestors: Fish, WaterMob, Bucketable, Creature, Entity, Mob, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, LivingEntity, Lootable, Leashable, Audience, Permissible, PersistentDataViewHolder, Attributable, Damageable, ProjectileSource, Frictional, Pointered, ServerOperator
+  * int getPuffState()
+  * void setPuffState(int)
+
+Rabbit (org.bukkit.entity.Rabbit) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getMoreCarrotTicks()
+  * Type getRabbitType()
+  * void setMoreCarrotTicks(int)
+  * void setRabbitType(Type)
+
+Raider (org.bukkit.entity.Raider) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Sound getCelebrationSound()
+  * Block getPatrolTarget()
+  * Raid getRaid()
+  * int getTicksOutsideRaid()
+  * int getWave()
+  * boolean isCanJoinRaid()
+  * boolean isCelebrating()
+  * boolean isPatrolLeader()
+  * void setCanJoinRaid(boolean)
+  * void setCelebrating(boolean)
+  * void setPatrolLeader(boolean)
+  * void setPatrolTarget(Block)
+  * void setRaid(Raid)
+  * void setTicksOutsideRaid(int)
+  * void setWave(int)
+
+RangedEntity (com.destroystokyo.paper.entity.RangedEntity) extends Mob:
+  ancestors: Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean isChargingAttack()
+  * void rangedAttack(LivingEntity, float)
+  * void setChargingAttack(boolean)
+
+Ravager (org.bukkit.entity.Ravager) extends Raider:
+  ancestors: Raider, Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getAttackTicks()
+  * int getRoarTicks()
+  * int getStunnedTicks()
+  * void setAttackTicks(int)
+  * void setRoarTicks(int)
+  * void setStunnedTicks(int)
+
+RideableMinecart (org.bukkit.entity.minecart.RideableMinecart) extends Minecart:
+  ancestors: Minecart, Vehicle, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Salmon (org.bukkit.entity.Salmon) extends SchoolableFish:
+  ancestors: SchoolableFish, Fish, WaterMob, Bucketable, Creature, Entity, Mob, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, LivingEntity, Lootable, Leashable, Audience, Permissible, PersistentDataViewHolder, Attributable, Damageable, ProjectileSource, Frictional, Pointered, ServerOperator
+  * Variant getVariant()
+  * void setVariant(Variant)
+
+SchoolableFish (io.papermc.paper.entity.SchoolableFish) extends Fish:
+  ancestors: Fish, WaterMob, Bucketable, Creature, Entity, Mob, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, LivingEntity, Lootable, Leashable, Audience, Permissible, PersistentDataViewHolder, Attributable, Damageable, ProjectileSource, Frictional, Pointered, ServerOperator
+  * int getMaxSchoolSize()
+  * SchoolableFish getSchoolLeader()
+  * int getSchoolSize()
+  * void startFollowing(SchoolableFish)
+  * void stopFollowing()
+
+Shearable (io.papermc.paper.entity.Shearable) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean readyToBeSheared()
+  * void shear()
+  * void shear(Source)
+
+Sheep (org.bukkit.entity.Sheep) extends Animals, Colorable, Shearable, Shearable:
+  ancestors: Animals, Colorable, Shearable, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean isSheared()
+  * void setSheared(boolean)
+
+Shulker (org.bukkit.entity.Shulker) extends Colorable, Enemy, Golem:
+  ancestors: Golem, Colorable, Enemy, Creature, LivingEntity, Mob, Attributable, Damageable, ProjectileSource, Frictional, Lootable, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * BlockFace getAttachedFace()
+  * float getPeek()
+  * void setAttachedFace(BlockFace)
+  * void setPeek(float)
+
+ShulkerBullet (org.bukkit.entity.ShulkerBullet) extends Projectile:
+  ancestors: Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * BlockFace getCurrentMovementDirection()
+  * int getFlightSteps()
+  * Entity getTarget()
+  * Vector getTargetDelta()
+  * void setCurrentMovementDirection(BlockFace)
+  * void setFlightSteps(int)
+  * void setTarget(Entity)
+  * void setTargetDelta(Vector)
+
+Silverfish (org.bukkit.entity.Silverfish) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Sittable (org.bukkit.entity.Sittable) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean isSitting()
+  * void setSitting(boolean)
+
+SizedFireball (org.bukkit.entity.SizedFireball) extends Fireball:
+  ancestors: Fireball, Projectile, Explosive, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * ItemStack getDisplayItem()
+  * void setDisplayItem(ItemStack)
+
+Skeleton (org.bukkit.entity.Skeleton) extends AbstractSkeleton:
+  ancestors: AbstractSkeleton, Monster, RangedEntity, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getConversionTime()
+  * int inPowderedSnowTime()
+  * boolean isConverting()
+  * void setConversionTime(int)
+
+SkeletonHorse (org.bukkit.entity.SkeletonHorse) extends AbstractHorse:
+  ancestors: AbstractHorse, Vehicle, InventoryHolder, Tameable, Entity, Animals, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * int getTrapTime()
+  * boolean isTrap()
+  * boolean isTrapped()
+  * void setTrap(boolean)
+  * void setTrapTime(int)
+  * void setTrapped(boolean)
+
+Slime (org.bukkit.entity.Slime) extends AbstractCubeMob, Enemy:
+  ancestors: AbstractCubeMob, Enemy, Creature, LivingEntity, Mob, Attributable, Damageable, ProjectileSource, Frictional, Lootable, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void setSize(int)
+
+SmallFireball (org.bukkit.entity.SmallFireball) extends SizedFireball:
+  ancestors: SizedFireball, Fireball, Projectile, Explosive, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Sniffer (org.bukkit.entity.Sniffer) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void addExploredLocation(Location)
+  * boolean canDig()
+  * Location findPossibleDigLocation()
+  * Collection getExploredLocations()
+  * State getState()
+  * void removeExploredLocation(Location)
+  * void setState(State)
+
+Snowball (org.bukkit.entity.Snowball) extends ThrowableProjectile:
+  ancestors: ThrowableProjectile, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Snowman (org.bukkit.entity.Snowman) extends Golem, RangedEntity, Shearable:
+  ancestors: Golem, RangedEntity, Shearable, Creature, Mob, Entity, LivingEntity, Lootable, Leashable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Attributable, Damageable, ProjectileSource, Frictional, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean isDerp()
+  * void setDerp(boolean)
+
+SpawnerMinecart (org.bukkit.entity.minecart.SpawnerMinecart) extends Minecart, Spawner:
+  ancestors: Minecart, Spawner, Vehicle, Frictional, BaseSpawner, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+SpectralArrow (org.bukkit.entity.SpectralArrow) extends AbstractArrow:
+  ancestors: AbstractArrow, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getGlowingTicks()
+  * void setGlowingTicks(int)
+
+Spellcaster (org.bukkit.entity.Spellcaster) extends Illager:
+  ancestors: Illager, Raider, Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Spell getSpell()
+  * void setSpell(Spell)
+
+Spider (org.bukkit.entity.Spider) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+SplashPotion (org.bukkit.entity.SplashPotion) extends ThrownPotion:
+  ancestors: ThrownPotion, ThrowableProjectile, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+SpruceBoat (org.bukkit.entity.boat.SpruceBoat) extends Boat:
+  ancestors: Boat, Vehicle, Leashable, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+SpruceChestBoat (org.bukkit.entity.boat.SpruceChestBoat) extends ChestBoat:
+  ancestors: ChestBoat, Boat, InventoryHolder, LootableEntityInventory, Vehicle, Leashable, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Squid (org.bukkit.entity.Squid) extends Ageable, WaterMob:
+  ancestors: Ageable, WaterMob, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Steerable (org.bukkit.entity.Steerable) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * int getBoostTicks()
+  * int getCurrentBoostTicks()
+  * Material getSteerMaterial()
+  * boolean hasSaddle()
+  * void setBoostTicks(int)
+  * void setCurrentBoostTicks(int)
+  * void setSaddle(boolean)
+
+StorageMinecart (org.bukkit.entity.minecart.StorageMinecart) extends InventoryHolder, LootableEntityInventory, Minecart:
+  ancestors: Minecart, InventoryHolder, LootableEntityInventory, Vehicle, Frictional, LootableInventory, Entity, Lootable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Stray (org.bukkit.entity.Stray) extends AbstractSkeleton:
+  ancestors: AbstractSkeleton, Monster, RangedEntity, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Strider (org.bukkit.entity.Strider) extends Steerable, Vehicle:
+  ancestors: Steerable, Vehicle, Animals, Entity, Breedable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Ageable, Audience, Permissible, PersistentDataViewHolder, Creature, Pointered, ServerOperator, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * boolean isShivering()
+  * void setShivering(boolean)
+
+SulfurCube (org.bukkit.entity.SulfurCube) extends AbstractCubeMob, Ageable, Bucketable, Shearable:
+  ancestors: AbstractCubeMob, Shearable, Bucketable, Ageable, Creature, Entity, Mob, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, LivingEntity, Lootable, Leashable, Audience, Permissible, PersistentDataViewHolder, Attributable, Damageable, ProjectileSource, Frictional, Pointered, ServerOperator
+  * boolean canExplode()
+  * ItemStack getEquipped()
+  * int getFuseTicks()
+  * boolean ignite(boolean)
+  * boolean ignite()
+  * void setEquipped(ItemStack)
+  * void setFuseTicks(int)
+  * boolean swallow(ItemStack)
+
+TNTPrimed (org.bukkit.entity.TNTPrimed) extends Explosive:
+  ancestors: Explosive, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * BlockData getBlockData()
+  * int getFuseTicks()
+  * Entity getSource()
+  * Location getSourceLoc()
+  * void setBlockData(BlockData)
+  * void setFuseTicks(int)
+  * void setSource(Entity)
+
+Tadpole (org.bukkit.entity.Tadpole) extends Fish:
+  ancestors: Fish, WaterMob, Bucketable, Creature, Entity, Mob, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, LivingEntity, Lootable, Leashable, Audience, Permissible, PersistentDataViewHolder, Attributable, Damageable, ProjectileSource, Frictional, Pointered, ServerOperator
+  * int getAge()
+  * boolean getAgeLock()
+  * void setAge(int)
+  * void setAgeLock(boolean)
+
+Tameable (org.bukkit.entity.Tameable) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * AnimalTamer getOwner()
+  * UUID getOwnerUniqueId()
+  * boolean isTamed()
+  * void setOwner(AnimalTamer)
+  * void setTamed(boolean)
+
+TextDisplay (org.bukkit.entity.TextDisplay) extends Display:
+  ancestors: Display, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * TextAlignment getAlignment()
+  * Color getBackgroundColor()
+  * int getLineWidth()
+  * String getText()
+  * byte getTextOpacity()
+  * boolean isDefaultBackground()
+  * boolean isSeeThrough()
+  * boolean isShadowed()
+  * void setAlignment(TextAlignment)
+  * void setBackgroundColor(Color)
+  * void setDefaultBackground(boolean)
+  * void setLineWidth(int)
+  * void setSeeThrough(boolean)
+  * void setShadowed(boolean)
+  * void setText(String)
+  * void setTextOpacity(byte)
+  * void text(Component)
+  * Component text()
+
+ThrowableProjectile (org.bukkit.entity.ThrowableProjectile) extends Projectile:
+  ancestors: Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * ItemStack getItem()
+  * void setItem(ItemStack)
+
+ThrownExpBottle (org.bukkit.entity.ThrownExpBottle) extends ThrowableProjectile:
+  ancestors: ThrowableProjectile, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+ThrownPotion (org.bukkit.entity.ThrownPotion) extends ThrowableProjectile:
+  ancestors: ThrowableProjectile, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Collection getEffects()
+  * ItemStack getItem()
+  * PotionMeta getPotionMeta()
+  * void setItem(ItemStack)
+  * void setPotionMeta(PotionMeta)
+  * void splash()
+
+TippedArrow (org.bukkit.entity.TippedArrow) extends Arrow:
+  ancestors: Arrow, AbstractArrow, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+TraderLlama (org.bukkit.entity.TraderLlama) extends Llama:
+  ancestors: Llama, ChestedHorse, RangedEntity, AbstractHorse, Mob, Vehicle, InventoryHolder, Tameable, LivingEntity, Lootable, Leashable, Entity, Animals, Attributable, Damageable, ProjectileSource, Frictional, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature
+  (no declared methods)
+
+Trident (org.bukkit.entity.Trident) extends AbstractArrow, ThrowableProjectile:
+  ancestors: AbstractArrow, ThrowableProjectile, Projectile, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * double getDamage()
+  * int getLoyaltyLevel()
+  * boolean hasDealtDamage()
+  * boolean hasGlint()
+  * void setDamage(double)
+  * void setGlint(boolean)
+  * void setHasDealtDamage(boolean)
+  * void setLoyaltyLevel(int)
+
+TropicalFish (org.bukkit.entity.TropicalFish) extends SchoolableFish:
+  ancestors: SchoolableFish, Fish, WaterMob, Bucketable, Creature, Entity, Mob, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, LivingEntity, Lootable, Leashable, Audience, Permissible, PersistentDataViewHolder, Attributable, Damageable, ProjectileSource, Frictional, Pointered, ServerOperator
+  * DyeColor getBodyColor()
+  * Pattern getPattern()
+  * DyeColor getPatternColor()
+  * void setBodyColor(DyeColor)
+  * void setPattern(Pattern)
+  * void setPatternColor(DyeColor)
+
+Turtle (org.bukkit.entity.Turtle) extends Animals:
+  ancestors: Animals, Breedable, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Location getHome()
+  * boolean hasEgg()
+  * boolean isDigging()
+  * boolean isGoingHome()
+  * boolean isLayingEgg()
+  * void setHasEgg(boolean)
+  * void setHome(Location)
+
+Vehicle (org.bukkit.entity.Vehicle) extends Entity:
+  ancestors: Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Vector getVelocity()
+  * void setVelocity(Vector)
+
+Vex (org.bukkit.entity.Vex) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * Location getBound()
+  * int getLifeTicks()
+  * int getLimitedLifetimeTicks()
+  * LivingEntity getOwner()
+  * Mob getSummoner()
+  * boolean hasLimitedLife()
+  * boolean hasLimitedLifetime()
+  * boolean isCharging()
+  * void setBound(Location)
+  * void setCharging(boolean)
+  * void setLifeTicks(int)
+  * void setLimitedLifetime(boolean)
+  * void setLimitedLifetimeTicks(int)
+  * void setOwner(LivingEntity)
+  * void setSummoner(Mob)
+
+Villager (org.bukkit.entity.Villager) extends AbstractVillager:
+  ancestors: AbstractVillager, Breedable, NPC, InventoryHolder, Merchant, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean addTrades(int)
+  * void clearReputations()
+  * Profession getProfession()
+  * Reputation getReputation(UUID)
+  * Map getReputations()
+  * int getRestocksToday()
+  * int getVillagerExperience()
+  * int getVillagerLevel()
+  * Type getVillagerType()
+  * boolean increaseLevel(int)
+  * void restock()
+  * void setProfession(Profession)
+  * void setReputation(UUID, Reputation)
+  * void setReputations(Map)
+  * void setRestocksToday(int)
+  * void setVillagerExperience(int)
+  * void setVillagerLevel(int)
+  * void setVillagerType(Type)
+  * void shakeHead()
+  * boolean sleep(Location)
+  * void updateDemand()
+  * void wakeup()
+  * ZombieVillager zombify()
+
+Vindicator (org.bukkit.entity.Vindicator) extends Illager:
+  ancestors: Illager, Raider, Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean isJohnny()
+  * void setJohnny(boolean)
+
+WanderingTrader (org.bukkit.entity.WanderingTrader) extends AbstractVillager:
+  ancestors: AbstractVillager, Breedable, NPC, InventoryHolder, Merchant, Ageable, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canDrinkMilk()
+  * boolean canDrinkPotion()
+  * int getDespawnDelay()
+  * Location getWanderingTowards()
+  * void setCanDrinkMilk(boolean)
+  * void setCanDrinkPotion(boolean)
+  * void setDespawnDelay(int)
+  * void setWanderingTowards(Location)
+
+Warden (org.bukkit.entity.Warden) extends Monster:
+  ancestors: Monster, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * void clearAnger(Entity)
+  * int getAnger(Entity)
+  * int getAnger()
+  * AngerLevel getAngerLevel()
+  * LivingEntity getEntityAngryAt()
+  * int getHighestAnger()
+  * void increaseAnger(Entity, int)
+  * void setAnger(Entity, int)
+  * void setDisturbanceLocation(Location)
+
+WaterMob (org.bukkit.entity.WaterMob) extends Creature:
+  ancestors: Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+WindCharge (org.bukkit.entity.WindCharge) extends AbstractWindCharge:
+  ancestors: AbstractWindCharge, Fireball, Projectile, Explosive, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+Witch (org.bukkit.entity.Witch) extends Raider, RangedEntity:
+  ancestors: Raider, RangedEntity, Monster, Mob, Creature, Enemy, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * ItemStack getDrinkingPotion()
+  * int getPotionUseTimeLeft()
+  * boolean isDrinkingPotion()
+  * void setDrinkingPotion(ItemStack)
+  * void setPotionUseTimeLeft(int)
+
+Wither (org.bukkit.entity.Wither) extends Boss, Monster, RangedEntity:
+  ancestors: Monster, Boss, RangedEntity, Creature, Enemy, Entity, Mob, LivingEntity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canTravelThroughPortals()
+  * void enterInvulnerabilityPhase()
+  * int getInvulnerabilityTicks()
+  * int getInvulnerableTicks()
+  * LivingEntity getTarget(Head)
+  * boolean isCharged()
+  * void setCanTravelThroughPortals(boolean)
+  * void setInvulnerabilityTicks(int)
+  * void setInvulnerableTicks(int)
+  * void setTarget(LivingEntity)
+  * void setTarget(Head, LivingEntity)
+
+WitherSkeleton (org.bukkit.entity.WitherSkeleton) extends AbstractSkeleton:
+  ancestors: AbstractSkeleton, Monster, RangedEntity, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  (no declared methods)
+
+WitherSkull (org.bukkit.entity.WitherSkull) extends Fireball:
+  ancestors: Fireball, Projectile, Explosive, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean isCharged()
+  * void setCharged(boolean)
+
+Wolf (org.bukkit.entity.Wolf) extends CollarColorable, Sittable, Tameable:
+  ancestors: Tameable, Sittable, CollarColorable, Animals, Entity, LivingEntity, Breedable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Attributable, Damageable, ProjectileSource, Frictional, Ageable, Audience, Permissible, PersistentDataViewHolder, Creature, Pointered, ServerOperator, Mob, Lootable, Leashable
+  * DyeColor getCollarColor()
+  * SoundVariant getSoundVariant()
+  * float getTailAngle()
+  * Variant getVariant()
+  * boolean isAngry()
+  * boolean isInterested()
+  * boolean isWet()
+  * void setAngry(boolean)
+  * void setCollarColor(DyeColor)
+  * void setInterested(boolean)
+  * void setSoundVariant(SoundVariant)
+  * void setVariant(Variant)
+
+Zoglin (org.bukkit.entity.Zoglin) extends Ageable, Monster:
+  ancestors: Monster, Ageable, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean isBaby()
+  * void setBaby(boolean)
+
+Zombie (org.bukkit.entity.Zombie) extends Ageable, Monster:
+  ancestors: Monster, Ageable, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * boolean canBreakDoors()
+  * int getConversionTime()
+  * Profession getVillagerProfession()
+  * boolean isArmsRaised()
+  * boolean isBaby()
+  * boolean isConverting()
+  * boolean isDrowning()
+  * boolean isVillager()
+  * void setArmsRaised(boolean)
+  * void setBaby(boolean)
+  * void setCanBreakDoors(boolean)
+  * void setConversionTime(int)
+  * void setShouldBurnInDay(boolean)
+  * void setVillager(boolean)
+  * void setVillagerProfession(Profession)
+  * boolean shouldBurnInDay()
+  * void startDrowning(int)
+  * void stopDrowning()
+  * boolean supportsBreakingDoors()
+
+ZombieHorse (org.bukkit.entity.ZombieHorse) extends AbstractHorse:
+  ancestors: AbstractHorse, Vehicle, InventoryHolder, Tameable, Entity, Animals, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Breedable, Audience, Permissible, PersistentDataViewHolder, Ageable, Pointered, ServerOperator, Creature, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  (no declared methods)
+
+ZombieNautilus (org.bukkit.entity.ZombieNautilus) extends AbstractNautilus:
+  ancestors: AbstractNautilus, Tameable, InventoryHolder, Vehicle, Animals, Entity, Breedable, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Ageable, Audience, Permissible, PersistentDataViewHolder, Creature, Pointered, ServerOperator, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional
+  * Variant getVariant()
+  * void setVariant(Variant)
+
+ZombieVillager (org.bukkit.entity.ZombieVillager) extends Zombie:
+  ancestors: Zombie, Monster, Ageable, Creature, Enemy, Mob, LivingEntity, Lootable, Leashable, Attributable, Damageable, ProjectileSource, Frictional, Entity, Metadatable, CommandSender, Nameable, PersistentDataHolder, HoverEventSource, Emitter, Provider, DataComponentView, Audience, Permissible, PersistentDataViewHolder, Pointered, ServerOperator
+  * OfflinePlayer getConversionPlayer()
+  * int getConversionTime()
+  * Profession getVillagerProfession()
+  * Type getVillagerType()
+  * boolean isConverting()
+  * void setConversionPlayer(OfflinePlayer)
+  * void setConversionTime(int, boolean)
+  * void setConversionTime(int)
+  * void setVillagerProfession(Profession)
+  * void setVillagerType(Type)
+

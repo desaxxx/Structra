@@ -1,6 +1,8 @@
 package com.desoi.structra.command;
 
 import com.desoi.structra.Structra;
+import com.desoi.structra.model.Position;
+import com.desoi.structra.service.Cache;
 import org.bukkit.command.PluginCommand;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -122,5 +124,108 @@ class MainCommandTest {
     void tabCompleteDelegatesToSubCommand() {
         player.setOp(true);
         assertEquals(List.of("<x>"), tabComplete("pos1", ""));
+    }
+
+    @Test
+    void flagsDoNotCountAsRequiredArguments() {
+        player.setOp(true);
+        player.performCommand("structra delete --skipHistory");
+        player.assertSaid("Usage: /structra delete <fileName>");
+    }
+
+    @Test
+    void valuedFlagWithoutValueIsReported() {
+        player.setOp(true);
+        player.performCommand("structra paste house --rotate");
+        player.assertSaid("Missing value for --rotate");
+    }
+
+    @Test
+    void aliasWithoutValueIsReportedWithCanonicalName() {
+        player.setOp(true);
+        player.performCommand("structra paste house -r --skipHistory");
+        player.assertSaid("Missing value for --rotate");
+    }
+
+    @Test
+    void invalidRotationIsRejected() throws IOException {
+        player.setOp(true);
+        assertTrue(new File(plugin.getSavesFolder(), "house" + Structra.FILE_EXTENSION).createNewFile());
+
+        player.performCommand("structra paste house --rotate 45");
+
+        String message = player.nextMessage();
+        assertNotNull(message);
+        assertTrue(message.contains("Invalid rotation '45'"), message);
+    }
+
+    @Test
+    void negativeCoordinatesAreNotFlags() {
+        player.setOp(true);
+        String world = player.getWorld().getName();
+
+        player.performCommand("structra pos1 -5 64 -120 " + world);
+
+        Position position = Cache.getSelections(player).getPosition1();
+        assertNotNull(position);
+        assertEquals(-5, position.getX());
+        assertEquals(64, position.getY());
+        assertEquals(-120, position.getZ());
+    }
+
+    // --- flag suggestions ---
+
+    @Test
+    void pasteSuggestsAllFlagsForADash() {
+        player.setOp(true);
+        assertEquals(List.of("--rotate", "--skipHistory", "--skipDecorations", "--skipEntities"), tabComplete("paste", "house", "-"));
+    }
+
+    @Test
+    void flagSuggestionsAreFilteredByPrefixAnywhereInTheCommand() {
+        player.setOp(true);
+        assertEquals(List.of("--skipHistory", "--skipDecorations", "--skipEntities"), tabComplete("paste", "house", "--s"));
+        assertEquals(List.of("--skipEntities"), tabComplete("paste", "house", "100", "1", "2", "3", "world", "--skipe"));
+    }
+
+    @Test
+    void flagsAlreadyGivenAreNotSuggestedAgain() {
+        player.setOp(true);
+        assertEquals(List.of("--skipDecorations", "--skipEntities"), tabComplete("paste", "house", "--skipHistory", "--s"));
+    }
+
+    @Test
+    void rotationValuesAreSuggestedAfterTheRotateFlagOrItsAlias() {
+        player.setOp(true);
+        assertEquals(List.of("90", "180", "270", "LEFT", "RIGHT", "BACK"), tabComplete("paste", "house", "--rotate", ""));
+        assertEquals(List.of("180"), tabComplete("paste", "house", "-r", "1"));
+    }
+
+    @Test
+    void positionalSuggestionsSkipFlags() {
+        player.setOp(true);
+        assertEquals(List.of("50", "100", "500", "1000"), tabComplete("paste", "house", "--rotate", "90", "--skipHistory", ""));
+        assertEquals(List.of("<x>"), tabComplete("write", "house", "--skipEntities", "100", ""));
+    }
+
+    @Test
+    void negativeCoordinatesAreNotTakenForFlags() {
+        player.setOp(true);
+        assertEquals(List.of("<x>"), tabComplete("paste", "house", "100", "-5"));
+    }
+
+    @Test
+    void writeSuggestsItsEntityFlags() {
+        player.setOp(true);
+        assertEquals(List.of("--skipDecorations", "--skipEntities"), tabComplete("write", "house", "-"));
+    }
+
+    @Test
+    void usageListsTheFlags() {
+        player.setOp(true);
+        player.performCommand("structra paste");
+        player.assertSaid("Usage: /structra paste <fileName> [batchSize] [x y z world] [--rotate <90|180|270>] [--skipHistory] [--skipDecorations] [--skipEntities]");
+        player.performCommand("structra write");
+        player.assertSaid("Usage: /structra write <fileName> [batchSize] [x y z world] [--skipDecorations] [--skipEntities]");
     }
 }
