@@ -86,7 +86,7 @@ class ItemFrameTest {
     }
 
     private JsonNode write() throws IOException {
-        player.performCommand("structra write frame 1000");
+        player.performCommand("structra write frame -b 1000");
         File file = new File(plugin.getSavesFolder(), "frame" + Structra.FILE_EXTENSION);
         Ticks.runUntil(server, file::exists);
         for (Entity e : new ArrayList<>(world.getEntities())) {
@@ -107,7 +107,7 @@ class ItemFrameTest {
         drainMessages();
         messages.clear();
         player.teleport(new Location(world, 100, 64, 100));
-        player.performCommand(("structra paste frame 1000 --skipHistory " + String.join(" ", flags)).trim());
+        player.performCommand(("structra paste frame -b 1000 --skipHistory " + String.join(" ", flags)).trim());
         Ticks.runUntil(server, this::pasteFinished);
         return pastedFrames();
     }
@@ -250,7 +250,7 @@ class ItemFrameTest {
         messages.clear();
         player.teleport(new Location(world, 100, 64, 100));
 
-        player.performCommand("structra paste frame 1 --skipHistory");
+        player.performCommand("structra paste frame -b 1 --skipHistory");
         Ticks.runUntil(server, () -> !pastedFrames().isEmpty());
 
         assertFalse(pasteFinished(), "frame was spawned only when the paste finished");

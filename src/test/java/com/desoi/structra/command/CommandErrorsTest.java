@@ -53,10 +53,10 @@ class CommandErrorsTest {
         Cache.getSelections(player).setPosition1(new Position(0, 64, 0, "world"));
         Cache.getSelections(player).setPosition2(new Position(1, 65, 1, "world"));
 
-        assertDoesNotThrow(() -> player.performCommand("structra write zero 0"));
+        assertDoesNotThrow(() -> player.performCommand("structra write zero -b 0"));
 
         List<String> messages = messages();
-        assertTrue(messages.stream().anyMatch(m -> m.contains("Batch size must be positive")), "messages: " + messages);
+        assertTrue(messages.stream().anyMatch(m -> m.contains("Invalid batch size '0'")), "messages: " + messages);
         assertFalse(new File(plugin.getSavesFolder(), "zero" + Structra.FILE_EXTENSION).exists());
     }
 

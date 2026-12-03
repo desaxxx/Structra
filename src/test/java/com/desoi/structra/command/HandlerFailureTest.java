@@ -121,7 +121,7 @@ class HandlerFailureTest {
     }
 
     private ObjectNode write(String name) throws IOException {
-        player.performCommand("structra write " + name + " 1000");
+        player.performCommand("structra write " + name + " -b 1000");
         runUntil(() -> count("Saved '") > 0);
         return (ObjectNode) JsonHelper.OBJECT_MAPPER.readTree(save(name));
     }
@@ -129,7 +129,7 @@ class HandlerFailureTest {
     private void paste(String name, String... flags) {
         long before = count("Pasted '");
         player.teleport(new Location(world, 100, 64, 100));
-        player.performCommand(("structra paste " + name + " 1000 " + String.join(" ", flags)).trim());
+        player.performCommand(("structra paste " + name + " -b 1000 " + String.join(" ", flags)).trim());
         runUntil(() -> count("Pasted '") > before);
     }
 
@@ -262,7 +262,7 @@ class HandlerFailureTest {
         String history = onlyHistoryName();
         runUntil(() -> !HistoryLocks.isLocked(history));
 
-        player.performCommand("structra pasteHistory " + history + " 1000");
+        player.performCommand("structra pasteHistory " + history + " -b 1000");
 
         assertEquals(1, count("Loading History"));
     }

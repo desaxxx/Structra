@@ -15,6 +15,8 @@ import org.jetbrains.annotations.Nullable;
 import java.io.File;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 @NotNullByDefault
 public class PasteHistoryCommand implements SubCommand {
@@ -36,11 +38,28 @@ public class PasteHistoryCommand implements SubCommand {
 
     @Override
     public String usage() {
-        return "/structra pasteHistory <fileName> [batchSize]";
+        return "/structra pasteHistory <fileName> [--batchSize <n>]";
+    }
+
+    @Override
+    public Set<String> valuedFlags() {
+        return Set.of(CommandOptions.BATCH_SIZE_KEY);
+    }
+
+    @Override
+    public Map<String, String> flagAliases() {
+        return Map.of(CommandOptions.BATCH_SIZE_ALIAS, CommandOptions.BATCH_SIZE_KEY);
     }
 
     @Override
     public void execute(CommandSender sender, CommandArgs args) {
+        if(args.size() != 2) {
+            tellUsage(sender);
+            return;
+        }
+        Integer batchSize = CommandOptions.batchSize(sender, args);
+        if(batchSize == null) return;
+
         String fileName = args.args().get(1);
         File file = Util.structraFile(Structra.getInstance().getHistoryFolder(), fileName);
         if(file == null) {
@@ -55,11 +74,6 @@ public class PasteHistoryCommand implements SubCommand {
         if(HistoryLocks.isLocked(fileName)) {
             Util.tell(sender, "&cHistory '" + fileName + "' is still being pasted or undone.");
             return;
-        }
-
-        int batchSize = 50;
-        if(args.size() > 2) {
-            batchSize = Util.parseInt(args.args().get(2), batchSize);
         }
 
         try {
@@ -78,10 +92,16 @@ public class PasteHistoryCommand implements SubCommand {
 
     @Override
     public Collection<String> suggest(CommandSender sender, String[] args) {
-        if (args.length == 2) {
+        String current = args[args.length - 1];
+        CommandArgs before = CommandArgs.beforeLast(args, valuedFlags(), flagAliases());
+        if (before.missingValues().contains(CommandOptions.BATCH_SIZE_KEY)) {
+            return CommandArgs.startingWith(CommandOptions.BATCH_SIZE_SUGGESTIONS, current);
+        }
+        if (CommandArgs.isTypingFlag(current)) {
+            return before.has(CommandOptions.BATCH_SIZE_KEY) ? List.of() : CommandArgs.startingWith(List.of(CommandOptions.BATCH_SIZE), current);
+        }
+        if (before.size() == 1) {
             return Util.historyFileNames();
-        } else if (args.length == 3) {
-            return List.of("50", "100", "500", "1000");
         }
 
         return List.of();

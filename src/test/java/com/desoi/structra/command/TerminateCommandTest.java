@@ -54,7 +54,7 @@ class TerminateCommandTest {
         for (int x = 0; x <= 2; x++) for (int y = 64; y <= 66; y++) for (int z = 0; z <= 2; z++) {
             world.getBlockAt(x, y, z).setType(Material.STONE);
         }
-        player.performCommand("structra write sample 1000");
+        player.performCommand("structra write sample -b 1000");
         runUntil(() -> saveFile("sample").exists() && RunningTasks.all().isEmpty());
         player.teleport(new Location(world, 100, 64, 100));
         drain(player);
@@ -160,7 +160,7 @@ class TerminateCommandTest {
 
     @Test
     void listShowsTheRunningTaskWithItsId() {
-        player.performCommand("structra write other 1");
+        player.performCommand("structra write other -b 1");
         RunningTask task = onlyTask();
         assertEquals(RunningTask.Kind.WRITE, task.getKind());
 
@@ -170,12 +170,12 @@ class TerminateCommandTest {
 
     @Test
     void finishedTasksLeaveTheList() {
-        player.performCommand("structra paste sample 1000");
+        player.performCommand("structra paste sample -b 1000");
         runUntil(() -> said("Pasted '") && RunningTasks.all().isEmpty());
         String history = onlyHistoryName();
         runUntil(() -> !HistoryLocks.isLocked(history));
 
-        player.performCommand("structra pasteHistory " + history + " 1000");
+        player.performCommand("structra pasteHistory " + history + " -b 1000");
         assertEquals(RunningTask.Kind.UNDO, onlyTask().getKind());
         runUntil(() -> RunningTasks.all().isEmpty());
     }
@@ -184,7 +184,7 @@ class TerminateCommandTest {
 
     @Test
     void terminatedWriteSavesNoFile() {
-        player.performCommand("structra write other 1");
+        player.performCommand("structra write other -b 1");
         RunningTask task = onlyTask();
         server.getScheduler().performTicks(41);
         assertTrue(task.getProgress() > 0 && task.getProgress() < 1);
@@ -200,10 +200,10 @@ class TerminateCommandTest {
 
     @Test
     void terminatedWriteCanBeStartedAgain() {
-        player.performCommand("structra write other 1");
+        player.performCommand("structra write other -b 1");
         player.performCommand("structra terminate " + onlyTask().getId());
 
-        player.performCommand("structra write other 1000");
+        player.performCommand("structra write other -b 1000");
         runUntil(() -> saveFile("other").exists() && RunningTasks.all().isEmpty());
     }
 
@@ -211,7 +211,7 @@ class TerminateCommandTest {
 
     @Test
     void pasteTerminatedWhileSavingHistoryPastesNothing() {
-        player.performCommand("structra paste sample 1");
+        player.performCommand("structra paste sample -b 1");
         RunningTask task = onlyTask();
         assertEquals(RunningTask.Kind.PASTE, task.getKind());
         server.getScheduler().performTicks(41);
@@ -229,7 +229,7 @@ class TerminateCommandTest {
 
     @Test
     void pasteTerminatedWhilePastingKeepsWhatWasPlacedAndCanBeUndone() {
-        player.performCommand("structra paste sample 1");
+        player.performCommand("structra paste sample -b 1");
         RunningTask task = onlyTask();
         runUntil(() -> task.getStage().equals("pasting") && task.getProgress() > 0);
         assertSame(task, onlyTask(), "the history stage and the paste are one task");
@@ -244,14 +244,14 @@ class TerminateCommandTest {
         assertTrue(placed > 0 && placed < BLOCKS, "placed " + placed);
         assertTrue(read(historyFiles().get(0)).has("SpawnedEntities"), "the history file got its last update");
 
-        player.performCommand("structra pasteHistory " + history + " 1000");
+        player.performCommand("structra pasteHistory " + history + " -b 1000");
         runUntil(() -> RunningTasks.all().isEmpty());
         assertEquals(0, stonesAtPaste());
     }
 
     @Test
     void pasteWithoutHistoryCanBeTerminated() {
-        player.performCommand("structra paste sample 1 --skipHistory");
+        player.performCommand("structra paste sample -b 1 --skipHistory");
         RunningTask task = onlyTask();
         runUntil(() -> task.getProgress() > 0);
 
@@ -266,11 +266,11 @@ class TerminateCommandTest {
 
     @Test
     void terminatedUndoReleasesTheHistoryAndCanRunAgain() {
-        player.performCommand("structra paste sample 1000");
+        player.performCommand("structra paste sample -b 1000");
         runUntil(() -> said("Pasted '") && RunningTasks.all().isEmpty() && locks().isEmpty());
         String history = onlyHistoryName();
 
-        player.performCommand("structra pasteHistory " + history + " 1");
+        player.performCommand("structra pasteHistory " + history + " -b 1");
         RunningTask task = onlyTask();
         runUntil(() -> task.getProgress() > 0);
         assertEquals("undoing", task.getStage());
@@ -281,7 +281,7 @@ class TerminateCommandTest {
         int left = stonesAtPaste();
         assertTrue(left > 0 && left < BLOCKS, "left " + left);
 
-        player.performCommand("structra pasteHistory " + history + " 1000");
+        player.performCommand("structra pasteHistory " + history + " -b 1000");
         runUntil(() -> RunningTasks.all().isEmpty());
         assertEquals(0, stonesAtPaste());
     }
@@ -298,7 +298,7 @@ class TerminateCommandTest {
 
     @Test
     void hashPrefixedIdIsAccepted() {
-        player.performCommand("structra write other 1");
+        player.performCommand("structra write other -b 1");
         RunningTask task = onlyTask();
         player.performCommand("structra terminate #" + task.getId());
         assertTrue(RunningTasks.all().isEmpty());
@@ -308,7 +308,7 @@ class TerminateCommandTest {
     void othersTasksNeedTheOthersPermission() {
         PlayerMock other = server.addPlayer();
         other.addAttachment(plugin, "structra.terminate", true);
-        player.performCommand("structra write other 1");
+        player.performCommand("structra write other -b 1");
         RunningTask task = onlyTask();
 
         other.performCommand("structra terminate");
@@ -328,8 +328,8 @@ class TerminateCommandTest {
         other.addAttachment(plugin, "structra.terminate", true);
         other.addAttachment(plugin, "structra.write", true);
         select(other);
-        player.performCommand("structra write mine 1");
-        other.performCommand("structra write theirs 1");
+        player.performCommand("structra write mine -b 1");
+        other.performCommand("structra write theirs -b 1");
         assertEquals(2, RunningTasks.all().size());
 
         other.performCommand("structra terminate all");
@@ -342,7 +342,7 @@ class TerminateCommandTest {
 
     @Test
     void tabCompletionSuggestsAllAndVisibleIds() {
-        player.performCommand("structra write other 1");
+        player.performCommand("structra write other -b 1");
         String id = String.valueOf(onlyTask().getId());
         assertEquals(List.of("all", id), tabComplete("terminate", ""));
         assertEquals(List.of("all"), tabComplete("terminate", "a"));

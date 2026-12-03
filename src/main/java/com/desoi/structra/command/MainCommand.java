@@ -95,12 +95,12 @@ public class MainCommand extends BaseCommand {
 
         CommandArgs parsed = CommandArgs.from(args, subCommand.valuedFlags(), subCommand.flagAliases());
         if(!parsed.missingValues().isEmpty()) {
-            sender.sendMessage("Missing value for " + String.join(", ", parsed.missingValues()));
+            sender.sendMessage("Missing value for " + String.join(", ", parsed.missingValues().stream().map(subCommand::flagName).toList()));
             return;
         }
 
         if(parsed.size() < subCommand.minArgs()) {
-            sender.sendMessage("Usage: " + subCommand.usage());
+            subCommand.tellUsage(sender);
             return;
         }
 

@@ -96,7 +96,7 @@ class FileAndWorldCheckTest {
     void writeCannotLeaveTheSavesFolder() {
         select("world", "world");
 
-        player.performCommand("structra write ../escaped 1000");
+        player.performCommand("structra write ../escaped -b 1000");
 
         assertSaid("Invalid file name");
         assertFalse(new File(plugin.getDataFolder(), "escaped" + Structra.FILE_EXTENSION).exists());
@@ -116,7 +116,7 @@ class FileAndWorldCheckTest {
     void writeRefusesPositionsInDifferentWorlds() {
         select("world", "other");
 
-        player.performCommand("structra write split 1000");
+        player.performCommand("structra write split -b 1000");
 
         assertSaid("different worlds");
         assertFalse(new File(plugin.getSavesFolder(), "split" + Structra.FILE_EXTENSION).exists());
@@ -126,7 +126,7 @@ class FileAndWorldCheckTest {
     void writeRefusesASelectionInAnotherWorldThanTheOrigin() {
         select("other", "other");
 
-        player.performCommand("structra write elsewhere 1000");
+        player.performCommand("structra write elsewhere -b 1000");
 
         assertSaid("selection is in world 'other'");
         assertFalse(new File(plugin.getSavesFolder(), "elsewhere" + Structra.FILE_EXTENSION).exists());
@@ -137,7 +137,7 @@ class FileAndWorldCheckTest {
         player.teleport(new Location(other, 0, 64, 0));
         select("other", "other");
 
-        player.performCommand("structra write same 1000");
+        player.performCommand("structra write same -b 1000");
 
         File file = new File(plugin.getSavesFolder(), "same" + Structra.FILE_EXTENSION);
         Ticks.runUntil(server, file::exists);

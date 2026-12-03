@@ -80,7 +80,7 @@ class MainCommandTest {
         // pasteHistory used to be stored with its capital H and was never matched.
         player.setOp(true);
         player.performCommand("structra pasteHistory");
-        player.assertSaid("Usage: /structra pasteHistory <fileName> [batchSize]");
+        player.assertSaid("Usage: /structra pasteHistory <fileName> [--batchSize <n>]");
     }
 
     @Test
@@ -178,14 +178,14 @@ class MainCommandTest {
     @Test
     void pasteSuggestsAllFlagsForADash() {
         player.setOp(true);
-        assertEquals(List.of("--rotate", "--skipHistory", "--skipDecorations", "--skipEntities"), tabComplete("paste", "house", "-"));
+        assertEquals(List.of("--batchSize", "--rotate", "--skipHistory", "--skipDecorations", "--skipEntities"), tabComplete("paste", "house", "-"));
     }
 
     @Test
     void flagSuggestionsAreFilteredByPrefixAnywhereInTheCommand() {
         player.setOp(true);
         assertEquals(List.of("--skipHistory", "--skipDecorations", "--skipEntities"), tabComplete("paste", "house", "--s"));
-        assertEquals(List.of("--skipEntities"), tabComplete("paste", "house", "100", "1", "2", "3", "world", "--skipe"));
+        assertEquals(List.of("--skipEntities"), tabComplete("paste", "house", "1", "2", "3", "world", "--skipe"));
     }
 
     @Test
@@ -204,28 +204,30 @@ class MainCommandTest {
     @Test
     void positionalSuggestionsSkipFlags() {
         player.setOp(true);
-        assertEquals(List.of("50", "100", "500", "1000"), tabComplete("paste", "house", "--rotate", "90", "--skipHistory", ""));
-        assertEquals(List.of("<x>"), tabComplete("write", "house", "--skipEntities", "100", ""));
+        assertEquals(List.of("<x>"), tabComplete("paste", "house", "--rotate", "90", "--skipHistory", ""));
+        assertEquals(List.of("<y>"), tabComplete("write", "house", "--skipEntities", "100", ""));
+        assertEquals(List.of("<z>"), tabComplete("paste", "house", "-b", "100", "1", "2", ""));
     }
 
     @Test
     void negativeCoordinatesAreNotTakenForFlags() {
         player.setOp(true);
-        assertEquals(List.of("<x>"), tabComplete("paste", "house", "100", "-5"));
+        assertEquals(List.of("<x>"), tabComplete("paste", "house", "-5"));
+        assertEquals(List.of("<y>"), tabComplete("paste", "house", "100", "-5"));
     }
 
     @Test
     void writeSuggestsItsEntityFlags() {
         player.setOp(true);
-        assertEquals(List.of("--skipDecorations", "--skipEntities"), tabComplete("write", "house", "-"));
+        assertEquals(List.of("--batchSize", "--skipDecorations", "--skipEntities"), tabComplete("write", "house", "-"));
     }
 
     @Test
     void usageListsTheFlags() {
         player.setOp(true);
         player.performCommand("structra paste");
-        player.assertSaid("Usage: /structra paste <fileName> [batchSize] [x y z world] [--rotate <90|180|270>] [--skipHistory] [--skipDecorations] [--skipEntities]");
+        player.assertSaid("Usage: /structra paste <fileName> [x y z world] [--batchSize <n>] [--rotate <90|180|270>] [--skipHistory] [--skipDecorations] [--skipEntities]");
         player.performCommand("structra write");
-        player.assertSaid("Usage: /structra write <fileName> [batchSize] [x y z world] [--skipDecorations] [--skipEntities]");
+        player.assertSaid("Usage: /structra write <fileName> [x y z world] [--batchSize <n>] [--skipDecorations] [--skipEntities]");
     }
 }

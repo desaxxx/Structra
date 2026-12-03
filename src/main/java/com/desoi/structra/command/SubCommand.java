@@ -34,6 +34,16 @@ public interface SubCommand {
     default String usage() {
         return "/structra " + getName();
     }
+    default void tellUsage(CommandSender sender) {
+        sender.sendMessage("Usage: " + usage());
+    }
+    /** A flag key as {@link #usage()} spells it (e.g. {@code --batchsize -> --batchSize}), or the key itself. */
+    default String flagName(String key) {
+        for (String token : usage().split("[\\s\\[\\]]+")) {
+            if (token.equalsIgnoreCase(key)) return token;
+        }
+        return key;
+    }
     /** Canonical lower-case names of the flags that take a value, e.g. {@code --rotate}. */
     default Set<String> valuedFlags() {
         return Set.of();

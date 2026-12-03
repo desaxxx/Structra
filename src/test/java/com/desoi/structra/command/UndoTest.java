@@ -96,7 +96,7 @@ class UndoTest {
     private void writeSample() {
         world.spawnEntity(new Location(world, 1.5, 64, 1.5), EntityType.ARMOR_STAND);
         world.spawnEntity(new Location(world, 1.5, 65, 1.5), EntityType.ZOMBIE);
-        player.performCommand("structra write sample 1000");
+        player.performCommand("structra write sample -b 1000");
         File file = new File(plugin.getSavesFolder(), "sample" + Structra.FILE_EXTENSION);
         runUntil(file::exists);
         for (Entity e : new ArrayList<>(world.getEntities())) {
@@ -110,7 +110,7 @@ class UndoTest {
     /** Pastes "sample" at (100, 64, 100) and waits for the paste and the history's second write. */
     private void paste(String... flags) {
         long before = finishedPastes();
-        player.performCommand(("structra paste sample 1000 " + String.join(" ", flags)).trim());
+        player.performCommand(("structra paste sample -b 1000 " + String.join(" ", flags)).trim());
         runUntil(() -> finishedPastes() > before);
         boolean history = !Arrays.asList(flags).contains("--skipHistory");
         if (history) runUntil(() -> historyFiles().stream().allMatch(f -> readIfReady(f) != null && readIfReady(f).has("SpawnedEntities")));
@@ -120,7 +120,7 @@ class UndoTest {
     private void undo(String historyName) {
         runUntil(() -> !HistoryLocks.isLocked(historyName));
         long before = finishedPastes();
-        player.performCommand("structra pasteHistory " + historyName + " 1000");
+        player.performCommand("structra pasteHistory " + historyName + " -b 1000");
         runUntil(() -> finishedPastes() > before);
     }
 
@@ -527,7 +527,7 @@ class UndoTest {
         runUntil(() -> task.isRunning());
         drainMessages();
 
-        player.performCommand("structra pasteHistory " + history + " 1000");
+        player.performCommand("structra pasteHistory " + history + " -b 1000");
 
         drainMessages();
         assertTrue(messages.stream().anyMatch(m -> m.contains("still being pasted or undone")), "messages: " + messages);
@@ -540,10 +540,10 @@ class UndoTest {
     void secondUndoOfTheSameHistoryIsRefusedWhileTheFirstRuns() {
         paste();
         String history = onlyHistoryName();
-        player.performCommand("structra pasteHistory " + history + " 1");
+        player.performCommand("structra pasteHistory " + history + " -b 1");
         messages.clear();
 
-        player.performCommand("structra pasteHistory " + history + " 1");
+        player.performCommand("structra pasteHistory " + history + " -b 1");
 
         drainMessages();
         assertTrue(messages.stream().anyMatch(m -> m.contains("still being pasted or undone")), "messages: " + messages);

@@ -64,7 +64,7 @@ class EntityFlagsTest {
     }
 
     private List<String> write(String name, String... flags) throws IOException {
-        player.performCommand(("structra write " + name + " 1000 " + String.join(" ", flags)).trim());
+        player.performCommand(("structra write " + name + " -b 1000 " + String.join(" ", flags)).trim());
         File file = saveFile(name);
         runUntil(file::exists);
         server.getScheduler().performTicks(5);
@@ -82,7 +82,7 @@ class EntityFlagsTest {
     private List<String> paste(String name, String... flags) {
         removeNonPlayers();
         player.teleport(new Location(world, 100, 64, 100));
-        player.performCommand(("structra paste " + name + " 1000 --skipHistory " + String.join(" ", flags)).trim());
+        player.performCommand(("structra paste " + name + " -b 1000 --skipHistory " + String.join(" ", flags)).trim());
         messages.clear();
         runUntil(this::pasteFinished);
         List<String> types = new ArrayList<>();
