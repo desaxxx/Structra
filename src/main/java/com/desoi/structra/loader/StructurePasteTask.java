@@ -7,7 +7,6 @@ import com.desoi.structra.model.IInform;
 import com.desoi.structra.model.Position;
 import com.desoi.structra.model.Rotation;
 import com.desoi.structra.service.entityhandler.EntityCategory;
-import com.desoi.structra.service.entityhandler.EntityOptions;
 import com.desoi.structra.service.entityhandler.EntityService;
 import com.desoi.structra.service.entityhandler.IEntityHandler;
 import com.desoi.structra.service.statehandler.IStateHandler;
@@ -17,9 +16,6 @@ import com.desoi.structra.task.RunningTasks;
 import com.desoi.structra.util.JsonHelper;
 import com.desoi.structra.util.Util;
 import com.desoi.structra.util.Validate;
-import com.desoi.structra.writer.StructureWriteTask;
-import com.fasterxml.jackson.core.exc.StreamWriteException;
-import com.fasterxml.jackson.databind.DatabindException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.NumericNode;
@@ -38,11 +34,8 @@ import org.bukkit.util.BoundingBox;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.io.File;
-import java.io.IOException;
 import java.lang.reflect.Method;
 import java.util.*;
-import java.util.function.Consumer;
 import java.util.logging.Level;
 
 /**
@@ -56,13 +49,9 @@ public class StructurePasteTask implements IInform {
     private final @NotNull StructureLoader structureLoader;
 
     private long startNanoTime;
-    private final List<UUID> spawnedEntities = new ArrayList<>();
     private final Map<String, UUID> restoredEntities = new HashMap<>();
-    // paste with history: entities the history writer saved that are gone by the time the paste starts, and
-    // entities that entered the area while the history was being written
-    private final Set<String> goneHistoryEntities = new HashSet<>();
-    private final Map<String, List<ObjectNode>> lateHistoryEntities = new LinkedHashMap<>();
-    private @Nullable String lockedHistory;
+    private @Nullable HistoryChanges historyChanges; // paste with history
+    private @Nullable String lockedHistory; // undo: the history being undone
     private int entityCount;
 
     private static final class PendingEntity {
@@ -141,10 +130,8 @@ public class StructurePasteTask implements IInform {
                 return;
             }
             lockedHistory = name;
-        } else if (structureLoader.getHistoryName() != null) {
-            lockedHistory = structureLoader.getHistoryName();
-            HistoryLocks.lock(lockedHistory);
-            collectHistoryChanges();
+        } else {
+            historyChanges = HistoryChanges.start(structureLoader);
         }
         final boolean undo = structureLoader.getStructureFile().isHistoryFile();
         final RunningTask job = structureLoader.getJob() != null
@@ -485,7 +472,7 @@ public class StructurePasteTask implements IInform {
         if (entitySpawned == null) return;
 
         entityCount++;
-        spawnedEntities.add(entitySpawned.getUniqueId());
+        if (historyChanges != null) historyChanges.addSpawned(entitySpawned.getUniqueId());
 
         if (pending.originalId != null) {
             restoredEntities.put(pending.originalId.toString(), entitySpawned.getUniqueId());
@@ -507,94 +494,23 @@ public class StructurePasteTask implements IInform {
     }
 
     /**
-     * Brings the history up to date with the world as the paste starts: the history writer collected the area's
-     * entities when it started, and the paste starts only when it is done.
-     */
-    private void collectHistoryChanges() {
-        Set<UUID> saved = structureLoader.getHistoryEntityIds();
-        if (saved == null) return;
-        for (UUID id : saved) {
-            if (Bukkit.getEntity(id) == null) goneHistoryEntities.add(id.toString());
-        }
-
-        World world = structureLoader.getOriginWorld();
-        Position min = structureLoader.getMinPosition();
-        Position max = structureLoader.getMaxPosition();
-        BoundingBox area = BoundingBox.of(min.toLocation(world), max.copy().add(new Position(1, 1, 1)).toLocation(world));
-        Collection<Entity> entered = world.getNearbyEntities(area, e -> !saved.contains(e.getUniqueId())
-                && EntityOptions.ALL.allows(EntityCategory.of(e.getType().name())));
-        for (Entity entity : entered) {
-            Position blockPosition = Position.fromLocation(entity.getLocation(), false);
-            Position relative = blockPosition.copy().subtract(min);
-            if (relative.getX() < 0 || relative.getY() < 0 || relative.getZ() < 0) continue;
-            if (blockPosition.getX() > max.getX() || blockPosition.getY() > max.getY() || blockPosition.getZ() > max.getZ()) continue;
-
-            ObjectNode node = StructureWriteTask.entityNode(entity, blockPosition.toLocation(world), true);
-            if (node != null) lateHistoryEntities.computeIfAbsent(relative.separatedByComma(), k -> new ArrayList<>()).add(node);
-        }
-    }
-
-    /**
-     * The last write of the history file this paste uses, then its lock is released.
-     * A paste with history adds the UUIDs it spawned ("SpawnedEntities") and the changes found by
-     * {@link #collectHistoryChanges()}. An undo points the restored entities' "UUID" to their new UUIDs, so undoing
+     * The last write of the history file this paste uses, then its lock is released: a paste with history adds what
+     * {@link HistoryChanges} collected. An undo points the restored entities' "UUID" to their new UUIDs, so undoing
      * the same history again finds them alive and does not restore them twice.
      */
     private void updateHistoryFile() {
+        if (historyChanges != null) {
+            historyChanges.write();
+            return;
+        }
         String lock = lockedHistory;
         if (lock == null) return;
-
-        File file;
-        Consumer<ObjectNode> change;
-        if (structureLoader.getStructureFile().isHistoryFile()) {
-            file = structureLoader.getStructureFile().getFile();
-            Map<String, UUID> restored = new HashMap<>(restoredEntities);
-            change = restored.isEmpty() ? null : root -> applyRestored(root, restored);
-        } else {
-            file = new File(Structra.getInstance().getHistoryFolder(), lock + Structra.FILE_EXTENSION);
-            List<UUID> spawned = new ArrayList<>(spawnedEntities);
-            Set<String> gone = new HashSet<>(goneHistoryEntities);
-            Map<String, List<ObjectNode>> late = new LinkedHashMap<>(lateHistoryEntities);
-            change = root -> applyPasteChanges(root, spawned, gone, late);
-        }
-        if (change == null || !file.exists()) {
+        Map<String, UUID> restored = new HashMap<>(restoredEntities);
+        if (restored.isEmpty()) {
             HistoryLocks.unlock(lock);
             return;
         }
-
-        Structra plugin = Structra.getInstance();
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
-            try {
-                if (!(JsonHelper.OBJECT_MAPPER.readTree(file) instanceof ObjectNode root)) return;
-                change.accept(root);
-                JsonHelper.writeAtomically(file, root);
-            } catch (IOException e) {
-                if (plugin.isEnabled()) plugin.getLogger().log(Level.WARNING, "Failed to update history file '%s'".formatted(file.getName()), e);
-            } finally {
-                HistoryLocks.unlock(lock);
-            }
-        });
-    }
-
-    private static void applyPasteChanges(ObjectNode root, List<UUID> spawned, Set<String> gone, Map<String, List<ObjectNode>> late) {
-        ArrayNode spawnedNode = root.withArray("SpawnedEntities");
-        for (UUID uuid : spawned) spawnedNode.add(uuid.toString());
-
-        ObjectNode entitiesNode = JsonHelper.getOrCreate(root, "Entities");
-        if (!gone.isEmpty()) {
-            Iterator<Map.Entry<String, JsonNode>> lists = entitiesNode.properties().iterator();
-            while (lists.hasNext()) {
-                if (!(lists.next().getValue() instanceof ArrayNode list)) continue;
-                for (int i = list.size() - 1; i >= 0; i--) {
-                    if (gone.contains(list.get(i).path("UUID").asText())) list.remove(i);
-                }
-                if (list.isEmpty()) lists.remove();
-            }
-        }
-        for (Map.Entry<String, List<ObjectNode>> entry : late.entrySet()) {
-            ArrayNode list = JsonHelper.getOrCreateArray(entitiesNode, entry.getKey());
-            entry.getValue().forEach(list::add);
-        }
+        HistoryChanges.rewrite(structureLoader.getStructureFile().getFile(), lock, root -> applyRestored(root, restored));
     }
 
     private static void applyRestored(ObjectNode root, Map<String, UUID> restored) {
