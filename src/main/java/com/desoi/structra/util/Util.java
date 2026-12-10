@@ -79,11 +79,19 @@ public class Util {
         }
     }
 
+    /**
+     * The history names, newest first. A name holds the time of its paste ({@code history_yyyy-MM-dd_HH-mm-ss}, with
+     * {@code -SSS} since 2.0-beta4), so the reverse name order is the reverse paste order. The file's modification
+     * time is not used: undoing a history rewrites its file.
+     */
     @NotNull
     public static List<String> historyFileNames() {
         File[] historyFiles = Structra.getInstance().getHistoryFolder().listFiles(l -> l.getName().endsWith(Structra.FILE_EXTENSION));
         if (historyFiles == null) return new ArrayList<>();
-        return Arrays.stream(historyFiles).map(f -> f.getName().substring(0, f.getName().length() - Structra.FILE_EXTENSION.length())).toList();
+        return Arrays.stream(historyFiles)
+                .map(f -> f.getName().substring(0, f.getName().length() - Structra.FILE_EXTENSION.length()))
+                .sorted(Comparator.reverseOrder())
+                .toList();
     }
 
     /** Whether a class is present on this server, e.g. API added after the oldest supported version. */
