@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** The {@code --batchSize} flag and the {@code [x y z world]} origin shared by write, paste and pasteHistory. */
+/** The {@code --batchSize} flag (write, paste, pasteHistory and clear) and the {@code [x y z world]} origin (write and paste). */
 @NotNullByDefault
 final class CommandOptions {
 

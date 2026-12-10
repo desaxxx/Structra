@@ -75,6 +75,7 @@ public class StructurePasteTask implements IInform {
 
     public StructurePasteTask(@NotNull StructureLoader structureLoader) {
         Validate.notNull(structureLoader, "StructureLoader cannot be null");
+        Validate.validate(!(structureLoader.getStructureFile() instanceof AirStructureFile), "An AirStructureFile holds no blocks to paste; clear it with a StructureClearTask.");
         this.structureLoader = structureLoader;
 
         structureLoader.validateVersion();

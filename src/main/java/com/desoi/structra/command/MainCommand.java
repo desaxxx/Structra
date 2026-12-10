@@ -47,6 +47,12 @@ public class MainCommand extends BaseCommand {
      *   <li><code>/structra pasteHistory &lt;file&gt; [batchSize]</code></li>
      * </ul>
      *
+     * <p><b>Clear</b></p>
+     * <ul>
+     *   <li><code>/structra clear [--batchSize &lt;n&gt;] [--skipHistory] [--skipDecorations] [--skipEntities]</code>
+     *   (the selected area)</li>
+     * </ul>
+     *
      * <p><b>Delete</b></p>
      * <ul>
      *   <li><code>/structra delete &lt;file&gt;</code></li>
@@ -64,6 +70,7 @@ public class MainCommand extends BaseCommand {
         register(new WriteCommand());
         register(new PasteCommand());
         register(new PasteHistoryCommand());
+        register(new ClearCommand());
         register(new DeleteCommand());
         register(new TerminateCommand());
 
