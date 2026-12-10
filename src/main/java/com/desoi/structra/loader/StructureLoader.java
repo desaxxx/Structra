@@ -14,6 +14,7 @@ import com.desoi.structra.util.Validate;
 import com.desoi.structra.writer.StructureWriteTask;
 import com.desoi.structra.writer.StructureWriter;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
@@ -95,7 +96,10 @@ public class StructureLoader implements IInform {
 
         this.blockTraversalOrder = blockTraversalOrder;
         this.positions = new ArrayList<>(blockTraversalOrder.getPositions(minPosition, maxPosition));
-        this.reorderedBlockDataNode = blockTraversalOrder.buildOrderedBlockData(
+        // an air structure holds no blocks (see AirStructureFile); its clear task only needs the positions
+        this.reorderedBlockDataNode = structureFile instanceof AirStructureFile
+                ? JsonNodeFactory.instance.arrayNode()
+                : blockTraversalOrder.buildOrderedBlockData(
                 this.positions,
                 this.minPosition,
                 rotation,
@@ -161,6 +165,15 @@ public class StructureLoader implements IInform {
     }
 
     /**
+     * Create a {@link StructureClearTask} for the loader; its structure file must be an {@link AirStructureFile}.
+     * @return Clear task object
+     * @since 2.0-beta5
+     */
+    public StructureClearTask createClearTask() {
+        return new StructureClearTask(this);
+    }
+
+    /**
      * Save current region as Structra to history folder.
      * @param completeTask Runnable to run after completing history save process
      * @since 1.0-SNAPSHOT
@@ -181,14 +194,17 @@ public class StructureLoader implements IInform {
         StructureWriteTask writerTask = writer.createWriteTask();
         writerTask.setSilent(true);
 
-        RunningTask job = RunningTasks.start(RunningTask.Kind.PASTE, structureFile.getFile().getName(), executor);
+        boolean clear = structureFile instanceof AirStructureFile;
+        RunningTask job = RunningTasks.start(clear ? RunningTask.Kind.CLEAR : RunningTask.Kind.PASTE, structureFile.getFile().getName(), executor);
         job.setStage("saving history");
         this.job = job;
         final String lock = historyName;
         writerTask.setJob(job);
         writerTask.setOnTerminate(() -> {
             HistoryLocks.unlock(lock);
-            informIgnoreSilent(String.format("&cPasting '%s' was terminated while saving its history; nothing was pasted.", structureFile.getFile().getName()));
+            informIgnoreSilent(clear
+                    ? String.format("&cClearing '%s' was terminated while saving its history; nothing was cleared.", structureFile.getFile().getName())
+                    : String.format("&cPasting '%s' was terminated while saving its history; nothing was pasted.", structureFile.getFile().getName()));
         });
         writerTask.execute(completeTask);
     }

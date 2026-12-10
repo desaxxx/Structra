@@ -230,6 +230,27 @@ class MainCommandTest {
     }
 
     @Test
+    void pasteHistorySuggestsTheNewestHistoryFirst() throws IOException {
+        player.setOp(true);
+        List<String> names = List.of(
+                "history_2026-12-10_09-30-00-500",
+                "history_2025-01-02_10-00-00",       // written before 2.0-beta4, without milliseconds
+                "history_2026-12-10_09-30-00-050",
+                "history_2026-12-10_11-05-12-000",
+                "history_2026-11-30_23-59-59-999");
+        for (String name : names) {
+            assertTrue(new File(plugin.getHistoryFolder(), name + Structra.FILE_EXTENSION).createNewFile());
+        }
+
+        assertEquals(List.of(
+                "history_2026-12-10_11-05-12-000",
+                "history_2026-12-10_09-30-00-500",
+                "history_2026-12-10_09-30-00-050",
+                "history_2026-11-30_23-59-59-999",
+                "history_2025-01-02_10-00-00"), tabComplete("pasteHistory", ""));
+    }
+
+    @Test
     void writeSuggestsAPlaceholderForTheNewFileName() throws IOException {
         player.setOp(true);
         assertTrue(new File(plugin.getSavesFolder(), "house" + Structra.FILE_EXTENSION).createNewFile());

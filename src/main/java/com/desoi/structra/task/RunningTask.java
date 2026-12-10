@@ -9,13 +9,13 @@ import java.util.Locale;
 import java.util.UUID;
 
 /**
- * A write, paste or undo that is running, as {@code /structra terminate} lists it. A paste that saves its history
- * first is one task through both stages.
+ * A write, paste, undo or clear that is running, as {@code /structra terminate} lists it. A paste or clear that saves
+ * its history first is one task through both stages.
  */
 public final class RunningTask {
 
     public enum Kind {
-        WRITE("writing"), PASTE("pasting"), UNDO("undoing");
+        WRITE("writing"), PASTE("pasting"), UNDO("undoing"), CLEAR("clearing");
 
         private final String defaultStage;
 
@@ -54,7 +54,7 @@ public final class RunningTask {
         return kind;
     }
 
-    /** The file the task reads or writes. */
+    /** The file the task reads or writes; for a clear, the area. */
     public @NotNull String getTarget() {
         return target;
     }

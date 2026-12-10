@@ -27,10 +27,18 @@ public class StructureFile {
     protected final @NotNull ObjectNode entitiesNode;
 
     public StructureFile(File file) {
+        this(file, readRoot(file));
+    }
+
+    /**
+     * A structure whose content is already in memory; {@code file} is not read and need not exist.
+     *
+     * @since 2.0-beta5
+     */
+    protected StructureFile(File file, ObjectNode root) {
         Validate.notNull(file, "File cannot be null.");
-        Validate.validate(file.exists(), "File doesn't exist.");
-        Validate.validate(file.getName().endsWith(Structra.FILE_EXTENSION), String.format("File extension must be '%s'.", Structra.FILE_EXTENSION));
-        this.root = Validate.validateException(() -> (ObjectNode) JsonHelper.OBJECT_MAPPER.readTree(file), "Failed to read root node of the file.", true);
+        Validate.notNull(root, "Root node cannot be null.");
+        this.root = root;
         Validate.validate(root.get("Version") instanceof TextNode, "Failed to read Version node - expected a text.");
         Validate.validate(root.get("Size") instanceof ObjectNode sizeNode &&
                 sizeNode.get("x") instanceof IntNode &&
@@ -70,6 +78,13 @@ public class StructureFile {
         this.tileEntitiesNode = (ObjectNode) root.get("TileEntities");
         JsonNode entitiesRaw = root.get("Entities");
         this.entitiesNode = entitiesRaw instanceof ObjectNode ? (ObjectNode) entitiesRaw : JsonNodeFactory.instance.objectNode();
+    }
+
+    private static ObjectNode readRoot(File file) {
+        Validate.notNull(file, "File cannot be null.");
+        Validate.validate(file.exists(), "File doesn't exist.");
+        Validate.validate(file.getName().endsWith(Structra.FILE_EXTENSION), String.format("File extension must be '%s'.", Structra.FILE_EXTENSION));
+        return Validate.validateException(() -> (ObjectNode) JsonHelper.OBJECT_MAPPER.readTree(file), "Failed to read root node of the file.", true);
     }
 
     /**
