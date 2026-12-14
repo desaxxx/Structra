@@ -13,7 +13,7 @@ val testServerVersions = providers.gradleProperty("testServerVersions").get().sp
 val paperApi = providers.gradleProperty("paperApi").getOrElse(testServerVersions.last())
 val paperApiVersion = if (paperApi.startsWith("1.")) "$paperApi-R0.1-SNAPSHOT" else "$paperApi.build.+"
 
-val mockBukkit = "org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.130.0"
+val mockBukkit = "org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.134.1"
 val mockBukkitPaperApi = providers.provider<String> {
     val dependency = dependencies.create(mockBukkit) as ExternalModuleDependency
     dependency.isTransitive = false
