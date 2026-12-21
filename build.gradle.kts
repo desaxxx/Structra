@@ -13,7 +13,7 @@ val testServerVersions = providers.gradleProperty("testServerVersions").get().sp
 val paperApi = providers.gradleProperty("paperApi").getOrElse(testServerVersions.last())
 val paperApiVersion = if (paperApi.startsWith("1.")) "$paperApi-R0.1-SNAPSHOT" else "$paperApi.build.+"
 
-val mockBukkit = "org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.130.0"
+val mockBukkit = "org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.134.1"
 val mockBukkitPaperApi = providers.provider<String> {
     val dependency = dependencies.create(mockBukkit) as ExternalModuleDependency
     dependency.isTransitive = false
@@ -41,7 +41,7 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
     implementation("org.bstats:bstats-bukkit:3.2.1")
 
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
